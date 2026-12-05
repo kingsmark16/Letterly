@@ -29,6 +29,12 @@ const MonthByMonthRenderer = dynamic(() =>
   ),
 );
 
+const PressedNoteRenderer = dynamic(() =>
+  import("../../../templates/pressed-note/renderer").then(
+    (module) => module.PressedNoteRenderer,
+  ),
+);
+
 const readyMessage = {
   channel: editorLetterPreviewChannel,
   type: "ready",
@@ -110,6 +116,20 @@ export function EditorLetterPreviewFrameContent(): React.JSX.Element {
   if (payload.templateKey === "month-by-month") {
     return (
       <MonthByMonthRenderer
+        model={payload.model}
+        showAudioPlayerWhenEmpty
+        audioUrl={payload.audio?.mediaUrl}
+        audioTitle={payload.audio?.title}
+        audioDurationMilliseconds={payload.audio?.durationMilliseconds}
+        audioLink={payload.audioLink ?? undefined}
+        audioMetadataUrl={payload.audioMetadataUrl ?? undefined}
+      />
+    );
+  }
+
+  if (payload.templateKey === "pressed-note") {
+    return (
+      <PressedNoteRenderer
         model={payload.model}
         showAudioPlayerWhenEmpty
         audioUrl={payload.audio?.mediaUrl}

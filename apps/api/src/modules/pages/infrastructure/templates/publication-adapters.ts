@@ -4,6 +4,7 @@ import { anniversaryKeepsakePublicationAdapter } from './anniversary-keepsake-pu
 import { birthdayWishPublicationAdapter } from './birthday-wish-publication';
 import { chooseYourHeartPublicationAdapter } from './choose-your-heart-publication';
 import { monthByMonthPublicationAdapter } from './month-by-month-publication';
+import { pressedNotePublicationAdapter } from './pressed-note-publication';
 import { secretLetterPublicationAdapter } from './secret-letter-publication';
 import type { TemplatePublicationAdapter } from './publication-adapter';
 
@@ -13,6 +14,7 @@ const adapters = {
   'birthday.birthday-wish': birthdayWishPublicationAdapter,
   'anniversary.anniversary-keepsake': anniversaryKeepsakePublicationAdapter,
   'monthsary.month-by-month': monthByMonthPublicationAdapter,
+  'thank-you.pressed-note': pressedNotePublicationAdapter,
 } satisfies Record<
   (typeof templateDefinitions)[number]['definition']['registryKey'],
   TemplatePublicationAdapter

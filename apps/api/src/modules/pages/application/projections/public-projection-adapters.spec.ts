@@ -4,6 +4,7 @@ import {
   chooseYourHeartTemplate,
   chooseYourHeartDefaultGraph,
   monthByMonthTemplate,
+  pressedNoteTemplate,
   secretLetterTemplate,
   templateRegistry,
 } from '@letterly/templates';
@@ -106,12 +107,29 @@ const monthByMonth = {
   },
 } satisfies PublicProjectionContext;
 
+const pressedNote = {
+  canonicalUrl: 'https://letterly.example/p/pressed-note',
+  template: {
+    registryKey: 'thank-you.pressed-note',
+    key: 'pressed-note',
+    version: 1,
+  },
+  page: {
+    displaySlug: 'pressed-note',
+    canonicalSlug: 'pressed-note',
+    template: { key: 'pressed-note' as const, version: 1 },
+    recipientName: 'Juliet',
+    mainMessage: 'Thank you for everything you do.',
+  },
+} satisfies PublicProjectionContext;
+
 const publicTransportContexts = {
   [secretLetterTemplate.registryKey]: letter,
   [chooseYourHeartTemplate.registryKey]: journey,
   [birthdayWishTemplate.registryKey]: birthdayWish,
   [anniversaryKeepsakeTemplate.registryKey]: anniversaryKeepsake,
   [monthByMonthTemplate.registryKey]: monthByMonth,
+  [pressedNoteTemplate.registryKey]: pressedNote,
 } satisfies Record<RegisteredTemplateKey, PublicProjectionContext>;
 
 type PublicProjectionResult = ReturnType<PublicProjectionAdapter['project']>;
@@ -273,6 +291,26 @@ describe('public transport projection adapters', () => {
         ...monthByMonth,
         page: {
           ...monthByMonth.page,
+          response: {
+            enabled: true,
+            requiredAnswers: false,
+            visitorMessageEnabled: true,
+            visitorMessagePrompt: 'Private message',
+            visitorMessagePrivacyText: 'Only the page creator can read this',
+            visitorMessageMaxLength: 2000,
+            textAnswerMaxLength: 2000,
+          },
+        },
+      }),
+    ).toHaveProperty('response', { enabled: false });
+  });
+
+  it('forces response disabled for Pressed Note even if input carries enabled response', () => {
+    expect(
+      project({
+        ...pressedNote,
+        page: {
+          ...pressedNote.page,
           response: {
             enabled: true,
             requiredAnswers: false,

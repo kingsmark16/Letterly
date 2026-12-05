@@ -31,7 +31,6 @@ type TemplatesPageProps = {
 };
 
 const plannedCategoryFilters = [
-  { key: "thank-you", name: "Thank You", icon: "thank-you" },
   { key: "just-because", name: "Just Because", icon: "just-because" },
 ] as const satisfies ReadonlyArray<{
   key: string;

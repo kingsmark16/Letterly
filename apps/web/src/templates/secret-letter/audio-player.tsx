@@ -93,7 +93,7 @@ export function SecretLetterAudioPlayer({
   compact?: boolean;
   fillWorkspace?: boolean;
   romantic?: boolean;
-  tone?: "default" | "moonlit" | "eucalyptus";
+  tone?: "default" | "moonlit" | "eucalyptus" | "sage";
   formatLabel?: string;
 }): React.JSX.Element {
   const hasTrack = Boolean(src?.trim() || youtubeVideoId?.trim());
@@ -1018,11 +1018,7 @@ export function SecretLetterAudioPlayer({
                 title={muted ? "Unmute song" : "Mute song"}
                 disabled={!hasTrack}
               >
-                {romantic ? (
-                  <MusicIcon name="volume" />
-                ) : (
-                  <span className={styles.muteIcon} aria-hidden="true" />
-                )}
+                <MusicIcon name={muted ? "volumeMuted" : "volume"} />
               </button>
 
               <span className={styles.time}>

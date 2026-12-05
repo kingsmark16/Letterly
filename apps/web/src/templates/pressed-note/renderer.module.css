@@ -1,0 +1,1262 @@
+.rootFrame {
+  --pn-canvas-top: #f7f4ee;
+  --pn-canvas-mid: #efece4;
+  --pn-canvas-deep: #e6e2d7;
+  --pn-paper: #fdfcfa;
+  --pn-paper-tint: #f8f5ef;
+  --pn-surface-sage: #ebf2ed;
+  --pn-border: #ced9d1;
+  --pn-border-strong: #9bb3a4;
+  --pn-ink: #192e25;
+  --pn-ink-muted: #3a5247;
+  --pn-sage-accent: #2b5342;
+  --pn-sage-deep: #21392e;
+  --pn-pocket-top: #3e5e4f;
+  --pn-pocket-mid: #314d40;
+  --pn-pocket-deep: #253b31;
+  --pn-cotton-bright: #faf8f4;
+  --pn-cotton-soft: #e2ebe5;
+  --pn-focus-light: #24503e;
+  --pn-focus-dark: #e2ebe5;
+
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(74, 107, 92, 0.1), transparent 44%),
+    radial-gradient(
+      circle at 84% 20%,
+      rgba(155, 179, 164, 0.22),
+      transparent 46%
+    ),
+    linear-gradient(
+      172deg,
+      var(--pn-canvas-top) 0%,
+      var(--pn-canvas-mid) 50%,
+      var(--pn-canvas-deep) 100%
+    );
+  color: var(--pn-ink);
+  overflow-x: clip;
+}
+
+.previewRootFrame {
+  min-height: 100%;
+}
+
+.root {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+.previewRootFrame .root {
+  min-height: 100%;
+}
+
+.skipLink {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  background: var(--pn-sage-deep);
+  color: var(--pn-cotton-bright);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 180ms ease;
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--pn-focus-light);
+  outline-offset: 3px;
+}
+
+/* ============================================================================
+   Opening Pocket Envelope & Embossed Botanical Seal Overlay
+   ============================================================================ */
+
+.pocketOverlay {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem) clamp(1rem, 3vw, 2rem);
+  box-sizing: border-box;
+}
+
+.previewRootFrame .pocketOverlay {
+  min-height: 100%;
+  padding: 1.25rem 1rem;
+}
+
+/* No-JS fallback: immediately reveal the letter when not hydrated and not locked */
+.root:not([data-hydrated]):not([data-locked]) .pocketOverlay {
+  display: none;
+}
+
+/* Opened state: hide overlay cleanly */
+.root[data-opened="true"]:not([data-resetting="true"]) .pocketOverlay {
+  display: none;
+}
+
+/* Before opening (when JS hydrated): hide main content so overlay is focused */
+.root[data-hydrated="true"]:not([data-opened="true"]) .mainContent {
+  display: none;
+}
+
+.pocketStage {
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.pocketShell {
+  position: relative;
+  width: 100%;
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    180deg,
+    var(--pn-pocket-top) 0%,
+    var(--pn-pocket-mid) 56%,
+    var(--pn-pocket-deep) 100%
+  );
+  border: 1px solid rgba(33, 57, 46, 0.25);
+  box-shadow:
+    0 24px 60px rgba(25, 46, 37, 0.18),
+    0 4px 16px rgba(25, 46, 37, 0.08);
+  padding: clamp(0.85rem, 2.5vw, 1.25rem) clamp(0.85rem, 2.5vw, 1.25rem) 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tuckedCard {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+  padding: clamp(1.4rem, 3.6vw, 2.15rem) clamp(1.15rem, 3.5vw, 2rem)
+    clamp(2.2rem, 4.5vw, 2.85rem);
+  border-radius: 1.1rem 1.1rem 0.35rem 0.35rem;
+  background: linear-gradient(
+    180deg,
+    var(--pn-paper) 0%,
+    var(--pn-paper-tint) 100%
+  );
+  border: 1px solid var(--pn-border);
+  box-shadow: 0 10px 26px rgba(25, 46, 37, 0.14);
+  color: var(--pn-ink);
+}
+
+.tuckedCardBorder {
+  position: absolute;
+  inset: 0.55rem;
+  border: 1px solid rgba(43, 83, 66, 0.18);
+  border-radius: 0.75rem;
+  pointer-events: none;
+}
+
+.coverKicker {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  background: var(--pn-surface-sage);
+  border: 1px solid var(--pn-border);
+  color: var(--pn-sage-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.coverForLabel {
+  margin: 0.25rem 0 0;
+  color: var(--pn-ink-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.coverRecipient {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.95rem, 5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--pn-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.coverSubtitle {
+  margin: 0;
+  max-width: 30ch;
+  color: var(--pn-ink-muted);
+  font-size: 0.96rem;
+  line-height: 1.48;
+  text-wrap: balance;
+}
+
+.coverBotanicalStage {
+  width: 100%;
+  max-width: 15rem;
+  margin-top: 0.15rem;
+}
+
+.coverBotanicalSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pocketFront {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.95rem;
+  margin-top: -1.35rem;
+  margin-inline: calc(clamp(0.85rem, 2.5vw, 1.25rem) * -1);
+  padding: 2.35rem clamp(1.25rem, 4vw, 2.25rem) clamp(1.75rem, 4vw, 2.35rem);
+  background: linear-gradient(180deg, #355346 0%, #2c463a 55%, #22372e 100%);
+  border-top: 1px solid rgba(250, 248, 244, 0.26);
+  box-shadow: 0 -10px 26px rgba(17, 34, 27, 0.24);
+  color: var(--pn-cotton-bright);
+}
+
+.pocketFoldLines {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(26deg, rgba(250, 248, 244, 0.06) 0%, transparent 44%),
+    linear-gradient(154deg, rgba(250, 248, 244, 0.06) 0%, transparent 44%);
+  pointer-events: none;
+}
+
+.waxSealButton {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 4.15rem;
+  height: 4.15rem;
+  margin-top: -4.45rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid rgba(232, 239, 233, 0.72);
+  background: radial-gradient(
+    circle at 34% 30%,
+    #406454 0%,
+    #294338 62%,
+    #1c3027 100%
+  );
+  color: var(--pn-cotton-bright);
+  box-shadow:
+    0 10px 24px rgba(15, 30, 24, 0.42),
+    0 0 0 4px rgba(250, 248, 244, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.waxSealButton:hover:not(:disabled) {
+  transform: scale(1.06);
+  border-color: #ffffff;
+  box-shadow:
+    0 12px 28px rgba(15, 30, 24, 0.5),
+    0 0 0 6px rgba(250, 248, 244, 0.28);
+}
+
+.waxSealButton:focus-visible {
+  outline: 2px solid var(--pn-focus-dark);
+  outline-offset: 4px;
+}
+
+.waxSealButton:disabled {
+  cursor: default;
+}
+
+.waxSealRing {
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(247, 244, 238, 0.48);
+}
+
+.sealSprigSvg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.pocketLead {
+  position: relative;
+  margin: 0.25rem 0 0;
+  max-width: 38ch;
+  color: var(--pn-cotton-soft);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.openNoteButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  min-width: 14rem;
+  padding: 0.75rem 1.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 248, 244, 0.9);
+  background: var(--pn-cotton-bright);
+  color: var(--pn-ink);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 24px rgba(14, 28, 22, 0.28);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.openNoteButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow:
+    0 14px 30px rgba(14, 28, 22, 0.34),
+    0 0 0 3px rgba(250, 248, 244, 0.25);
+}
+
+.openNoteButton:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.openNoteButton:focus-visible {
+  outline: 2px solid var(--pn-focus-dark);
+  outline-offset: 3px;
+}
+
+.openNoteButton:disabled {
+  opacity: 0.8;
+  cursor: default;
+}
+
+.actionButtonIcon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+
+.pocketHint {
+  position: relative;
+  margin: 0;
+  color: var(--pn-cotton-soft);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  max-width: 34ch;
+}
+
+/* ============================================================================
+   Locked Password Prompt Styling (Sunlit Cotton Card)
+   ============================================================================ */
+
+.lockedOpeningScene {
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+.passwordPrompt {
+  width: 100%;
+}
+
+.passwordPrompt [data-unlock-card] {
+  border-radius: 1.5rem;
+  padding: clamp(1.6rem, 4vw, 2.5rem);
+  background: var(--pn-paper);
+  border: 1px solid var(--pn-border-strong);
+  box-shadow: 0 22px 54px rgba(25, 46, 37, 0.12);
+  color: var(--pn-ink);
+}
+
+.passwordPrompt [data-unlock-copy] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.passwordPrompt [data-unlock-kicker] {
+  margin: 0;
+  color: var(--pn-sage-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.passwordPrompt [data-unlock-title] {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.65rem, 4vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.16;
+  color: var(--pn-ink);
+}
+
+.passwordPrompt [data-unlock-intro] {
+  margin: 0;
+  color: var(--pn-ink-muted);
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.passwordPrompt [data-unlock-form] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.passwordPrompt [data-unlock-label] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--pn-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.passwordPrompt [data-unlock-field] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 0.5rem 0 0.85rem;
+  border-radius: 0.85rem;
+  background: #f4f7f5;
+  border: 1px solid var(--pn-border-strong);
+}
+
+.passwordPrompt [data-unlock-field]:focus-within {
+  border-color: var(--pn-focus-light);
+  box-shadow: 0 0 0 2px rgba(43, 83, 66, 0.2);
+}
+
+.passwordPrompt [data-unlock-field-mark] {
+  color: var(--pn-sage-accent);
+  font-size: 0.85rem;
+}
+
+.passwordPrompt [data-password-input] {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--pn-ink);
+  font-size: 1rem;
+  outline: none;
+}
+
+.passwordPrompt [data-password-input]::placeholder {
+  color: #546d62;
+}
+
+.passwordPrompt [data-password-toggle] {
+  min-width: 2.75rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--pn-border-strong);
+  background: var(--pn-paper);
+  color: var(--pn-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.passwordPrompt [data-password-toggle]:focus-visible {
+  outline: 2px solid var(--pn-focus-light);
+  outline-offset: 2px;
+}
+
+.passwordPrompt [data-unlock-error] {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  background: var(--pn-surface-sage);
+  border: 1px solid var(--pn-border-strong);
+  border-left: 3px solid var(--pn-focus-light);
+  color: var(--pn-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.passwordPrompt [data-unlock-submit] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--pn-sage-deep);
+  background: linear-gradient(135deg, #2b5342 0%, #21392e 100%);
+  color: var(--pn-cotton-bright);
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.passwordPrompt [data-unlock-submit]:focus-visible {
+  outline: 2px solid var(--pn-focus-light);
+  outline-offset: 3px;
+}
+
+/* ============================================================================
+   Unfolded Pressed Note Keepsake Shell
+   ============================================================================ */
+
+.mainContent {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem) clamp(1rem, 3.2vw, 2rem)
+    clamp(3rem, 6vw, 4.75rem);
+  box-sizing: border-box;
+}
+
+.keepsakeShell {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.srOnlyHeading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.srOnlyHeading:focus {
+  outline: none;
+}
+
+/* ============================================================================
+   Hero Section & Top Bar
+   ============================================================================ */
+
+.heroSection {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3.5vw, 2.4rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    180deg,
+    var(--pn-paper) 0%,
+    var(--pn-paper-tint) 100%
+  );
+  border: 1px solid var(--pn-border);
+  box-shadow: 0 18px 48px rgba(25, 46, 37, 0.08);
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(43, 83, 66, 0.16);
+}
+
+.editionMark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--pn-sage-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.editionDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--pn-sage-accent);
+}
+
+.topBarActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.audioSlot {
+  display: flex;
+  align-items: center;
+  color: var(--pn-ink);
+}
+
+.replayButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--pn-border-strong);
+  background: var(--pn-surface-sage);
+  color: var(--pn-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.replayButton:hover {
+  background: #dce8e0;
+  border-color: var(--pn-sage-accent);
+  color: var(--pn-sage-deep);
+}
+
+.replayButton:focus-visible {
+  outline: 2px solid var(--pn-focus-light);
+  outline-offset: 2px;
+}
+
+.replayIcon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.heroEditorial {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.heroEyebrow {
+  margin: 0;
+  color: var(--pn-sage-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(2rem, 4.6vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--pn-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.heroLead {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--pn-ink-muted);
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  line-height: 1.65;
+}
+
+.heroCrestFrame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.1rem;
+  border-radius: 1.25rem;
+  background: var(--pn-surface-sage);
+  border: 1px solid var(--pn-border);
+}
+
+.heroCrestInnerBorder {
+  position: absolute;
+  inset: 0.5rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(43, 83, 66, 0.14);
+  pointer-events: none;
+}
+
+.heroCrestSvg {
+  width: min(100%, 12.25rem);
+  height: auto;
+  display: block;
+}
+
+.heroCrestCaption {
+  color: var(--pn-ink-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ============================================================================
+   Section Headers & Gratitude Highlight Notes
+   ============================================================================ */
+
+.sectionHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 1.1rem;
+}
+
+.sectionEyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--pn-sage-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--pn-ink);
+}
+
+.sectionSubhint {
+  margin: 0;
+  color: var(--pn-ink-muted);
+  font-size: 0.86rem;
+}
+
+.notesSection {
+  width: 100%;
+}
+
+.notesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.noteCardButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-height: 8.5rem;
+  padding: 1.2rem;
+  border-radius: 1.15rem;
+  border: 1px solid var(--pn-border);
+  background: var(--pn-paper);
+  color: var(--pn-ink);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 8px 24px rgba(25, 46, 37, 0.05);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.noteCardButton:hover {
+  transform: translateY(-2px);
+  border-color: var(--pn-border-strong);
+  box-shadow: 0 12px 28px rgba(25, 46, 37, 0.09);
+}
+
+.noteCardButton[aria-pressed="true"] {
+  border-color: var(--pn-sage-accent);
+  background: var(--pn-surface-sage);
+  box-shadow: 0 12px 28px rgba(25, 46, 37, 0.11);
+}
+
+.noteCardButton:focus-visible {
+  outline: 2px solid var(--pn-focus-light);
+  outline-offset: 2px;
+}
+
+.noteCardTop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.noteNumber {
+  color: var(--pn-ink-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.noteTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #dce8e0;
+  border: 1px solid var(--pn-border-strong);
+  color: var(--pn-sage-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.inlineLeafIcon {
+  width: 0.72rem;
+  height: 0.72rem;
+}
+
+.noteTitle {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--pn-ink);
+  line-height: 1.25;
+}
+
+.noteDetail {
+  margin: 0;
+  color: var(--pn-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* ============================================================================
+   Photo Memory Gallery
+   ============================================================================ */
+
+.memorySection {
+  width: 100%;
+}
+
+.memoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.memoryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border-radius: 1.15rem;
+  background: var(--pn-paper);
+  border: 1px solid var(--pn-border);
+  box-shadow: 0 10px 26px rgba(25, 46, 37, 0.07);
+}
+
+.memoryMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--pn-ink-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.memoryViewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--pn-surface-sage);
+  border: 1px solid var(--pn-border);
+}
+
+.memoryImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.memoryFallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  color: var(--pn-ink-muted);
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.memoryCaption {
+  margin: 0;
+  color: var(--pn-ink);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================================================
+   Crisp Cotton-Linen Gratitude Letter Sheet
+   ============================================================================ */
+
+.letterSection {
+  width: 100%;
+}
+
+.letterPaper {
+  position: relative;
+  padding: clamp(1.75rem, 5vw, 3.5rem) clamp(1.35rem, 5vw, 3.75rem);
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, #ffffff 0%, var(--pn-paper-tint) 100%);
+  border: 1px solid var(--pn-border-strong);
+  box-shadow:
+    0 20px 52px rgba(25, 46, 37, 0.1),
+    inset 0 1px 0 #ffffff;
+  color: var(--pn-ink);
+  overflow: hidden;
+}
+
+.paperInnerBorder {
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid rgba(43, 83, 66, 0.2);
+  border-radius: 1rem;
+  pointer-events: none;
+}
+
+.paperHeaderRow {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(43, 83, 66, 0.18);
+}
+
+.paperKicker {
+  margin: 0 0 0.25rem;
+  color: var(--pn-sage-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.paperHeading {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--pn-ink);
+}
+
+.paperBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--pn-surface-sage);
+  border: 1px solid var(--pn-border);
+  color: var(--pn-sage-deep);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.paperSalutation {
+  position: relative;
+  margin: 1.75rem 0 1rem;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+  font-weight: 600;
+  color: var(--pn-ink);
+  overflow-wrap: anywhere;
+}
+
+.paperBody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  max-width: 66ch;
+}
+
+.paperParagraph {
+  margin: 0;
+  color: var(--pn-ink);
+  font-size: clamp(1rem, 1.4vw, 1.08rem);
+  line-height: 1.78;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.paperPagination {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(43, 83, 66, 0.18);
+}
+
+.paperPageBtn {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--pn-border-strong);
+  background: var(--pn-paper);
+  color: var(--pn-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.paperPageBtn:hover:not(:disabled) {
+  background: var(--pn-surface-sage);
+  border-color: var(--pn-sage-accent);
+}
+
+.paperPageBtn:focus-visible {
+  outline: 2px solid var(--pn-focus-light);
+  outline-offset: 2px;
+}
+
+.paperPageBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.paperPageIndicator {
+  color: var(--pn-ink-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.paperFooterRow {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(43, 83, 66, 0.18);
+}
+
+.paperSignoff {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.paperSignoffLabel {
+  color: var(--pn-ink-muted);
+  font-size: 0.9rem;
+}
+
+.paperSignoffName {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--pn-ink);
+  overflow-wrap: anywhere;
+}
+
+.sageSealButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--pn-border-strong);
+  background: var(--pn-surface-sage);
+  color: var(--pn-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.sageSealButton:hover {
+  background: #dce8e0;
+  border-color: var(--pn-sage-accent);
+}
+
+.sageSealButton[aria-pressed="true"] {
+  background: var(--pn-sage-deep);
+  border-color: var(--pn-sage-deep);
+  color: var(--pn-cotton-bright);
+}
+
+.sageSealButton:focus-visible {
+  outline: 2px solid var(--pn-focus-light);
+  outline-offset: 2px;
+}
+
+.sealIcon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* ============================================================================
+   Report Slot & Preview Footer
+   ============================================================================ */
+
+.reportSlot {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.5rem;
+}
+
+.previewFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: var(--pn-paper);
+  border: 1px solid var(--pn-border);
+  color: var(--pn-ink-muted);
+  font-size: 0.88rem;
+}
+
+.previewFooter p {
+  margin: 0;
+}
+
+.previewFooterLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-block: 0.35rem;
+  color: var(--pn-sage-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.previewFooterLink:focus-visible {
+  outline: 2px solid var(--pn-focus-light);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   Responsive & Reduced Motion
+   ============================================================================ */
+
+@media (max-width: 56rem) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .notesGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 36rem) {
+  .topBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .paperInnerBorder {
+    inset: 0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skipLink,
+  .waxSealButton,
+  .openNoteButton,
+  .replayButton,
+  .noteCardButton,
+  .paperPageBtn,
+  .sageSealButton {
+    transition: none;
+  }
+}

@@ -533,10 +533,14 @@
 
 .muteButton {
   display: inline-flex;
-  min-height: 34px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  padding: 7px 10px;
+  padding: 0;
   border: 1px solid rgba(190, 7, 55, 0.2);
   border-radius: 999px;
   color: var(--red-deep, #be0737);
@@ -550,6 +554,17 @@
     background-color 180ms ease,
     border-color 180ms ease,
     transform 140ms ease;
+}
+
+.muteButton svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.muteButton[aria-pressed="true"] {
+  border-color: rgba(190, 7, 55, 0.56);
+  background: rgba(190, 7, 55, 0.12);
 }
 
 .muteButton:hover {
@@ -624,10 +639,6 @@
 
 .muteButton:active {
   transform: translateY(0) scale(0.98);
-}
-
-.muteIcon {
-  display: none;
 }
 
 .error {
@@ -725,10 +736,6 @@
   }
 
   .playButton {
-    padding-inline: 12px;
-  }
-
-  .muteButton {
     padding-inline: 12px;
   }
 
@@ -1573,6 +1580,12 @@
   background: rgba(30, 58, 138, 0.55);
 }
 
+.player[data-tone="moonlit"] .muteButton[aria-pressed="true"] {
+  border-color: #7dd3fc;
+  background: rgba(30, 58, 138, 0.72);
+  color: #f8fafc;
+}
+
 .player[data-tone="moonlit"] .progress {
   accent-color: #7dd3fc;
 }
@@ -1704,6 +1717,12 @@
   background: rgba(17, 94, 89, 0.55);
 }
 
+.player[data-tone="eucalyptus"] .muteButton[aria-pressed="true"] {
+  border-color: #5eead4;
+  background: rgba(17, 94, 89, 0.72);
+  color: #f0fdfa;
+}
+
 .player[data-tone="eucalyptus"] .progress {
   accent-color: #5eead4;
   background: linear-gradient(
@@ -1754,4 +1773,148 @@
 .player[data-tone="eucalyptus"] .errorRecoveryLink,
 .compactPlayer[data-tone="eucalyptus"] .errorRecoveryLink {
   color: #99f6e4;
+}
+
+/* Light Sunlit Sage & Cotton Linen botanical theme for Pressed Note */
+.player[data-tone="sage"] {
+  border-color: #9bb3a4;
+  background: linear-gradient(155deg, #fdfcfa 0%, #f4f1ea 100%);
+  box-shadow:
+    0 14px 32px rgba(25, 46, 37, 0.14),
+    inset 0 1px 0 #ffffff;
+  color: #192e25;
+}
+
+.compactPlayer[data-tone="sage"] .youtubeDisclosure,
+.player[data-tone="sage"] .youtubeDisclosure {
+  color: #3a5247;
+}
+
+.compactPlayer[data-tone="sage"] .compactButton,
+.player[data-tone="sage"] .playButton {
+  background: linear-gradient(135deg, #2b5342 0%, #21392e 100%);
+  color: #faf8f4;
+  border: 1px solid #21392e;
+  box-shadow: 0 8px 18px rgba(25, 46, 37, 0.22);
+}
+
+.compactPlayer[data-tone="sage"] .compactButton:hover,
+.player[data-tone="sage"] .playButton:hover {
+  background: linear-gradient(135deg, #356651 0%, #2b5342 100%);
+  box-shadow: 0 11px 22px rgba(25, 46, 37, 0.3);
+}
+
+.compactPlayer[data-tone="sage"] .compactButton:focus-visible,
+.player[data-tone="sage"] .playButton:focus-visible,
+.player[data-tone="sage"] .muteButton:focus-visible,
+.player[data-tone="sage"] .progress:focus-visible {
+  outline: 2px solid #24503e;
+  outline-offset: 2px;
+}
+
+.player[data-tone="sage"] .note {
+  color: #faf8f4;
+  background: #2b5342;
+  box-shadow: 0 7px 16px rgba(25, 46, 37, 0.22);
+}
+
+.player[data-tone="sage"] .title {
+  color: #192e25;
+}
+
+.player[data-tone="sage"] .time,
+.player[data-tone="sage"] .emptyTrack {
+  color: #3a5247;
+}
+
+.player[data-tone="sage"] .disc {
+  background: radial-gradient(
+    circle at 38% 35%,
+    #355346 0%,
+    #22372e 55%,
+    #16261f 100%
+  );
+  border-color: #9bb3a4;
+  box-shadow: 0 10px 22px rgba(25, 46, 37, 0.24);
+}
+
+.player[data-tone="sage"] .discMarker {
+  background: #ebf2ed;
+  box-shadow:
+    0 0 0 3px rgba(155, 179, 164, 0.3),
+    0 0 12px rgba(235, 242, 237, 0.8);
+}
+
+.player[data-tone="sage"] .discLabel {
+  background: radial-gradient(circle at 35% 35%, #d6e4db, #58816c 55%, #2b5342);
+  border-color: rgba(250, 248, 244, 0.85);
+}
+
+.player[data-tone="sage"] .muteButton {
+  background: #ebf2ed;
+  border-color: #9bb3a4;
+  color: #192e25;
+}
+
+.player[data-tone="sage"] .muteButton:hover {
+  border-color: #2b5342;
+  background: #dce8e0;
+}
+
+.player[data-tone="sage"] .muteButton[aria-pressed="true"] {
+  border-color: #21392e;
+  background: #2b5342;
+  color: #faf8f4;
+}
+
+.player[data-tone="sage"] .progress {
+  accent-color: #2b5342;
+  background: linear-gradient(
+    90deg,
+    #2b5342 var(--progress-position, 0%),
+    rgba(43, 83, 66, 0.2) var(--progress-position, 0%)
+  );
+}
+
+.player[data-tone="sage"] .progress::-webkit-slider-runnable-track,
+.player[data-tone="sage"] .progress::-moz-range-track {
+  background: transparent;
+}
+
+.player[data-tone="sage"] .progress::-moz-range-progress {
+  background: #2b5342;
+}
+
+.player[data-tone="sage"] .progress::-webkit-slider-thumb,
+.player[data-tone="sage"] .progress::-moz-range-thumb {
+  background: #21392e;
+  border-color: #fdfcfa;
+  box-shadow: 0 3px 10px rgba(25, 46, 37, 0.28);
+}
+
+.player[data-tone="sage"] .youtubeEmbed,
+.compactPlayer[data-tone="sage"] .youtubeEmbed {
+  background: #1c3027;
+}
+
+.player[data-tone="sage"] .confettiHeart {
+  color: #3f6755;
+}
+
+.player[data-tone="sage"] .confettiPetal {
+  background: linear-gradient(145deg, #c8dbd0, #58816c);
+}
+
+.player[data-tone="sage"] .confettiSpark {
+  background: #8aa998;
+}
+
+.player[data-tone="sage"] .error,
+.compactPlayer[data-tone="sage"] .error {
+  color: #192e25;
+}
+
+.player[data-tone="sage"] .errorRecoveryLink,
+.compactPlayer[data-tone="sage"] .errorRecoveryLink {
+  color: #2b5342;
 }

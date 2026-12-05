@@ -48,4 +48,9 @@ export type PublicTemplatePresentationProps =
       registryKey: "monthsary.month-by-month";
       version: 1;
       payload: SecretLetterPresentationPayload;
+    }
+  | {
+      registryKey: "thank-you.pressed-note";
+      version: 1;
+      payload: SecretLetterPresentationPayload;
     };

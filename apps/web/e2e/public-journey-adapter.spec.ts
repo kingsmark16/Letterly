@@ -254,6 +254,31 @@ test("registered public templates stay readable and keyboard usable on mobile wi
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+
+  await page.goto("/p/fixture-thank-you");
+  const openThankYou = page.getByRole("button", {
+    name: "Break the seal and open your thank you note",
+    exact: true,
+  });
+  await expect(openThankYou).toBeVisible();
+  await openThankYou.focus();
+  await expect(openThankYou).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Thank You, Grateful Reader",
+      exact: true,
+    }),
+  ).toBeFocused();
+  await expect(
+    page.getByText("Dear Grateful Reader,", { exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
 });
 
 test("public template routes load only their registered renderer bundle", async ({
@@ -304,6 +329,7 @@ test("public template routes load only their registered renderer bundle", async 
       includesSecretLetter: source.includes("Open your letter"),
       includesChooseYourHeart: source.includes("Return to letter"),
       includesMonthByMonth: source.includes("Turn the calendar page"),
+      includesPressedNote: source.includes("Break the seal & open"),
     };
     await context.close();
     return bundle;
@@ -321,6 +347,10 @@ test("public template routes load only their registered renderer bundle", async 
     "/p/fixture-monthsary",
     "Turn the calendar page and open your monthsary letter",
   );
+  const pressedNote = await inspectRoute(
+    "/p/fixture-thank-you",
+    "Break the seal and open your thank you note",
+  );
 
   console.info(
     JSON.stringify({
@@ -328,14 +358,21 @@ test("public template routes load only their registered renderer bundle", async 
       secretLetter,
       chooseYourHeart,
       monthByMonth,
+      pressedNote,
     }),
   );
   expect(secretLetter.includesSecretLetter).toBe(true);
   expect(secretLetter.includesChooseYourHeart).toBe(false);
   expect(secretLetter.includesMonthByMonth).toBe(false);
+  expect(secretLetter.includesPressedNote).toBe(false);
   expect(chooseYourHeart.includesChooseYourHeart).toBe(true);
   expect(chooseYourHeart.includesSecretLetter).toBe(false);
   expect(chooseYourHeart.includesMonthByMonth).toBe(false);
+  expect(chooseYourHeart.includesPressedNote).toBe(false);
   expect(monthByMonth.includesMonthByMonth).toBe(true);
   expect(monthByMonth.includesChooseYourHeart).toBe(false);
+  expect(monthByMonth.includesPressedNote).toBe(false);
+  expect(pressedNote.includesPressedNote).toBe(true);
+  expect(pressedNote.includesChooseYourHeart).toBe(false);
+  expect(pressedNote.includesMonthByMonth).toBe(false);
 });

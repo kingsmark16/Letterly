@@ -40,6 +40,10 @@ close together. Templates consume validated render models from
 | `month-by-month/calendar-cover-leaf.tsx` and `month-by-month/first-section.tsx` | Interactive brushed-silver binder calendar leaf cover with curled peel corner and botanical calendar editorial hero |
 | `month-by-month/use-month-by-month-opening.ts` | Interruptible GSAP calendar turn and replay hook, locked password focus, and heading focus transfer |
 | `month-by-month/preview.tsx` and `month-by-month/thumbnail.tsx` | Frosted Eucalyptus sample monthsary preview and miniature calendar catalog thumbnail |
+| `pressed-note/renderer.tsx` | Pressed Note Sunlit Sage and Cotton Linen presentation, embossed wax-seal pocket-envelope ritual, and cotton paginated letter |
+| `pressed-note/sealed-pocket-cover.tsx` and `pressed-note/first-section.tsx` | Interactive embossed botanical seal pocket cover and pressed-cotton editorial hero |
+| `pressed-note/use-pressed-note-opening.ts` | Interruptible GSAP seal-break and tuck-back hook, locked password focus, and heading focus transfer |
+| `pressed-note/preview.tsx` and `pressed-note/thumbnail.tsx` | Sunlit Sage sample thank-you preview and miniature pocket-envelope catalog thumbnail |
 
 ## Conventions
 
@@ -87,5 +91,6 @@ close together. Templates consume validated render models from
 - [Birthday Wish template](../../../../docs/specs/0025-birthday-wish-template.md)
 - [Anniversary Keepsake template](../../../../docs/specs/0026-anniversary-keepsake-template.md)
 - [Month by Month template](../../../../docs/specs/0027-month-by-month-template.md)
+- [Pressed Note template](../../../../docs/specs/0028-pressed-note-template.md)
 
 _Drafted by /sync from the introducing change, worth a quick human pass._

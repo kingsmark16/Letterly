@@ -4,6 +4,7 @@ import { anniversaryKeepsakeOwnerProjectionAdapter } from './anniversary-keepsak
 import { birthdayWishOwnerProjectionAdapter } from './birthday-wish-owner-projection';
 import { chooseYourHeartOwnerProjectionAdapter } from './choose-your-heart-owner-projection';
 import { monthByMonthOwnerProjectionAdapter } from './month-by-month-owner-projection';
+import { pressedNoteOwnerProjectionAdapter } from './pressed-note-owner-projection';
 import type { TemplateOwnerProjectionAdapter } from './owner-projection';
 import { secretLetterOwnerProjectionAdapter } from './secret-letter-owner-projection';
 
@@ -13,6 +14,7 @@ const adapters = {
   'birthday.birthday-wish': birthdayWishOwnerProjectionAdapter,
   'anniversary.anniversary-keepsake': anniversaryKeepsakeOwnerProjectionAdapter,
   'monthsary.month-by-month': monthByMonthOwnerProjectionAdapter,
+  'thank-you.pressed-note': pressedNoteOwnerProjectionAdapter,
 } satisfies Record<
   (typeof templateDefinitions)[number]['definition']['registryKey'],
   TemplateOwnerProjectionAdapter

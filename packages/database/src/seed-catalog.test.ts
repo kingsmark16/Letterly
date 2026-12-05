@@ -111,7 +111,7 @@ test("catalog seed preserves launch templates and planned category statuses", as
       { key: "birthday", name: "Birthday", status: "ACTIVE" },
       { key: "anniversary", name: "Anniversary", status: "ACTIVE" },
       { key: "monthsary", name: "Monthsary", status: "ACTIVE" },
-      { key: "thank-you", name: "Thank You", status: "INACTIVE" },
+      { key: "thank-you", name: "Thank You", status: "ACTIVE" },
       { key: "appreciation", name: "Appreciation", status: "INACTIVE" },
     ],
   );
@@ -133,6 +133,12 @@ test("catalog seed preserves launch templates and planned category statuses", as
         categoryId_key: {
           categoryId: "category-id",
           key: "month-by-month",
+        },
+      },
+      {
+        categoryId_key: {
+          categoryId: "category-id",
+          key: "pressed-note",
         },
       },
     ],
@@ -170,6 +176,13 @@ test("catalog seed preserves launch templates and planned category statuses", as
         name: "Month by Month",
         description:
           "A frosted eucalyptus keepsake card with a calendar page turn ritual, photo memories, and music.",
+        displayOrder: 1,
+        status: "ACTIVE",
+      },
+      {
+        name: "Pressed Note",
+        description:
+          "A sunlit sage stationery keepsake with a botanical wax seal opening ritual, photo memories, and music.",
         displayOrder: 1,
         status: "ACTIVE",
       },
@@ -234,6 +247,17 @@ test("catalog seed preserves launch templates and planned category statuses", as
         templateId: "template-5",
         version: 1,
         registryKey: "monthsary.month-by-month",
+        status: "ACTIVE",
+      },
+      select: { id: true, registryKey: true, version: true, templateId: true },
+    },
+    {
+      where: { templateId_version: { templateId: "template-6", version: 1 } },
+      update: {},
+      create: {
+        templateId: "template-6",
+        version: 1,
+        registryKey: "thank-you.pressed-note",
         status: "ACTIVE",
       },
       select: { id: true, registryKey: true, version: true, templateId: true },

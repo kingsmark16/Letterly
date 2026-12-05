@@ -497,3 +497,184 @@ test("Published Month by Month Analytics hides Responses and inbox links (AC-5)"
   await expect(page.getByText("Unread", { exact: true })).toHaveCount(0);
   expect(submissionsRequested).toBe(false);
 });
+
+test("Pressed Note editor exposes Words, Photos, and Music without Questions and updates preview live (AC-5)", async ({
+  page,
+}) => {
+  let savedRecipient = "Hannah";
+  let version = 1;
+  await page.route(`**/api/v1/pages/${pageId}`, async (route) => {
+    if (route.request().method() === "PATCH") {
+      const body = route.request().postDataJSON() as {
+        recipientName?: string;
+      };
+      if (typeof body.recipientName === "string") {
+        savedRecipient = body.recipientName;
+      }
+      version += 1;
+    }
+    await route.fulfill({
+      status: 200,
+      json: {
+        ...ownerPage(
+          version,
+          savedRecipient,
+          "Thank you for everything you do.",
+          "2026-08-20T00:05:00.000Z",
+        ),
+        template: {
+          id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          key: "pressed-note",
+          name: "Pressed Note",
+          templateVersionId: "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+          version: 1,
+          registryKey: "thank-you.pressed-note",
+        },
+      },
+    });
+  });
+
+  await page.goto(`/dashboard/pages/${pageId}/edit?section=content`);
+  const tablist = page.getByRole("tablist", { name: "Letter content areas" });
+  await expect(
+    tablist.getByRole("tab", { name: "Words", exact: true }),
+  ).toBeVisible();
+  await expect(
+    tablist.getByRole("tab", { name: "Photos", exact: true }),
+  ).toBeVisible();
+  await expect(
+    tablist.getByRole("tab", { name: "Music", exact: true }),
+  ).toBeVisible();
+  await expect(
+    tablist.getByRole("tab", { name: "Questions", exact: true }),
+  ).toHaveCount(0);
+
+  await page.locator("#recipientName").fill("Elena");
+  const previewTab = page.getByRole("tab", { name: "Preview", exact: true });
+  if (await previewTab.isVisible()) {
+    await previewTab.click();
+  } else {
+    await page.getByRole("button", { name: "Open editor sections" }).click();
+    await page.getByRole("menuitem", { name: "Preview" }).click();
+  }
+  const previewFrame = page.frameLocator(
+    'iframe[src="/editor-preview/pressed-note"]',
+  );
+  await expect(
+    previewFrame.getByText("Elena", { exact: true }).first(),
+  ).toBeVisible();
+
+  const writeTab = page.getByRole("tab", { name: "Write", exact: true });
+  if (await writeTab.isVisible()) {
+    await writeTab.click();
+  } else {
+    await page.getByRole("button", { name: "Open editor sections" }).click();
+    await page.getByRole("menuitem", { name: "Write" }).click();
+  }
+
+  await tablist.getByRole("tab", { name: "Music", exact: true }).click();
+  await page
+    .getByRole("group", { name: "Content navigation" })
+    .getByRole("button", { name: "Finish", exact: true })
+    .click();
+
+  await expect(page).toHaveURL(/section=overview/u);
+  const checklist = page.getByRole("region", {
+    name: "Field checklist",
+    exact: true,
+  });
+  await expect(
+    checklist.getByRole("region", { name: "Words", exact: true }),
+  ).toBeVisible();
+  await expect(
+    checklist.getByRole("region", { name: "Photos", exact: true }),
+  ).toBeVisible();
+  await expect(
+    checklist.getByRole("region", { name: "Music", exact: true }),
+  ).toBeVisible();
+  await expect(
+    checklist.getByRole("region", { name: "Questions", exact: true }),
+  ).toHaveCount(0);
+});
+
+test("Published Pressed Note Analytics and Settings hide Responses and reply copy (AC-5)", async ({
+  page,
+}) => {
+  let submissionsRequested = false;
+  await page.route(`**/api/v1/pages/${pageId}`, (route) =>
+    route.fulfill({
+      status: 200,
+      json: {
+        ...ownerPage(
+          2,
+          "Hannah",
+          "Thank you for everything you do.",
+          "2026-08-20T00:05:00.000Z",
+        ),
+        status: "PUBLISHED",
+        template: {
+          id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          key: "pressed-note",
+          name: "Pressed Note",
+          templateVersionId: "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+          version: 1,
+          registryKey: "thank-you.pressed-note",
+        },
+      },
+    }),
+  );
+  await page.route(`**/api/v1/pages/${pageId}/analytics**`, (route) =>
+    route.fulfill({
+      status: 200,
+      json: {
+        visitorDays: 30,
+        views: 7,
+        visitors: 3,
+        totalResponses: 0,
+        unreadResponses: 0,
+        averageActiveSeconds: 31,
+        measuredViews: 7,
+        activity: [
+          {
+            date: "2026-08-20",
+            views: 7,
+            visitors: 3,
+            responses: 0,
+            averageActiveSeconds: 31,
+            measuredViews: 7,
+          },
+        ],
+      },
+    }),
+  );
+  await page.route(`**/api/v1/pages/${pageId}/submissions**`, (route) => {
+    submissionsRequested = true;
+    return route.fulfill({
+      status: 200,
+      json: { items: [], nextCursor: null },
+    });
+  });
+
+  await page.goto(`/dashboard/pages/${pageId}/edit?section=analytics`);
+  await expect(page.getByText("Letter opens · last 30 days")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Recent responses" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /See all/u })).toHaveCount(0);
+  await expect(page.getByText("Unread", { exact: true })).toHaveCount(0);
+  expect(submissionsRequested).toBe(false);
+
+  await page.goto(`/dashboard/pages/${pageId}/edit?section=settings`);
+  await expect(
+    page.getByText(
+      "Stop visits through the public link. Your letter stays saved.",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Stop visits through the public link. Your letter and replies stay saved.",
+      { exact: true },
+    ),
+  ).toHaveCount(0);
+});

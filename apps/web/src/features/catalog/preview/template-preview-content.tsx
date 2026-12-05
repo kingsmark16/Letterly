@@ -53,7 +53,9 @@ export function TemplatePreviewContent({
                   ? styles.anniversaryPreviewScroll
                   : registration?.templateKey === "month-by-month"
                     ? styles.monthsaryPreviewScroll
-                    : ""
+                    : registration?.templateKey === "pressed-note"
+                      ? styles.thankYouPreviewScroll
+                      : ""
           }`}
           role="region"
           aria-label={registration?.previewLabel ?? "Template sample preview"}
@@ -70,7 +72,9 @@ export function TemplatePreviewContent({
                       ? styles.anniversaryPreview
                       : registration.templateKey === "month-by-month"
                         ? styles.monthsaryPreview
-                        : undefined
+                        : registration.templateKey === "pressed-note"
+                          ? styles.thankYouPreview
+                          : undefined
               }
             >
               <RegisteredTemplatePreview

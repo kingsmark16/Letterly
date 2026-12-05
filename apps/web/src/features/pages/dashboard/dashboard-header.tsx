@@ -36,7 +36,9 @@ export function DashboardHeader({
           ? "Search anniversary designs"
           : categoryKey === "monthsary"
             ? "Search monthsary designs"
-            : "Search categories and designs";
+            : categoryKey === "thank-you"
+              ? "Search thank you designs"
+              : "Search categories and designs";
   const { register, handleSubmit } = useForm<{ query: string }>({
     defaultValues: { query: "" },
   });

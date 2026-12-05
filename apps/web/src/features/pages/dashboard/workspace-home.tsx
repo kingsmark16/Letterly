@@ -45,6 +45,13 @@ const homeCategories: HomeCategory[] = [
     description: "Mark every month side by side.",
     isAvailable: true,
   },
+  {
+    key: "thank-you",
+    thumbnail: categoryThumbnails["thank-you"],
+    title: "Thank You",
+    description: "Send gratitude that stays.",
+    isAvailable: true,
+  },
 ];
 
 const benefits = [

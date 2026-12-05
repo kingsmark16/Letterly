@@ -19,6 +19,7 @@
     "./birthday-wish": "./src/birthday-wish.ts",
     "./anniversary-keepsake": "./src/anniversary-keepsake.ts",
     "./month-by-month": "./src/month-by-month.ts",
+    "./pressed-note": "./src/pressed-note.ts",
     "./choose-your-heart": "./src/choose-your-heart.ts",
     "./journey": "./src/journey.ts"
   },

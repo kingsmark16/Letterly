@@ -109,6 +109,11 @@ export {
   monthByMonthTemplate,
 } from "@letterly/templates/month-by-month";
 export {
+  pressedNoteContentSchema,
+  pressedNoteSettingsSchema,
+  pressedNoteTemplate,
+} from "@letterly/templates/pressed-note";
+export {
   templateRegistry,
   resolveTemplate,
   resolveTemplateFromDefinitions,

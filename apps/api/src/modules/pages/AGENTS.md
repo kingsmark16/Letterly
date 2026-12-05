@@ -155,5 +155,6 @@ This module owns authenticated page operations, page lifecycle commands, owner p
 - [Birthday Wish template](../../../../../docs/specs/0025-birthday-wish-template.md)
 - [Anniversary Keepsake template](../../../../../docs/specs/0026-anniversary-keepsake-template.md)
 - [Month by Month template](../../../../../docs/specs/0027-month-by-month-template.md)
+- [Pressed Note template](../../../../../docs/specs/0028-pressed-note-template.md)
 
 _Drafted by /sync from the introducing change, worth a quick human pass._

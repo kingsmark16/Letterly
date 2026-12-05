@@ -4,6 +4,7 @@ import { anniversaryKeepsakeDraftPolicy } from './anniversary-keepsake-draft';
 import { birthdayWishDraftPolicy } from './birthday-wish-draft';
 import { chooseYourHeartDraftPolicy } from './choose-your-heart-draft';
 import { monthByMonthDraftPolicy } from './month-by-month-draft';
+import { pressedNoteDraftPolicy } from './pressed-note-draft';
 import { secretLetterDraftPolicy } from './secret-letter-draft';
 import type { TemplateDraftPolicy } from './draft-policy';
 
@@ -13,6 +14,7 @@ const policies = {
   'birthday.birthday-wish': birthdayWishDraftPolicy,
   'anniversary.anniversary-keepsake': anniversaryKeepsakeDraftPolicy,
   'monthsary.month-by-month': monthByMonthDraftPolicy,
+  'thank-you.pressed-note': pressedNoteDraftPolicy,
 } satisfies Record<
   (typeof templateDefinitions)[number]['definition']['registryKey'],
   TemplateDraftPolicy

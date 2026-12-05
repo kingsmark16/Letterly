@@ -64,7 +64,10 @@ test("reference navigation reflows and the mobile menu restores focus", async ({
     await expect(
       navigation.getByRole("link", { name: "Monthsary", exact: true }),
     ).toHaveAttribute("href", "/templates/monthsary");
-    for (const category of ["Thank You", "Appreciation"]) {
+    await expect(
+      navigation.getByRole("link", { name: "Thank You", exact: true }),
+    ).toHaveAttribute("href", "/templates/thank-you");
+    for (const category of ["Appreciation"]) {
       await expect(
         navigation.getByText(category, { exact: true }),
       ).toBeVisible();
@@ -92,7 +95,7 @@ test("reference navigation reflows and the mobile menu restores focus", async ({
     await expect(
       navigation.getByText("Favorites", { exact: true }),
     ).toBeAttached();
-    await expect(navigation.getByText("Coming soon")).toHaveCount(3);
+    await expect(navigation.getByText("Coming soon")).toHaveCount(2);
     await expect(navigation.getByText("Sharing", { exact: true })).toHaveCount(
       0,
     );
@@ -299,6 +302,9 @@ test("workspace Home opens the reference based creation page", async ({
   await expect(
     page.getByRole("link", { name: "Browse Monthsary category" }),
   ).toHaveAttribute("href", "/templates/monthsary");
+  await expect(
+    page.getByRole("link", { name: "Browse Thank You category" }),
+  ).toHaveAttribute("href", "/templates/thank-you");
 
   const heroFigure = page.locator('figure[aria-label^="A pink envelope"]');
   const heroIllustration = heroFigure.locator("img");
@@ -351,7 +357,7 @@ test("workspace Home opens the reference based creation page", async ({
   ).toBeVisible();
 
   const categoryImages = page.locator("[data-category-thumbnail]");
-  await expect(categoryImages).toHaveCount(4);
+  await expect(categoryImages).toHaveCount(5);
 
   for (const width of [320, 390, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -397,7 +403,7 @@ test("workspace Home opens the reference based creation page", async ({
       width <= 672
         ? 2
         : Math.min(
-            4,
+            5,
             Math.max(1, Math.floor((grid.width + grid.gap) / (352 + grid.gap))),
           );
     expect(new Set(imageBoxes.map((box) => box.left)).size).toBe(

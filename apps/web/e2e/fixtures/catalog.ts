@@ -25,6 +25,10 @@ const fixtureIds: Record<string, { id: string; versionId: string }> = {
     id: "99999999-9999-4999-8999-999999999999",
     versionId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
   },
+  "thank-you.pressed-note": {
+    id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+    versionId: "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+  },
 };
 
 export const { catalogCategories, catalogTemplates } =

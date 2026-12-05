@@ -187,6 +187,46 @@ function renderMonthByMonth({
   );
 }
 
+function renderPressedNote({
+  page,
+  slug,
+  skipOpening,
+}: PublicTemplateContext): React.JSX.Element {
+  if ("state" in page || "publishedGraphVersion" in page)
+    throw new PublicPageUnavailableError();
+
+  return (
+    <PublicTemplateClientBoundary
+      registryKey="thank-you.pressed-note"
+      version={1}
+      payload={{
+        slug,
+        skipOpening,
+        model: {
+          ...(page.title !== undefined ? { title: page.title } : {}),
+          recipientName: page.recipientName,
+          mainMessage: page.mainMessage,
+          ...(page.creatorName !== undefined
+            ? { creatorName: page.creatorName }
+            : {}),
+          sections: [],
+          images: page.images,
+        },
+        ...(page.audio?.mediaUrl !== undefined
+          ? { audioUrl: page.audio.mediaUrl }
+          : {}),
+        ...(page.audio?.title !== undefined
+          ? { audioTitle: page.audio.title }
+          : {}),
+        ...(page.audio?.durationMilliseconds !== undefined
+          ? { audioDurationMilliseconds: page.audio.durationMilliseconds }
+          : {}),
+        ...(page.audioLink !== undefined ? { audioLink: page.audioLink } : {}),
+      }}
+    />
+  );
+}
+
 const publicPresentations = {
   "confession.secret-letter": {
     registryKey: "confession.secret-letter",
@@ -212,6 +252,11 @@ const publicPresentations = {
     registryKey: "monthsary.month-by-month",
     version: 1,
     implementation: renderMonthByMonth,
+  },
+  "thank-you.pressed-note": {
+    registryKey: "thank-you.pressed-note",
+    version: 1,
+    implementation: renderPressedNote,
   },
 } satisfies Record<
   WebTemplateId,

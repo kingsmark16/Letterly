@@ -142,7 +142,8 @@ interface EditorLetterPreviewProps {
     | "secret-letter"
     | "birthday-wish"
     | "anniversary-keepsake"
-    | "month-by-month";
+    | "month-by-month"
+    | "pressed-note";
   title: string;
   recipientName: string;
   mainMessage: string;
@@ -515,7 +516,9 @@ export function EditorLetterPreview({
                         ? "/editor-preview/anniversary-keepsake"
                         : templateKey === "month-by-month"
                           ? "/editor-preview/month-by-month"
-                          : "/editor-preview/secret-letter"
+                          : templateKey === "pressed-note"
+                            ? "/editor-preview/pressed-note"
+                            : "/editor-preview/secret-letter"
                   }
                   referrerPolicy="no-referrer"
                 />

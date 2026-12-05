@@ -32,7 +32,7 @@ export const categoryDefinitions = [
     name: "Thank You",
     description: "Put your gratitude into words.",
     displayOrder: 5,
-    status: "INACTIVE",
+    status: "ACTIVE",
   },
   {
     key: "appreciation",

@@ -39,6 +39,7 @@ _Every box is a suggested next action. You can skip a check when you understand 
 | 24  | Admin operations console                          | Enhancement   | in-progress |
 | 25  | Anniversary Keepsake template                      | Slice 14      | done        |
 | 26  | Month by Month template                            | Slice 15      | done        |
+| 27  | Pressed Note template                              | Slice 16      | done        |
 
 ## Foundations
 
@@ -577,6 +578,28 @@ Activate the Monthsary category and build the Month by Month template (`monthsar
 - [x] Sync it: `/sync` (updated template, pages API, and web template `AGENTS.md` context files)
 
 Spec [0027](../specs/0027-month-by-month-template.md)
+
+## Slice 16: Pressed Note template
+
+### 27. Pressed Note template, done
+
+Activate the Thank You category and build the Pressed Note template (`thank-you.pressed-note` version 1) with a light Sunlit Sage and Cotton Linen stationery palette, an embossed botanical seal and pocket-envelope card-slide opening ritual, paginated cotton letter stationery, photo memories, optional music, and optional password protection, without questions or visitor replies.
+
+**Done when:** the Thank You category and Pressed Note template are active in the catalog, creators can edit and publish Pressed Note drafts with Words, Photos, and Music tabs (and published Analytics without Responses or inbox links), visitors can break the embossed seal by pointer or keyboard to slide open the gratitude card, and contract, API, and browser suites pass with zero Axe violations.
+
+- [x] Design the Pressed Note template (spec): `/architect Pressed Note template` · [0028](../specs/0028-pressed-note-template.md)
+- [x] Build it: `/develop Pressed Note template`
+  - [x] Slice 1: Add `pressedNoteTemplate` in `@letterly/templates`, activate `thank-you` in the catalog, update shared contracts, and extend contract and catalog tests. Covers AC-1 and AC-2.
+  - [x] Slice 2: Register `thank-you.pressed-note` version 1 across API draft, publish, publication, persistence, owner projection, and public projection adapters with explicit response suppression and unit coverage. Covers AC-3 and AC-4.
+  - [x] Slice 3: Build the `Pressed Note` renderer, seal-break opening hook, Sunlit Sage tones, preview, thumbnail, and web registrations. Covers AC-5 through AC-9.
+  - [x] Slice 4: Update browser catalog fixtures and verify unit, API, and Playwright browser coverage with Axe checks across cover, unfolded, locked, preview, and audio states. Covers AC-10.
+- [x] Verify it: `/check verify Pressed Note template` (desktop and mobile Playwright checks pass 105/105 with 1 intentional skip across `web-template-registration`, `editor-controls`, `workspace-navigation`, `landing-foundation`, and `public-journey-adapter`, with 0 Axe WCAG AA violations across cover, unfolded keepsake, opened sage report dialog, locked screen, opened preview, and expanded sage audio player)
+- [x] Test it: `/test Pressed Note template`
+- [x] Review it: `/check review Pressed Note template` (independent read only review recorded at [the 2026-12-06 findings report](../reviews/2026-12-06-feat-thank-you-pressed-note-template.md); major, minor, and nits resolved and re-verified)
+- [x] Document it: `/document Pressed Note template` (recorded in `CHANGELOG.md`)
+- [x] Sync it: `/sync` (updated template, pages API, and web template `AGENTS.md` context files)
+
+Spec [0028](../specs/0028-pressed-note-template.md)
 
 ## Deferred
 

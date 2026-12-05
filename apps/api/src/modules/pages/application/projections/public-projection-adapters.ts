@@ -4,6 +4,7 @@ import { anniversaryKeepsakePublicProjection } from './anniversary-keepsake-publ
 import { birthdayWishPublicProjection } from './birthday-wish-public-projection';
 import { chooseYourHeartPublicProjection } from './choose-your-heart-public-projection';
 import { monthByMonthPublicProjection } from './month-by-month-public-projection';
+import { pressedNotePublicProjection } from './pressed-note-public-projection';
 import type { PublicProjectionAdapter } from './public-projection';
 import { secretLetterPublicProjection } from './secret-letter-public-projection';
 
@@ -13,6 +14,7 @@ const adapters = {
   'birthday.birthday-wish': birthdayWishPublicProjection,
   'anniversary.anniversary-keepsake': anniversaryKeepsakePublicProjection,
   'monthsary.month-by-month': monthByMonthPublicProjection,
+  'thank-you.pressed-note': pressedNotePublicProjection,
 } satisfies Record<
   (typeof templateDefinitions)[number]['definition']['registryKey'],
   PublicProjectionAdapter

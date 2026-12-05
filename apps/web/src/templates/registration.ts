@@ -55,6 +55,17 @@ const presentationMetadata = {
     publicDescription: "A personal monthsary keepsake shared through Letterly.",
     metadataTag: "month-by-month",
   },
+  "thank-you.pressed-note": {
+    previewDescription:
+      "A sunlit sage pocket envelope sealed with an embossed botanical crest that slides open into a gratitude letter.",
+    dialogDescription:
+      "Invite them to break the embossed botanical seal, then unfold a personal thank you note with photo memories and a soundtrack.",
+    previewLabel: "Pressed Note sample preview",
+    thumbnailAppearance: "letter",
+    publicTitle: "A Pressed Note on Letterly",
+    publicDescription: "A personal thank you note shared through Letterly.",
+    metadataTag: "pressed-note",
+  },
 } as const satisfies Record<
   (typeof templateDefinitions)[number]["definition"]["registryKey"],
   {

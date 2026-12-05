@@ -51,7 +51,7 @@ test("canonical browser catalog preserves launch IDs, metadata, capabilities, an
         displayOrder,
       })),
   );
-  assert.equal(catalogTemplates.length, 5);
+  assert.equal(catalogTemplates.length, 6);
   assert.deepEqual(
     catalogTemplates.map((template) => template.id),
     [
@@ -60,6 +60,7 @@ test("canonical browser catalog preserves launch IDs, metadata, capabilities, an
       "55555555-5555-4555-8555-555555555555",
       "77777777-7777-4777-8777-777777777777",
       "99999999-9999-4999-8999-999999999999",
+      "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
     ],
   );
   for (const [index, entry] of templateDefinitions.entries()) {

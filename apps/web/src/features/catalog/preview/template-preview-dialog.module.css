@@ -122,6 +122,19 @@
   min-height: 100%;
 }
 
+.thankYouPreviewScroll {
+  overflow: auto;
+  background: #f7f4ee;
+  border-color: #9bb3a4;
+}
+
+.thankYouPreview {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 100%;
+}
+
 .previewPaper {
   display: grid;
   place-items: center;

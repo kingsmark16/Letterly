@@ -13,6 +13,10 @@ import {
   monthByMonthTemplate,
 } from "@letterly/templates/month-by-month";
 import {
+  pressedNoteContentSchema,
+  pressedNoteTemplate,
+} from "@letterly/templates/pressed-note";
+import {
   chooseYourHeartDefaultGraph,
   chooseYourHeartTemplate,
 } from "@letterly/templates/choose-your-heart";
@@ -162,6 +166,24 @@ const templateContractFixtures = {
     },
     longPayload: {
       schema: monthByMonthContentSchema,
+      valid: maximumLetterContent,
+      invalid: overLimitLetterContent,
+    },
+  },
+  [pressedNoteTemplate.registryKey]: {
+    definition: pressedNoteTemplate,
+    optionalContent: {
+      recipientName: "Ari",
+      mainMessage: "A thank you note with no optional title or sign off.",
+      sections: [],
+    },
+    unsupportedContent: null,
+    unsupportedSettings: {
+      ...pressedNoteTemplate.defaultSettings,
+      autoPlayMusic: "sometimes",
+    },
+    longPayload: {
+      schema: pressedNoteContentSchema,
       valid: maximumLetterContent,
       invalid: overLimitLetterContent,
     },

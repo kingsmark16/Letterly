@@ -57,6 +57,15 @@ const previews = {
       ),
     ),
   },
+  "thank-you.pressed-note": {
+    registryKey: "thank-you.pressed-note",
+    version: 1,
+    implementation: dynamic(() =>
+      import("../../../templates/pressed-note/preview").then(
+        (module) => module.PressedNotePreview,
+      ),
+    ),
+  },
 } satisfies Record<WebTemplateId, WebTemplateImplementation<ComponentType>>;
 const resolvePreview = createWebTemplateImplementationRegistry(
   webTemplateRegistrations,

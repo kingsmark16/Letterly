@@ -197,4 +197,69 @@ export const publicLetterFixtures = {
     },
     recipientName: "Monthsary Reader",
   }),
+  "fixture-thank-you": publicSecretLetterResponseSchema.parse({
+    displaySlug: "fixture-thank-you",
+    canonicalUrl: "http://127.0.0.1:3100/p/fixture-thank-you",
+    template: {
+      registryKey: "thank-you.pressed-note",
+      key: "pressed-note",
+      version: 1,
+    },
+    title: "Thank you for being here",
+    recipientName: "Grateful Reader",
+    mainMessage:
+      "Thank you for showing up with such steady kindness whenever it mattered most.",
+    creatorName: "Sam",
+    sections: [],
+    images: [],
+    response: { enabled: false },
+  }),
+  "fixture-thank-you-rich": publicSecretLetterResponseSchema.parse({
+    displaySlug: "fixture-thank-you-rich",
+    canonicalUrl: "http://127.0.0.1:3100/p/fixture-thank-you-rich",
+    template: {
+      registryKey: "thank-you.pressed-note",
+      key: "pressed-note",
+      version: 1,
+    },
+    title: "Thank you for being here",
+    recipientName: "Grateful Reader",
+    mainMessage: paginatedMessage,
+    creatorName: "Sam",
+    sections: [],
+    images: [
+      {
+        imageId: "40000000-0000-4000-8000-000000000401",
+        caption: "Unavailable gratitude frame",
+        mediaUrl:
+          "/p/fixture-thank-you-rich/media/40000000-0000-4000-8000-000000000401",
+      },
+      {
+        imageId: "40000000-0000-4000-8000-000000000402",
+        caption: "Saved sunlit sage walk frame",
+        mediaUrl:
+          "/p/fixture-thank-you-rich/media/40000000-0000-4000-8000-000000000402",
+      },
+    ],
+    audioLink: {
+      id: "50000000-0000-4000-8000-000000000401",
+      provider: "YOUTUBE",
+      videoId: "abcdefghijk",
+      displayTitle: "Fixture Gratitude song",
+      durationSeconds: null,
+      metadataExpiresAt: null,
+    },
+    response: { enabled: false },
+  }),
+  "fixture-thank-you-locked": publicSecretLetterResponseSchema.parse({
+    state: "LOCKED",
+    displaySlug: "fixture-thank-you-locked",
+    canonicalUrl: "http://127.0.0.1:3100/p/fixture-thank-you-locked",
+    template: {
+      registryKey: "thank-you.pressed-note",
+      key: "pressed-note",
+      version: 1,
+    },
+    recipientName: "Grateful Reader",
+  }),
 };

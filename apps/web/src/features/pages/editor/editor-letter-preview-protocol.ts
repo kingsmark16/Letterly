@@ -11,7 +11,8 @@ export interface EditorLetterPreviewPayload {
     | "secret-letter"
     | "birthday-wish"
     | "anniversary-keepsake"
-    | "month-by-month";
+    | "month-by-month"
+    | "pressed-note";
   model: SecretLetterRenderModel;
   response: EnabledPublicResponseDescription | null;
   audio: {

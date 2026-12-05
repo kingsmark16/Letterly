@@ -4,6 +4,7 @@ import {
   chooseYourHeartDefaultGraph,
   chooseYourHeartTemplate,
   monthByMonthTemplate,
+  pressedNoteTemplate,
   secretLetterTemplate,
 } from '@letterly/templates';
 import { templateDefinitions } from '@letterly/templates/catalog';
@@ -161,6 +162,27 @@ const publicProjectionContexts = {
     template: monthByMonthTemplate,
     media: { images: [] },
   },
+  [pressedNoteTemplate.registryKey]: {
+    page: {
+      id: '66666666-6666-4666-8666-666666666666',
+      slug: 'long-pressed-note',
+      displaySlug: 'long-pressed-note',
+      content: {
+        ...compatibilityContent,
+        recipientName: 'Juliet',
+        mainMessage: longLetter,
+      },
+      settings: pressedNoteTemplate.defaultSettings,
+      templateVersion: {
+        registryKey: pressedNoteTemplate.registryKey,
+        version: pressedNoteTemplate.version,
+        template: { key: pressedNoteTemplate.renderer.key },
+      },
+      pageJourney: null,
+    },
+    template: pressedNoteTemplate,
+    media: { images: [] },
+  },
 } satisfies Record<RegisteredTemplateKey, PublicProjectionContext>;
 
 describe('public persistence projection template contracts', () => {
@@ -277,6 +299,22 @@ describe('public persistence projection template contracts', () => {
       template: {
         registryKey: 'monthsary.month-by-month',
         key: 'month-by-month',
+        version: 1,
+      },
+      response: { enabled: false },
+    });
+  });
+
+  it('always projects Pressed Note with response disabled', () => {
+    const context = publicProjectionContexts[pressedNoteTemplate.registryKey];
+    const adapter = resolvePublicProjectionAdapter(
+      context.page.templateVersion,
+    );
+    expect(adapter).toBeDefined();
+    expect(adapter?.project(context)).toMatchObject({
+      template: {
+        registryKey: 'thank-you.pressed-note',
+        key: 'pressed-note',
         version: 1,
       },
       response: { enabled: false },

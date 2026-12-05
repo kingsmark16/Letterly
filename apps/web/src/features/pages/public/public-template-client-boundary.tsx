@@ -46,6 +46,14 @@ const publicPresentations = {
       ),
     ),
   },
+  "thank-you.pressed-note": {
+    version: 1,
+    component: dynamic<PublicTemplatePresentationProps>(() =>
+      import("./pressed-note-presentation").then(
+        (module) => module.PressedNotePresentation,
+      ),
+    ),
+  },
 } satisfies Record<
   WebTemplateId,
   {

@@ -154,7 +154,8 @@ export interface PublicSecretLetterPage extends PublicPageBase {
       | 'secret-letter'
       | 'birthday-wish'
       | 'anniversary-keepsake'
-      | 'month-by-month';
+      | 'month-by-month'
+      | 'pressed-note';
     version: number;
   };
   title?: string;
