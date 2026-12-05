@@ -104,6 +104,11 @@ export {
   anniversaryKeepsakeTemplate,
 } from "@letterly/templates/anniversary-keepsake";
 export {
+  monthByMonthContentSchema,
+  monthByMonthSettingsSchema,
+  monthByMonthTemplate,
+} from "@letterly/templates/month-by-month";
+export {
   templateRegistry,
   resolveTemplate,
   resolveTemplateFromDefinitions,

@@ -21,6 +21,10 @@ const fixtureIds: Record<string, { id: string; versionId: string }> = {
     id: "77777777-7777-4777-8777-777777777777",
     versionId: "88888888-8888-4888-8888-888888888888",
   },
+  "monthsary.month-by-month": {
+    id: "99999999-9999-4999-8999-999999999999",
+    versionId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  },
 };
 
 export const { catalogCategories, catalogTemplates } =

@@ -3,6 +3,7 @@ import {
   birthdayWishTemplate,
   chooseYourHeartTemplate,
   chooseYourHeartDefaultGraph,
+  monthByMonthTemplate,
   secretLetterTemplate,
   templateRegistry,
 } from '@letterly/templates';
@@ -89,11 +90,28 @@ const anniversaryKeepsake = {
   },
 } satisfies PublicProjectionContext;
 
+const monthByMonth = {
+  canonicalUrl: 'https://letterly.example/p/month-by-month',
+  template: {
+    registryKey: 'monthsary.month-by-month',
+    key: 'month-by-month',
+    version: 1,
+  },
+  page: {
+    displaySlug: 'month-by-month',
+    canonicalSlug: 'month-by-month',
+    template: { key: 'month-by-month' as const, version: 1 },
+    recipientName: 'Juliet',
+    mainMessage: 'Happy monthsary keepsake.',
+  },
+} satisfies PublicProjectionContext;
+
 const publicTransportContexts = {
   [secretLetterTemplate.registryKey]: letter,
   [chooseYourHeartTemplate.registryKey]: journey,
   [birthdayWishTemplate.registryKey]: birthdayWish,
   [anniversaryKeepsakeTemplate.registryKey]: anniversaryKeepsake,
+  [monthByMonthTemplate.registryKey]: monthByMonth,
 } satisfies Record<RegisteredTemplateKey, PublicProjectionContext>;
 
 type PublicProjectionResult = ReturnType<PublicProjectionAdapter['project']>;
@@ -235,6 +253,26 @@ describe('public transport projection adapters', () => {
         ...anniversaryKeepsake,
         page: {
           ...anniversaryKeepsake.page,
+          response: {
+            enabled: true,
+            requiredAnswers: false,
+            visitorMessageEnabled: true,
+            visitorMessagePrompt: 'Private message',
+            visitorMessagePrivacyText: 'Only the page creator can read this',
+            visitorMessageMaxLength: 2000,
+            textAnswerMaxLength: 2000,
+          },
+        },
+      }),
+    ).toHaveProperty('response', { enabled: false });
+  });
+
+  it('forces response disabled for Month by Month even if input carries enabled response', () => {
+    expect(
+      project({
+        ...monthByMonth,
+        page: {
+          ...monthByMonth.page,
           response: {
             enabled: true,
             requiredAnswers: false,

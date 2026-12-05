@@ -43,4 +43,9 @@ export type PublicTemplatePresentationProps =
       registryKey: "anniversary.anniversary-keepsake";
       version: 1;
       payload: SecretLetterPresentationPayload;
+    }
+  | {
+      registryKey: "monthsary.month-by-month";
+      version: 1;
+      payload: SecretLetterPresentationPayload;
     };

@@ -79,7 +79,15 @@ function ResponseLoading(): React.JSX.Element {
   );
 }
 
-function ActivityLoading(): React.JSX.Element {
+function ActivityLoading({
+  supportsResponses,
+}: {
+  supportsResponses: boolean;
+}): React.JSX.Element {
+  const statLabels = supportsResponses
+    ? ["Views", "Visitors", "Responses", "Unread"]
+    : ["Views", "Visitors"];
+
   return (
     <div
       className={styles.loadingOverview}
@@ -92,7 +100,7 @@ function ActivityLoading(): React.JSX.Element {
       </p>
       <div aria-hidden="true">
         <div className={styles.stats}>
-          {["Views", "Visitors", "Responses", "Unread"].map((label) => (
+          {statLabels.map((label) => (
             <div className={styles.stat} key={label}>
               <span>{label}</span>
               <span className={`${styles.skeleton} ${styles.skeletonValue}`} />
@@ -121,15 +129,17 @@ function ActivityLoading(): React.JSX.Element {
               <div className={`${styles.skeleton} ${styles.skeletonChart}`} />
             </div>
           ))}
-          <div className={styles.replies}>
-            <div className={styles.sectionHeading}>
-              <h3>Recent responses</h3>
+          {supportsResponses ? (
+            <div className={styles.replies}>
+              <div className={styles.sectionHeading}>
+                <h3>Recent responses</h3>
+              </div>
+              <span
+                className={`${styles.skeleton} ${styles.skeletonDescription}`}
+              />
+              <ResponsePlaceholderRows />
             </div>
-            <span
-              className={`${styles.skeleton} ${styles.skeletonDescription}`}
-            />
-            <ResponsePlaceholderRows />
-          </div>
+          ) : null}
         </div>
       </div>
     </div>
@@ -273,7 +283,11 @@ export function EditorAnalytics({
       <header className={styles.heading}>
         <div>
           <h2>Overview</h2>
-          <p>See how people are reading and responding to your letter.</p>
+          <p>
+            {supportsResponses
+              ? "See how people are reading and responding to your letter."
+              : "See how people are reading your letter."}
+          </p>
         </div>
         <div
           className={styles.filter}
@@ -294,7 +308,7 @@ export function EditorAnalytics({
       </header>
 
       {analyticsQuery.isPending ? (
-        <ActivityLoading />
+        <ActivityLoading supportsResponses={supportsResponses} />
       ) : analyticsQuery.isError ? (
         <div className={styles.state} role="alert">
           <strong>Activity could not be loaded.</strong>

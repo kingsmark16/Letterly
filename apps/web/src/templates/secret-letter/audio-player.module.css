@@ -1613,3 +1613,145 @@
 .compactPlayer[data-tone="moonlit"] .errorRecoveryLink {
   color: #bae6fd;
 }
+
+/* Strictly cool-toned Frosted Eucalyptus & Deep Pine-Teal theme for Month by Month */
+.player[data-tone="eucalyptus"] {
+  border-color: rgba(153, 246, 228, 0.36);
+  background: linear-gradient(
+    145deg,
+    rgba(11, 39, 36, 0.96),
+    rgba(5, 19, 18, 0.98)
+  );
+  box-shadow:
+    0 16px 36px rgba(2, 10, 9, 0.62),
+    inset 0 1px 0 rgba(240, 253, 250, 0.16);
+  color: #f0fdfa;
+}
+
+.compactPlayer[data-tone="eucalyptus"] .youtubeDisclosure,
+.player[data-tone="eucalyptus"] .youtubeDisclosure {
+  color: #cbd5e1;
+}
+
+.compactPlayer[data-tone="eucalyptus"] .compactButton,
+.player[data-tone="eucalyptus"] .playButton {
+  background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 55%, #5eead4 100%);
+  color: #051312;
+  border: 1px solid rgba(204, 251, 241, 0.75);
+  box-shadow: 0 8px 20px rgba(2, 10, 9, 0.45);
+}
+
+.compactPlayer[data-tone="eucalyptus"] .compactButton:hover,
+.player[data-tone="eucalyptus"] .playButton:hover {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 55%, #99f6e4 100%);
+  box-shadow: 0 11px 22px rgba(5, 19, 18, 0.55);
+}
+
+.compactPlayer[data-tone="eucalyptus"] .compactButton:focus-visible,
+.player[data-tone="eucalyptus"] .playButton:focus-visible,
+.player[data-tone="eucalyptus"] .muteButton:focus-visible,
+.player[data-tone="eucalyptus"] .progress:focus-visible {
+  outline: 2px solid #5eead4;
+  outline-offset: 2px;
+}
+
+.player[data-tone="eucalyptus"] .note {
+  color: #f0fdfa;
+  background: #0f766e;
+  box-shadow: 0 7px 16px rgba(5, 19, 18, 0.45);
+}
+
+.player[data-tone="eucalyptus"] .title {
+  color: #f0fdfa;
+}
+
+.player[data-tone="eucalyptus"] .time,
+.player[data-tone="eucalyptus"] .emptyTrack {
+  color: #cbd5e1;
+}
+
+.player[data-tone="eucalyptus"] .disc {
+  background: radial-gradient(
+    circle at 38% 35%,
+    #133a36 0%,
+    #0a2220 55%,
+    #051312 100%
+  );
+  border-color: rgba(153, 246, 228, 0.36);
+  box-shadow: 0 10px 24px rgba(2, 10, 9, 0.65);
+}
+
+.player[data-tone="eucalyptus"] .discMarker {
+  background: #ccfbf1;
+  box-shadow:
+    0 0 0 3px rgba(94, 234, 212, 0.24),
+    0 0 14px rgba(153, 246, 228, 0.78);
+}
+
+.player[data-tone="eucalyptus"] .discLabel {
+  background: radial-gradient(circle at 35% 35%, #ccfbf1, #2dd4bf 55%, #115e59);
+  border-color: rgba(240, 253, 250, 0.75);
+}
+
+.player[data-tone="eucalyptus"] .muteButton {
+  background: rgba(5, 19, 18, 0.86);
+  border-color: rgba(153, 246, 228, 0.36);
+  color: #e2f5f2;
+}
+
+.player[data-tone="eucalyptus"] .muteButton:hover {
+  border-color: #5eead4;
+  background: rgba(17, 94, 89, 0.55);
+}
+
+.player[data-tone="eucalyptus"] .progress {
+  accent-color: #5eead4;
+  background: linear-gradient(
+    90deg,
+    #5eead4 var(--progress-position, 0%),
+    rgba(148, 163, 184, 0.3) var(--progress-position, 0%)
+  );
+}
+
+.player[data-tone="eucalyptus"] .progress::-webkit-slider-runnable-track,
+.player[data-tone="eucalyptus"] .progress::-moz-range-track {
+  background: transparent;
+}
+
+.player[data-tone="eucalyptus"] .progress::-moz-range-progress {
+  background: #5eead4;
+}
+
+.player[data-tone="eucalyptus"] .progress::-webkit-slider-thumb,
+.player[data-tone="eucalyptus"] .progress::-moz-range-thumb {
+  background: #ccfbf1;
+  border-color: #0f766e;
+  box-shadow: 0 3px 10px rgba(5, 19, 18, 0.48);
+}
+
+.player[data-tone="eucalyptus"] .youtubeEmbed,
+.compactPlayer[data-tone="eucalyptus"] .youtubeEmbed {
+  background: #081e1c;
+}
+
+.player[data-tone="eucalyptus"] .confettiHeart {
+  color: #5eead4;
+}
+
+.player[data-tone="eucalyptus"] .confettiPetal {
+  background: linear-gradient(145deg, #ccfbf1, #2dd4bf);
+}
+
+.player[data-tone="eucalyptus"] .confettiSpark {
+  background: #e2f5f2;
+}
+
+.player[data-tone="eucalyptus"] .error,
+.compactPlayer[data-tone="eucalyptus"] .error {
+  color: #f0fdfa;
+}
+
+.player[data-tone="eucalyptus"] .errorRecoveryLink,
+.compactPlayer[data-tone="eucalyptus"] .errorRecoveryLink {
+  color: #99f6e4;
+}

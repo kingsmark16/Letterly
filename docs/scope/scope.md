@@ -38,6 +38,7 @@ _Every box is a suggested next action. You can skip a check when you understand 
 | 23  | Birthday Wish template                             | Slice 13      | done        |
 | 24  | Admin operations console                          | Enhancement   | in-progress |
 | 25  | Anniversary Keepsake template                      | Slice 14      | done        |
+| 26  | Month by Month template                            | Slice 15      | done        |
 
 ## Foundations
 
@@ -554,6 +555,28 @@ Activate the Anniversary category and build the Anniversary Keepsake template (`
 - [x] Sync it: `/sync` (updated template, pages API, and web template `AGENTS.md` context files)
 
 Spec [0026](../specs/0026-anniversary-keepsake-template.md)
+
+## Slice 15: Month by Month template
+
+### 26. Month by Month template, done
+
+Activate the Monthsary category and build the Month by Month template (`monthsary.month-by-month` version 1) with a cool Frosted Eucalyptus and Deep Pine-Teal palette, a tactile calendar page turn opening ritual, paginated porcelain letter stationery, photo memories, optional music, and optional password protection, without questions or visitor replies.
+
+**Done when:** the Monthsary category and Month by Month template are active in the catalog, creators can edit and publish Month by Month drafts with Words, Photos, and Music tabs (and published Analytics without Responses or inbox links), visitors can turn the calendar leaf by pointer or keyboard to unfold the keepsake, and contract, API, and browser suites pass with zero Axe violations.
+
+- [x] Design the Month by Month template (spec): `/architect Month by Month template` · [0027](../specs/0027-month-by-month-template.md)
+- [x] Build it: `/develop Month by Month template`
+  - [x] Slice 1: Add `monthByMonthTemplate` in `@letterly/templates`, activate `monthsary` in the catalog, update shared contracts, and extend contract and catalog tests. Covers AC-1 and AC-2.
+  - [x] Slice 2: Register `monthsary.month-by-month` version 1 across API draft, publish, publication, persistence, owner projection, and public projection adapters with explicit response suppression and unit coverage. Covers AC-3 and AC-4.
+  - [x] Slice 3: Build the `Month by Month` renderer, calendar page turn hook, cool Frosted Eucalyptus tones, preview, thumbnail, and web registrations. Covers AC-5 through AC-9.
+  - [x] Slice 4: Update browser catalog fixtures and verify unit, API, and Playwright browser coverage with Axe checks across cover, unfolded, and locked states. Covers AC-10.
+- [x] Verify it: `/check verify Month by Month template` (desktop and mobile Playwright checks pass 97/97 across `web-template-registration`, `editor-controls`, `workspace-navigation`, `landing-foundation`, and `public-journey-adapter`, with 0 Axe WCAG AA violations across cover, unfolded keepsake, locked screen, opened preview, and expanded eucalyptus audio player)
+- [x] Test it: `/test Month by Month template`
+- [x] Review it: `/check review Month by Month template` (independent read only review recorded at [the 2026-12-05 findings report](../reviews/2026-12-05-feat-monthsary-month-by-month-template.md); blocker, majors, minors, and nits resolved and re-verified)
+- [x] Document it: `/document Month by Month template` (recorded in `CHANGELOG.md`)
+- [x] Sync it: `/sync` (updated template, pages API, and web template `AGENTS.md` context files)
+
+Spec [0027](../specs/0027-month-by-month-template.md)
 
 ## Deferred
 

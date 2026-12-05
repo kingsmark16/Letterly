@@ -1109,7 +1109,9 @@ export function SecretLetterDraftEditor({
                         ? "birthday-wish"
                         : page.template.key === "anniversary-keepsake"
                           ? "anniversary-keepsake"
-                          : "secret-letter"
+                          : page.template.key === "month-by-month"
+                            ? "month-by-month"
+                            : "secret-letter"
                     }
                     title={title}
                     recipientName={recipientName}
@@ -1207,7 +1209,9 @@ export function SecretLetterDraftEditor({
                     ? "birthday-wish"
                     : page.template.key === "anniversary-keepsake"
                       ? "anniversary-keepsake"
-                      : "secret-letter"
+                      : page.template.key === "month-by-month"
+                        ? "month-by-month"
+                        : "secret-letter"
                 }
                 title={title}
                 recipientName={recipientName}

@@ -3,6 +3,7 @@ import { templateDefinitions } from '@letterly/templates/catalog';
 import { anniversaryKeepsakePublicationAdapter } from './anniversary-keepsake-publication';
 import { birthdayWishPublicationAdapter } from './birthday-wish-publication';
 import { chooseYourHeartPublicationAdapter } from './choose-your-heart-publication';
+import { monthByMonthPublicationAdapter } from './month-by-month-publication';
 import { secretLetterPublicationAdapter } from './secret-letter-publication';
 import type { TemplatePublicationAdapter } from './publication-adapter';
 
@@ -11,6 +12,7 @@ const adapters = {
   'confession.choose-your-heart': chooseYourHeartPublicationAdapter,
   'birthday.birthday-wish': birthdayWishPublicationAdapter,
   'anniversary.anniversary-keepsake': anniversaryKeepsakePublicationAdapter,
+  'monthsary.month-by-month': monthByMonthPublicationAdapter,
 } satisfies Record<
   (typeof templateDefinitions)[number]['definition']['registryKey'],
   TemplatePublicationAdapter

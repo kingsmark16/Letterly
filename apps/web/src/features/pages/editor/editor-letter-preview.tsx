@@ -138,7 +138,11 @@ function MobileBrowserChrome(): React.JSX.Element {
 
 interface EditorLetterPreviewProps {
   standalone?: boolean;
-  templateKey?: "secret-letter" | "birthday-wish" | "anniversary-keepsake";
+  templateKey?:
+    | "secret-letter"
+    | "birthday-wish"
+    | "anniversary-keepsake"
+    | "month-by-month";
   title: string;
   recipientName: string;
   mainMessage: string;
@@ -509,7 +513,9 @@ export function EditorLetterPreview({
                       ? "/editor-preview/birthday-wish"
                       : templateKey === "anniversary-keepsake"
                         ? "/editor-preview/anniversary-keepsake"
-                        : "/editor-preview/secret-letter"
+                        : templateKey === "month-by-month"
+                          ? "/editor-preview/month-by-month"
+                          : "/editor-preview/secret-letter"
                   }
                   referrerPolicy="no-referrer"
                 />

@@ -9,6 +9,10 @@ import {
   birthdayWishTemplate,
 } from "@letterly/templates/birthday-wish";
 import {
+  monthByMonthContentSchema,
+  monthByMonthTemplate,
+} from "@letterly/templates/month-by-month";
+import {
   chooseYourHeartDefaultGraph,
   chooseYourHeartTemplate,
 } from "@letterly/templates/choose-your-heart";
@@ -140,6 +144,24 @@ const templateContractFixtures = {
     },
     longPayload: {
       schema: anniversaryKeepsakeContentSchema,
+      valid: maximumLetterContent,
+      invalid: overLimitLetterContent,
+    },
+  },
+  [monthByMonthTemplate.registryKey]: {
+    definition: monthByMonthTemplate,
+    optionalContent: {
+      recipientName: "Ari",
+      mainMessage: "Happy monthsary note with no optional title or sign off.",
+      sections: [],
+    },
+    unsupportedContent: null,
+    unsupportedSettings: {
+      ...monthByMonthTemplate.defaultSettings,
+      autoPlayMusic: "sometimes",
+    },
+    longPayload: {
+      schema: monthByMonthContentSchema,
       valid: maximumLetterContent,
       invalid: overLimitLetterContent,
     },

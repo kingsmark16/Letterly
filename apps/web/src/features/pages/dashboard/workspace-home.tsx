@@ -39,11 +39,11 @@ const homeCategories: HomeCategory[] = [
     isAvailable: true,
   },
   {
-    key: "thank-you",
-    thumbnail: categoryThumbnails["thank-you"],
-    title: "Thank You",
-    description: "Put your gratitude into words.",
-    isAvailable: false,
+    key: "monthsary",
+    thumbnail: categoryThumbnails.monthsary,
+    title: "Monthsary",
+    description: "Mark every month side by side.",
+    isAvailable: true,
   },
 ];
 

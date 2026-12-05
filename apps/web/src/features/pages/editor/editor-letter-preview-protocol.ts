@@ -7,7 +7,11 @@ import type { SecretLetterRenderModel } from "@letterly/templates";
 export const editorLetterPreviewChannel = "letterly:editor-letter-preview";
 
 export interface EditorLetterPreviewPayload {
-  templateKey?: "secret-letter" | "birthday-wish" | "anniversary-keepsake";
+  templateKey?:
+    | "secret-letter"
+    | "birthday-wish"
+    | "anniversary-keepsake"
+    | "month-by-month";
   model: SecretLetterRenderModel;
   response: EnabledPublicResponseDescription | null;
   audio: {

@@ -3,6 +3,7 @@ import { templateDefinitions } from '@letterly/templates/catalog';
 import { anniversaryKeepsakePublishPolicy } from './anniversary-keepsake-publish';
 import { birthdayWishPublishPolicy } from './birthday-wish-publish';
 import { chooseYourHeartPublishPolicy } from './choose-your-heart-publish';
+import { monthByMonthPublishPolicy } from './month-by-month-publish';
 import { secretLetterPublishPolicy } from './secret-letter-publish';
 import type { TemplatePublishPolicy } from './publish-policy';
 
@@ -11,6 +12,7 @@ const policies = {
   'confession.choose-your-heart': chooseYourHeartPublishPolicy,
   'birthday.birthday-wish': birthdayWishPublishPolicy,
   'anniversary.anniversary-keepsake': anniversaryKeepsakePublishPolicy,
+  'monthsary.month-by-month': monthByMonthPublishPolicy,
 } satisfies Record<
   (typeof templateDefinitions)[number]['definition']['registryKey'],
   TemplatePublishPolicy

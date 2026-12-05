@@ -3,6 +3,7 @@ import { AnniversaryKeepsakeThumbnail } from "./anniversary-keepsake/thumbnail";
 import { BirthdayWishThumbnail } from "./birthday-wish/thumbnail";
 import type { ChooseYourHeartQuestion } from "./choose-your-heart/first-section";
 import { ChooseYourHeartThumbnail } from "./choose-your-heart/thumbnail";
+import { MonthByMonthThumbnail } from "./month-by-month/thumbnail";
 import { SecretLetterThumbnail } from "./secret-letter/thumbnail";
 import type { WebTemplateId } from "./registration";
 export interface TemplateThumbnailInput {
@@ -15,4 +16,5 @@ export const templateThumbnails = {
   "confession.choose-your-heart": ChooseYourHeartThumbnail,
   "birthday.birthday-wish": BirthdayWishThumbnail,
   "anniversary.anniversary-keepsake": AnniversaryKeepsakeThumbnail,
+  "monthsary.month-by-month": MonthByMonthThumbnail,
 } satisfies Record<WebTemplateId, ComponentType<TemplateThumbnailInput>>;

@@ -31,6 +31,13 @@ const templates = [
     id: "88888888-8888-4888-8888-888888888888",
     sample: "Untie the ribbon",
   },
+  {
+    category: "monthsary",
+    key: "month-by-month",
+    name: "Month by Month",
+    id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    sample: "Turn the calendar page",
+  },
 ];
 
 test("legacy and full identity preview routes render their registered samples", async ({
@@ -566,4 +573,185 @@ test("public Anniversary Keepsake ribbon ritual unfolds keepsake card and preser
   expect(lockedHtml).not.toContain(
     "Thank you for every quiet evening and shared milestone together.",
   );
+});
+
+test("public Month by Month calendar ritual unfolds keepsake card and preserves locked boundary", async ({
+  page,
+  request,
+}) => {
+  await page.route("**/p/*/visit**", (route) =>
+    route.fulfill({ json: { viewId: null } }),
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/p/fixture-monthsary");
+  await expect(page).toHaveTitle(/A Month by Month Keepsake on Letterly/);
+  await expect(page.locator('meta[name="letterly-template"]')).toHaveAttribute(
+    "content",
+    "month-by-month",
+  );
+  const calendarButton = page.getByRole("button", {
+    name: "Turn the calendar page and open your monthsary letter",
+    exact: true,
+  });
+  await expect(calendarButton).toBeVisible();
+  const calendarBox = await calendarButton.boundingBox();
+  expect(calendarBox).not.toBeNull();
+  expect(calendarBox!.width).toBeGreaterThanOrEqual(44);
+  expect(calendarBox!.height).toBeGreaterThanOrEqual(44);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await calendarButton.focus();
+  await page.keyboard.press("Enter");
+
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Happy Monthsary, Monthsary Reader",
+      exact: true,
+    }),
+  ).toBeFocused();
+  await expect(
+    page.getByText("Dear Monthsary Reader,", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByText(
+        "Thank you for turning every ordinary week into my favorite page.",
+        { exact: false },
+      )
+      .first(),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  const turnBackButton = page.getByRole("button", {
+    name: "Turn back calendar",
+    exact: true,
+  });
+  await turnBackButton.click();
+  await expect(calendarButton).toBeVisible();
+  await expect(calendarButton).toBeFocused();
+
+  await page.goto("/p/fixture-monthsary-locked");
+  await expect(
+    page.getByText("This letter is protected.", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("[data-password-input]")).toBeFocused();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  const lockedHtml = await (
+    await request.get("/p/fixture-monthsary-locked")
+  ).text();
+  expect(lockedHtml).not.toContain(
+    "Thank you for turning every ordinary week into my favorite page.",
+  );
+});
+
+test("Month by Month preview and rich public page cover motion, gallery, pagination, and eucalyptus audio", async ({
+  page,
+}) => {
+  await page.route("**/p/*/visit**", (route) =>
+    route.fulfill({ json: { viewId: null } }),
+  );
+  await page.route("https://www.youtube.com/iframe_api", (route) =>
+    route.abort(),
+  );
+  await page.route(
+    "**/p/fixture-monthsary-rich/media/40000000-0000-4000-8000-000000000301",
+    (route) => route.fulfill({ status: 503, body: "unavailable" }),
+  );
+  await page.route(
+    "**/p/fixture-monthsary-rich/media/40000000-0000-4000-8000-000000000302",
+    (route) =>
+      route.fulfill({
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480"><rect width="720" height="480" fill="#0f322e"/></svg>',
+      }),
+  );
+
+  // 1. Opened /preview/month-by-month must avoid nested <main> or duplicate <h1>
+  await page.goto("/preview/month-by-month");
+  const previewTurnButton = page.getByRole("button", {
+    name: "Turn the calendar page and open your monthsary letter",
+    exact: true,
+  });
+  await expect(previewTurnButton).toBeVisible();
+  await previewTurnButton.click();
+  await expect(page.getByText("Dear Nadia,", { exact: true })).toBeVisible();
+  await expect(page.locator("main")).toHaveCount(1);
+  await expect(page.locator("h1")).toHaveCount(1);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  // 2. Default-motion rich public page: corner peel, gallery, pagination, cool eucalyptus audio
+  await page.goto("/p/fixture-monthsary-rich");
+  const cornerButton = page.getByRole("button", {
+    name: "Peel the curled calendar corner to open your monthsary letter",
+    exact: true,
+  });
+  await expect(cornerButton).toBeVisible();
+  await cornerButton.click();
+
+  await expect(
+    page.locator('[data-opened="true"][data-revealed="true"]'),
+  ).toHaveCount(1);
+
+  const memoryList = page.getByRole("list", { name: "Monthsary memories" });
+  await expect(memoryList).toBeVisible();
+  await expect(memoryList.getByText("FRAME 1", { exact: true })).toBeVisible();
+  await expect(memoryList.getByText("FRAME 2", { exact: true })).toBeVisible();
+  const availablePhoto = memoryList.getByRole("img", {
+    name: "Saved eucalyptus walk frame",
+  });
+  await availablePhoto.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      availablePhoto.evaluate((image: HTMLImageElement) => image.naturalWidth),
+    )
+    .toBeGreaterThan(0);
+  await expect(memoryList.getByRole("status")).toContainText(
+    "This image is unavailable right now.",
+  );
+
+  const pagination = page.getByRole("navigation", {
+    name: "Monthsary letter pages",
+  });
+  await pagination.scrollIntoViewIfNeeded();
+  await expect(pagination).toBeVisible();
+  await expect(pagination).toContainText(/Page 1 of/u);
+  await pagination
+    .getByRole("button", { name: "Go to next letter page" })
+    .click();
+  await expect(pagination).toContainText(/Page 2 of/u);
+
+  const audioPlayer = page.getByRole("region", {
+    name: "Audio player: Fixture Monthsary song",
+  });
+  await audioPlayer.scrollIntoViewIfNeeded();
+  await audioPlayer
+    .getByRole("button", { name: "Play Fixture Monthsary song on YouTube" })
+    .click();
+  await expect(audioPlayer).toHaveAttribute("data-tone", "eucalyptus");
+  const noteBadgeColors = await audioPlayer
+    .locator("[data-audio-note]")
+    .evaluate((el) => {
+      const style = window.getComputedStyle(el);
+      return {
+        color: style.color,
+        backgroundColor: style.backgroundColor,
+      };
+    });
+  expect(noteBadgeColors.backgroundColor).toBe("rgb(15, 118, 110)");
+  expect(noteBadgeColors.color).toBe("rgb(240, 253, 250)");
+  const progressBg = await audioPlayer
+    .getByRole("slider", { name: "Song progress" })
+    .evaluate((el) => window.getComputedStyle(el).backgroundImage);
+  expect(progressBg).not.toContain("229, 0, 61");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });

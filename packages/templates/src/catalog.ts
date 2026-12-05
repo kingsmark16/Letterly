@@ -1,6 +1,7 @@
 import { anniversaryKeepsakeTemplate } from "@letterly/templates/anniversary-keepsake";
 import { birthdayWishTemplate } from "@letterly/templates/birthday-wish";
 import { chooseYourHeartTemplate } from "@letterly/templates/choose-your-heart";
+import { monthByMonthTemplate } from "@letterly/templates/month-by-month";
 import { secretLetterTemplate } from "@letterly/templates/secret-letter";
 import { createCatalogProvisioningPlan } from "@letterly/templates/catalog-provisioning";
 import { categoryDefinitions } from "@letterly/templates/category-definitions";
@@ -41,6 +42,15 @@ export const templateDefinitions = [
     displayOrder: 1,
     status: "ACTIVE",
     definition: anniversaryKeepsakeTemplate,
+  },
+  {
+    categoryKey: "monthsary",
+    name: "Month by Month",
+    description:
+      "A frosted eucalyptus keepsake card with a calendar page turn ritual, photo memories, and music.",
+    displayOrder: 1,
+    status: "ACTIVE",
+    definition: monthByMonthTemplate,
   },
 ] as const;
 

@@ -18,6 +18,7 @@ export type CategoryIconName =
   | "birthday"
   | "confession"
   | "just-because"
+  | "monthsary"
   | "thank-you";
 
 export type CategoryFilterItem = {
@@ -60,6 +61,12 @@ function CategoryIcon({ name }: { name: CategoryIconName }): React.JSX.Element {
           <circle cx="10" cy="13" r="5" />
           <circle cx="14" cy="13" r="5" />
           <path d="m8 6 2-3 2 3m0 0 2-3 2 3" />
+        </>
+      ) : null}
+      {name === "monthsary" ? (
+        <>
+          <rect x="3.5" y="5.5" width="17" height="15" rx="2" />
+          <path d="M8 3.5v4M16 3.5v4M3.5 10h17" />
         </>
       ) : null}
       {name === "thank-you" ? (

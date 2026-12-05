@@ -93,7 +93,7 @@ export function SecretLetterAudioPlayer({
   compact?: boolean;
   fillWorkspace?: boolean;
   romantic?: boolean;
-  tone?: "default" | "moonlit";
+  tone?: "default" | "moonlit" | "eucalyptus";
   formatLabel?: string;
 }): React.JSX.Element {
   const hasTrack = Boolean(src?.trim() || youtubeVideoId?.trim());
@@ -780,7 +780,7 @@ export function SecretLetterAudioPlayer({
   return (
     <section
       ref={playerRef}
-      data-tone={tone === "moonlit" ? "moonlit" : undefined}
+      data-tone={tone !== "default" ? tone : undefined}
       className={`${expanded ? styles.player : styles.compactPlayer}${expanded && fillWorkspace ? ` ${styles.workspacePlayer}` : ""}${romantic ? ` ${styles.romanticPlayer}` : ""}`}
       aria-label={`Audio player: ${displayTitle}`}
     >
@@ -859,7 +859,7 @@ export function SecretLetterAudioPlayer({
           </div>
 
           <div className={styles.heading}>
-            <span className={styles.note} aria-hidden="true">
+            <span className={styles.note} data-audio-note aria-hidden="true">
               {romantic ? <MusicIcon name="note" /> : null}
             </span>
             {romantic ? (

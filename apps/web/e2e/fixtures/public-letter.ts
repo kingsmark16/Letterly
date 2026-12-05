@@ -132,4 +132,69 @@ export const publicLetterFixtures = {
     },
     recipientName: "Anniversary Reader",
   }),
+  "fixture-monthsary": publicSecretLetterResponseSchema.parse({
+    displaySlug: "fixture-monthsary",
+    canonicalUrl: "http://127.0.0.1:3100/p/fixture-monthsary",
+    template: {
+      registryKey: "monthsary.month-by-month",
+      key: "month-by-month",
+      version: 1,
+    },
+    title: "Another month side by side",
+    recipientName: "Monthsary Reader",
+    mainMessage:
+      "Thank you for turning every ordinary week into my favorite page.",
+    creatorName: "Mateo",
+    sections: [],
+    images: [],
+    response: { enabled: false },
+  }),
+  "fixture-monthsary-rich": publicSecretLetterResponseSchema.parse({
+    displaySlug: "fixture-monthsary-rich",
+    canonicalUrl: "http://127.0.0.1:3100/p/fixture-monthsary-rich",
+    template: {
+      registryKey: "monthsary.month-by-month",
+      key: "month-by-month",
+      version: 1,
+    },
+    title: "Another month side by side",
+    recipientName: "Monthsary Reader",
+    mainMessage: paginatedMessage,
+    creatorName: "Mateo",
+    sections: [],
+    images: [
+      {
+        imageId: "40000000-0000-4000-8000-000000000301",
+        caption: "Unavailable monthsary frame",
+        mediaUrl:
+          "/p/fixture-monthsary-rich/media/40000000-0000-4000-8000-000000000301",
+      },
+      {
+        imageId: "40000000-0000-4000-8000-000000000302",
+        caption: "Saved eucalyptus walk frame",
+        mediaUrl:
+          "/p/fixture-monthsary-rich/media/40000000-0000-4000-8000-000000000302",
+      },
+    ],
+    audioLink: {
+      id: "50000000-0000-4000-8000-000000000301",
+      provider: "YOUTUBE",
+      videoId: "abcdefghijk",
+      displayTitle: "Fixture Monthsary song",
+      durationSeconds: null,
+      metadataExpiresAt: null,
+    },
+    response: { enabled: false },
+  }),
+  "fixture-monthsary-locked": publicSecretLetterResponseSchema.parse({
+    state: "LOCKED",
+    displaySlug: "fixture-monthsary-locked",
+    canonicalUrl: "http://127.0.0.1:3100/p/fixture-monthsary-locked",
+    template: {
+      registryKey: "monthsary.month-by-month",
+      key: "month-by-month",
+      version: 1,
+    },
+    recipientName: "Monthsary Reader",
+  }),
 };

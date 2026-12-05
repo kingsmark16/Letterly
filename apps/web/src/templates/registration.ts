@@ -44,6 +44,17 @@ const presentationMetadata = {
       "A personal anniversary keepsake shared through Letterly.",
     metadataTag: "anniversary-keepsake",
   },
+  "monthsary.month-by-month": {
+    previewDescription:
+      "A frosted eucalyptus desk calendar leaf that turns aside to reveal a monthly keepsake letter.",
+    dialogDescription:
+      "Invite them to turn the calendar page, then unfold a personal monthsary letter with photo memories and a soundtrack.",
+    previewLabel: "Month by Month sample preview",
+    thumbnailAppearance: "letter",
+    publicTitle: "A Month by Month Keepsake on Letterly",
+    publicDescription: "A personal monthsary keepsake shared through Letterly.",
+    metadataTag: "month-by-month",
+  },
 } as const satisfies Record<
   (typeof templateDefinitions)[number]["definition"]["registryKey"],
   {

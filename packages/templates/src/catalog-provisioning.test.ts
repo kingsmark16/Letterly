@@ -76,14 +76,23 @@ test("launch provisioning retains one active category and planned inactive categ
     })),
     [{ key: "anniversary-keepsake", status: "ACTIVE", versions: [1] }],
   );
+  assert.equal(plan[3]?.category.key, "monthsary");
+  assert.equal(plan[3]?.category.status, "ACTIVE");
   assert.deepEqual(
-    plan.slice(3).map(({ category, templates }) => ({
+    plan[3]?.templates.map(({ key, status, versions }) => ({
+      key,
+      status,
+      versions: versions.map((entry) => entry.definition.version),
+    })),
+    [{ key: "month-by-month", status: "ACTIVE", versions: [1] }],
+  );
+  assert.deepEqual(
+    plan.slice(4).map(({ category, templates }) => ({
       key: category.key,
       status: category.status,
       templates,
     })),
     [
-      { key: "monthsary", status: "INACTIVE", templates: [] },
       { key: "thank-you", status: "INACTIVE", templates: [] },
       { key: "appreciation", status: "INACTIVE", templates: [] },
     ],

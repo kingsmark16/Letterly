@@ -745,6 +745,7 @@ test("CLI works outside repository cwd and preserves launch registrations and se
       "confession.choose-your-heart",
       "birthday.birthday-wish",
       "anniversary.anniversary-keepsake",
+      "monthsary.month-by-month",
     ],
   );
 });

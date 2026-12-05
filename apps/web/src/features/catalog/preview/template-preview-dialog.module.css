@@ -109,6 +109,19 @@
   min-height: 100%;
 }
 
+.monthsaryPreviewScroll {
+  overflow: auto;
+  background: #051312;
+  border-color: rgba(153, 246, 228, 0.35);
+}
+
+.monthsaryPreview {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 100%;
+}
+
 .previewPaper {
   display: grid;
   place-items: center;

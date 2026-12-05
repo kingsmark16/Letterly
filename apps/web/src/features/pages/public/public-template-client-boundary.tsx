@@ -38,6 +38,14 @@ const publicPresentations = {
       ),
     ),
   },
+  "monthsary.month-by-month": {
+    version: 1,
+    component: dynamic<PublicTemplatePresentationProps>(() =>
+      import("./month-by-month-presentation").then(
+        (module) => module.MonthByMonthPresentation,
+      ),
+    ),
+  },
 } satisfies Record<
   WebTemplateId,
   {

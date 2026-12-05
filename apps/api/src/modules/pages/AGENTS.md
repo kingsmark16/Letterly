@@ -154,5 +154,6 @@ This module owns authenticated page operations, page lifecycle commands, owner p
 - [Shared page audio](../../../../../docs/specs/0017-shared-page-audio.md)
 - [Birthday Wish template](../../../../../docs/specs/0025-birthday-wish-template.md)
 - [Anniversary Keepsake template](../../../../../docs/specs/0026-anniversary-keepsake-template.md)
+- [Month by Month template](../../../../../docs/specs/0027-month-by-month-template.md)
 
 _Drafted by /sync from the introducing change, worth a quick human pass._

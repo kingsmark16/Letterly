@@ -3,6 +3,7 @@ import { templateDefinitions } from '@letterly/templates/catalog';
 import { anniversaryKeepsakeOwnerProjectionAdapter } from './anniversary-keepsake-owner-projection';
 import { birthdayWishOwnerProjectionAdapter } from './birthday-wish-owner-projection';
 import { chooseYourHeartOwnerProjectionAdapter } from './choose-your-heart-owner-projection';
+import { monthByMonthOwnerProjectionAdapter } from './month-by-month-owner-projection';
 import type { TemplateOwnerProjectionAdapter } from './owner-projection';
 import { secretLetterOwnerProjectionAdapter } from './secret-letter-owner-projection';
 
@@ -11,6 +12,7 @@ const adapters = {
   'confession.choose-your-heart': chooseYourHeartOwnerProjectionAdapter,
   'birthday.birthday-wish': birthdayWishOwnerProjectionAdapter,
   'anniversary.anniversary-keepsake': anniversaryKeepsakeOwnerProjectionAdapter,
+  'monthsary.month-by-month': monthByMonthOwnerProjectionAdapter,
 } satisfies Record<
   (typeof templateDefinitions)[number]['definition']['registryKey'],
   TemplateOwnerProjectionAdapter

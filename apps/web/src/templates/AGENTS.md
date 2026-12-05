@@ -36,6 +36,10 @@ close together. Templates consume validated render models from
 | `anniversary-keepsake/ribbon-keepsake-cover.tsx` and `anniversary-keepsake/first-section.tsx` | Interactive ice-blue silk ribbon cover and celestial twin-rings editorial hero |
 | `anniversary-keepsake/use-anniversary-keepsake-opening.ts` | Interruptible GSAP ribbon untie and re-tie hook, locked password focus, and heading focus transfer |
 | `anniversary-keepsake/preview.tsx` and `anniversary-keepsake/thumbnail.tsx` | Moonlit Silver sample keepsake preview and catalog card thumbnail |
+| `month-by-month/renderer.tsx` | Month by Month Frosted Eucalyptus and Deep Pine-Teal presentation, desk calendar page-turn ritual, and porcelain paginated letter |
+| `month-by-month/calendar-cover-leaf.tsx` and `month-by-month/first-section.tsx` | Interactive brushed-silver binder calendar leaf cover with curled peel corner and botanical calendar editorial hero |
+| `month-by-month/use-month-by-month-opening.ts` | Interruptible GSAP calendar turn and replay hook, locked password focus, and heading focus transfer |
+| `month-by-month/preview.tsx` and `month-by-month/thumbnail.tsx` | Frosted Eucalyptus sample monthsary preview and miniature calendar catalog thumbnail |
 
 ## Conventions
 
@@ -82,5 +86,6 @@ close together. Templates consume validated render models from
 - [YouTube music links](../../../../docs/specs/0020-youtube-music-links.md)
 - [Birthday Wish template](../../../../docs/specs/0025-birthday-wish-template.md)
 - [Anniversary Keepsake template](../../../../docs/specs/0026-anniversary-keepsake-template.md)
+- [Month by Month template](../../../../docs/specs/0027-month-by-month-template.md)
 
 _Drafted by /sync from the introducing change, worth a quick human pass._

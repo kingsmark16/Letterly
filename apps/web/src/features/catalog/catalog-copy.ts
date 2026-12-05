@@ -12,6 +12,8 @@ const templateIntroByKey: Record<string, string> = {
   "birthday-wish": "A candle wish and keepsake card made for their day.",
   "anniversary-keepsake":
     "A moonlit indigo keepsake card sealed with a silk ribbon.",
+  "month-by-month":
+    "A frosted eucalyptus desk calendar leaf that turns into a keepsake letter.",
 };
 
 export function getTemplateIntro(

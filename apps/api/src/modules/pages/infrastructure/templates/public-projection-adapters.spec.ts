@@ -3,6 +3,7 @@ import {
   birthdayWishTemplate,
   chooseYourHeartDefaultGraph,
   chooseYourHeartTemplate,
+  monthByMonthTemplate,
   secretLetterTemplate,
 } from '@letterly/templates';
 import { templateDefinitions } from '@letterly/templates/catalog';
@@ -139,6 +140,27 @@ const publicProjectionContexts = {
     template: anniversaryKeepsakeTemplate,
     media: { images: [] },
   },
+  [monthByMonthTemplate.registryKey]: {
+    page: {
+      id: '55555555-5555-4555-8555-555555555555',
+      slug: 'long-month-by-month',
+      displaySlug: 'long-month-by-month',
+      content: {
+        ...compatibilityContent,
+        recipientName: 'Juliet',
+        mainMessage: longLetter,
+      },
+      settings: monthByMonthTemplate.defaultSettings,
+      templateVersion: {
+        registryKey: monthByMonthTemplate.registryKey,
+        version: monthByMonthTemplate.version,
+        template: { key: monthByMonthTemplate.renderer.key },
+      },
+      pageJourney: null,
+    },
+    template: monthByMonthTemplate,
+    media: { images: [] },
+  },
 } satisfies Record<RegisteredTemplateKey, PublicProjectionContext>;
 
 describe('public persistence projection template contracts', () => {
@@ -239,6 +261,22 @@ describe('public persistence projection template contracts', () => {
       template: {
         registryKey: 'anniversary.anniversary-keepsake',
         key: 'anniversary-keepsake',
+        version: 1,
+      },
+      response: { enabled: false },
+    });
+  });
+
+  it('always projects Month by Month with response disabled', () => {
+    const context = publicProjectionContexts[monthByMonthTemplate.registryKey];
+    const adapter = resolvePublicProjectionAdapter(
+      context.page.templateVersion,
+    );
+    expect(adapter).toBeDefined();
+    expect(adapter?.project(context)).toMatchObject({
+      template: {
+        registryKey: 'monthsary.month-by-month',
+        key: 'month-by-month',
         version: 1,
       },
       response: { enabled: false },

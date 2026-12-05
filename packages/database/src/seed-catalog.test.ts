@@ -110,7 +110,7 @@ test("catalog seed preserves launch templates and planned category statuses", as
     [
       { key: "birthday", name: "Birthday", status: "ACTIVE" },
       { key: "anniversary", name: "Anniversary", status: "ACTIVE" },
-      { key: "monthsary", name: "Monthsary", status: "INACTIVE" },
+      { key: "monthsary", name: "Monthsary", status: "ACTIVE" },
       { key: "thank-you", name: "Thank You", status: "INACTIVE" },
       { key: "appreciation", name: "Appreciation", status: "INACTIVE" },
     ],
@@ -127,6 +127,12 @@ test("catalog seed preserves launch templates and planned category statuses", as
         categoryId_key: {
           categoryId: "category-id",
           key: "anniversary-keepsake",
+        },
+      },
+      {
+        categoryId_key: {
+          categoryId: "category-id",
+          key: "month-by-month",
         },
       },
     ],
@@ -157,6 +163,13 @@ test("catalog seed preserves launch templates and planned category statuses", as
         name: "Anniversary Keepsake",
         description:
           "A moonlit indigo keepsake card with a silk ribbon untie ritual, photo memories, and music.",
+        displayOrder: 1,
+        status: "ACTIVE",
+      },
+      {
+        name: "Month by Month",
+        description:
+          "A frosted eucalyptus keepsake card with a calendar page turn ritual, photo memories, and music.",
         displayOrder: 1,
         status: "ACTIVE",
       },
@@ -210,6 +223,17 @@ test("catalog seed preserves launch templates and planned category statuses", as
         templateId: "template-4",
         version: 1,
         registryKey: "anniversary.anniversary-keepsake",
+        status: "ACTIVE",
+      },
+      select: { id: true, registryKey: true, version: true, templateId: true },
+    },
+    {
+      where: { templateId_version: { templateId: "template-5", version: 1 } },
+      update: {},
+      create: {
+        templateId: "template-5",
+        version: 1,
+        registryKey: "monthsary.month-by-month",
         status: "ACTIVE",
       },
       select: { id: true, registryKey: true, version: true, templateId: true },

@@ -48,6 +48,15 @@ const previews = {
       ),
     ),
   },
+  "monthsary.month-by-month": {
+    registryKey: "monthsary.month-by-month",
+    version: 1,
+    implementation: dynamic(() =>
+      import("../../../templates/month-by-month/preview").then(
+        (module) => module.MonthByMonthPreview,
+      ),
+    ),
+  },
 } satisfies Record<WebTemplateId, WebTemplateImplementation<ComponentType>>;
 const resolvePreview = createWebTemplateImplementationRegistry(
   webTemplateRegistrations,

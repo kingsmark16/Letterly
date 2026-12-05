@@ -22,6 +22,7 @@
 | `src/choose-your-heart.ts` | Choose Your Heart defaults and registry entry |
 | `src/birthday-wish.ts` | Birthday Wish v1 definition (`birthday.birthday-wish`) |
 | `src/anniversary-keepsake.ts` | Anniversary Keepsake v1 definition (`anniversary.anniversary-keepsake`) |
+| `src/month-by-month.ts` | Month by Month v1 definition (`monthsary.month-by-month`) |
 | `src/graphemes.ts` | Shared Unicode grapheme counting |
 | `src/template-contract.test.ts` | Exhaustive contract fixtures for registered definitions, capabilities, identities, and content boundaries |
 | `package.json` | Browser safe package exports and the local type check command |
@@ -68,5 +69,6 @@ pnpm scaffold:template --category <key> --template <key> --version <integer> --d
 * [Shared page audio](../../docs/specs/0017-shared-page-audio.md)
 * [Birthday Wish template](../../docs/specs/0025-birthday-wish-template.md)
 * [Anniversary Keepsake template](../../docs/specs/0026-anniversary-keepsake-template.md)
+* [Month by Month template](../../docs/specs/0027-month-by-month-template.md)
 
 _Drafted by /audit from the repo, worth a quick human pass. Edit freely: once a line stops matching this draft, later runs treat it as curated and will flag rather than overwrite it._

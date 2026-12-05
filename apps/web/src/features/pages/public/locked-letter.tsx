@@ -24,6 +24,12 @@ const AnniversaryKeepsakeRenderer = dynamic(() =>
   ),
 );
 
+const MonthByMonthRenderer = dynamic(() =>
+  import("../../../templates/month-by-month/renderer").then(
+    (module) => module.MonthByMonthRenderer,
+  ),
+);
+
 type LockedLetterProps = {
   slug: string;
   recipientName?: string;
@@ -40,7 +46,9 @@ export function LockedLetter({
       ? BirthdayWishRenderer
       : templateKey === "anniversary-keepsake"
         ? AnniversaryKeepsakeRenderer
-        : SecretLetterRenderer;
+        : templateKey === "month-by-month"
+          ? MonthByMonthRenderer
+          : SecretLetterRenderer;
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -58,7 +66,8 @@ export function LockedLetter({
       setPending(false);
       router.replace(
         templateKey === "birthday-wish" ||
-          templateKey === "anniversary-keepsake"
+          templateKey === "anniversary-keepsake" ||
+          templateKey === "month-by-month"
           ? `/p/${encodeURIComponent(slug)}`
           : `/p/${encodeURIComponent(slug)}?opening=1#letter-content`,
         {

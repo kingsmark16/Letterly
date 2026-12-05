@@ -75,7 +75,8 @@
 }
 
 .artwork[data-template-thumbnail="birthday-wish"] .actualTemplateFrame,
-.artwork[data-template-thumbnail="anniversary-keepsake"] .actualTemplateFrame {
+.artwork[data-template-thumbnail="anniversary-keepsake"] .actualTemplateFrame,
+.artwork[data-template-thumbnail="month-by-month"] .actualTemplateFrame {
   top: 0;
   left: 0;
   width: 100%;
@@ -85,6 +86,10 @@
 
 .artwork[data-template-thumbnail="anniversary-keepsake"] {
   background: #070b1a;
+}
+
+.artwork[data-template-thumbnail="month-by-month"] {
+  background: #051312;
 }
 
 .pageArtwork .actualTemplateFrame :global(article) {

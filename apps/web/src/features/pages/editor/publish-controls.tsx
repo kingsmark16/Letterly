@@ -29,6 +29,12 @@ const AnniversaryKeepsakeRenderer = dynamic(() =>
   ),
 );
 
+const MonthByMonthRenderer = dynamic(() =>
+  import("../../../templates/month-by-month/renderer").then(
+    (module) => module.MonthByMonthRenderer,
+  ),
+);
+
 interface PublishControlsProps {
   page: OwnerPageProjection;
   isDirty: boolean;
@@ -289,6 +295,31 @@ export function PublishControls({
                     />
                   ) : page.template.key === "anniversary-keepsake" ? (
                     <AnniversaryKeepsakeRenderer
+                      preview
+                      model={{
+                        ...(previewTitle !== undefined
+                          ? { title: previewTitle }
+                          : {}),
+                        recipientName: page.content.recipientName,
+                        mainMessage: page.content.mainMessage,
+                        ...(previewCreatorName !== undefined
+                          ? { creatorName: previewCreatorName }
+                          : {}),
+                        sections: [],
+                        images: page.images
+                          .filter(
+                            (image) =>
+                              image.state === "READY" && image.mediaUrl,
+                          )
+                          .map((image) => ({
+                            imageId: image.imageId,
+                            mediaUrl: image.mediaUrl as string,
+                            caption: image.caption,
+                          })),
+                      }}
+                    />
+                  ) : page.template.key === "month-by-month" ? (
+                    <MonthByMonthRenderer
                       preview
                       model={{
                         ...(previewTitle !== undefined

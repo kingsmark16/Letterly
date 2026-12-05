@@ -25,7 +25,7 @@ export const categoryDefinitions = [
     name: "Monthsary",
     description: "Celebrate another month together.",
     displayOrder: 4,
-    status: "INACTIVE",
+    status: "ACTIVE",
   },
   {
     key: "thank-you",
