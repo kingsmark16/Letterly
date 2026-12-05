@@ -34,9 +34,9 @@ _Every box is a suggested next action. You can skip a check when you understand 
 | 19  | YouTube music links                                | Slice 12      | done        |
 | 20  | Repository organization and template extensibility | Cross cutting | done        |
 | 21  | Development, staging, and production deployment    | Cross cutting | in-progress |
-| 22  | OAuth only authentication                          | Cross cutting | in-progress |
+| 22  | OAuth only authentication                          | Cross cutting | done        |
 | 23  | Birthday Wish template                             | Slice 13      | done        |
-| 24  | Admin operations console                          | Enhancement   | in-progress |
+| 24  | Admin operations console                           | Enhancement   | done        |
 | 25  | Anniversary Keepsake template                      | Slice 14      | done        |
 | 26  | Month by Month template                            | Slice 15      | done        |
 | 27  | Pressed Note template                              | Slice 16      | done        |
@@ -380,7 +380,7 @@ Extend the existing Better Auth email and password flow with email verification,
 - [x] Document it: /document email password verification and recovery
 - [x] Sync durable context: /sync
 
-### 22. OAuth only authentication, in-progress
+### 22. OAuth only authentication, done
 
 Keep Google and Facebook sign in and account creation, and remove email and password sign in, sign up, verification, and recovery from every environment. Preserve existing account records without a database migration; password only users need an already linked OAuth provider to continue.
 
@@ -391,8 +391,8 @@ Keep Google and Facebook sign in and account creation, and remove email and pass
   - [x] Disable credential endpoints at the API boundary and retain OAuth, sessions, sign out, cookies, and data access. Covers AC-2 through AC-4 and AC-7.
   - [x] Remove credential and recovery forms, routes, mail delivery, shared credential contracts, and reset-token handling. Covers AC-1, AC-3, and AC-5.
   - [x] Remove Resend and credential feature configuration and update current documentation and context. Covers AC-6 and AC-8.
-- [ ] Verify it: `/check verify OAuth only authentication`
-- [ ] Test it: `/test OAuth only authentication`
+- [x] Verify it: `/check verify OAuth only authentication` (live OAuth sign in verified on staging during Feature 24 verification; retired credential routes, Better Auth disable options, and config absence verified)
+- [x] Test it: `/test OAuth only authentication` (28 API auth unit tests covering all retired credential paths, normalization, malformed paths, and `emailAndPassword.enabled = false` across all runtimes, plus 128 web unit tests and `pnpm check:commit` passing)
 - [x] Review it: `/check review OAuth only authentication` (GPT-5 independent review recorded at [the 2026-10-15 findings report](../reviews/2026-10-15-codex-staging-disable-email-password-auth.md))
 - [x] Document it: `/document OAuth only authentication`
 - [x] Sync durable context: `/sync`
@@ -486,7 +486,7 @@ Keep local development simple and provide isolated staging and production web an
   - [ ] Provision staging with Container Apps Express and app-level secrets; retain standard Container Apps and Key Vault for production, with environment-scoped identities and role assignments in Bicep.
   - [x] Extend CI and add staging and production release jobs with migration, readiness, smoke, and promotion gates.
   - [x] Document branch, environment, provider, secret, cost, and rollback setup.
-  - Azure portal provisioning created the staging Express environment and app on 2026-10-14. The first container startup failed because the image omitted linked workspace packages; the Dockerfile fix is prepared, but a replacement image, app secrets, and a passing `/ready` check are still outstanding. The current Bicep environment name differs from the portal-created environment and must be reconciled before applying it.
+  - Staging is live as of 2026-11-21 (`https://letterly-staging.vercel.app` and `letterly-api-staging` on Azure Container Apps Express `express-southeastasia-5shm2e8`, with workspace packages in the GHCR image, app secrets configured, and `/health` and `/ready` returning HTTP 200). Staging Express Bicep reconciliation (`managedEnvironmentName` parameter and `CONTAINER_APP_NAME`) is complete; provisioning standard Container Apps and Key Vault for production and promoting `staging` to `main` remain open.
 - [x] Review it (fresh model): `/check review deployment feature 21 M12 landing timing test fix` (test only timing stabilization slice).
 
 ## Slice 13: Birthday Wish template
@@ -628,7 +628,7 @@ Spec [0029](../specs/0029-golden-tribute-template.md)
 
 The following remain outside the first release:
 
-1. Birthday and Anniversary categories.
+1. Additional occasion categories beyond the six active catalog categories (Birthday, Anniversary, Monthsary, Thank You, and Appreciation were activated in Features 23 and 25 through 28).
 2. Additional confession templates.
 3. Payments, subscriptions, page credits, and paid feature gates.
 4. Custom domains.
