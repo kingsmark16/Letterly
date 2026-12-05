@@ -58,12 +58,10 @@ test("reference navigation reflows and the mobile menu restores focus", async ({
     await expect(
       navigation.getByRole("link", { name: "Birthday", exact: true }),
     ).toHaveAttribute("href", "/templates/birthday");
-    for (const category of [
-      "Anniversary",
-      "Monthsary",
-      "Thank You",
-      "Appreciation",
-    ]) {
+    await expect(
+      navigation.getByRole("link", { name: "Anniversary", exact: true }),
+    ).toHaveAttribute("href", "/templates/anniversary");
+    for (const category of ["Monthsary", "Thank You", "Appreciation"]) {
       await expect(
         navigation.getByText(category, { exact: true }),
       ).toBeVisible();
@@ -91,7 +89,7 @@ test("reference navigation reflows and the mobile menu restores focus", async ({
     await expect(
       navigation.getByText("Favorites", { exact: true }),
     ).toBeAttached();
-    await expect(navigation.getByText("Coming soon")).toHaveCount(5);
+    await expect(navigation.getByText("Coming soon")).toHaveCount(4);
     await expect(navigation.getByText("Sharing", { exact: true })).toHaveCount(
       0,
     );
@@ -292,6 +290,9 @@ test("workspace Home opens the reference based creation page", async ({
   await expect(
     page.getByRole("link", { name: "Browse Birthday category" }),
   ).toHaveAttribute("href", "/templates/birthday");
+  await expect(
+    page.getByRole("link", { name: "Browse Anniversary category" }),
+  ).toHaveAttribute("href", "/templates/anniversary");
 
   const heroFigure = page.locator('figure[aria-label^="A pink envelope"]');
   const heroIllustration = heroFigure.locator("img");

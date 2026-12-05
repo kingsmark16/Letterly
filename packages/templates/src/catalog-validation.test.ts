@@ -33,7 +33,7 @@ test("canonical launch identities remain unchanged and resolve only pinned versi
     [
       ["confession", "ACTIVE"],
       ["birthday", "ACTIVE"],
-      ["anniversary", "INACTIVE"],
+      ["anniversary", "ACTIVE"],
       ["monthsary", "INACTIVE"],
       ["thank-you", "INACTIVE"],
       ["appreciation", "INACTIVE"],
@@ -45,6 +45,7 @@ test("canonical launch identities remain unchanged and resolve only pinned versi
       "confession.secret-letter",
       "confession.choose-your-heart",
       "birthday.birthday-wish",
+      "anniversary.anniversary-keepsake",
     ],
   );
   for (const { definition } of templateDefinitions) {

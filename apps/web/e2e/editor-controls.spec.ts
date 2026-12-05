@@ -231,3 +231,136 @@ test("Birthday Wish draft editor shows Words, Photos, and Music without Question
     checklist.getByRole("region", { name: "Questions", exact: true }),
   ).toHaveCount(0);
 });
+
+test("Anniversary Keepsake draft editor shows Words, Photos, and Music without Questions (AC-5)", async ({
+  page,
+}) => {
+  await page.route(`**/api/v1/pages/${pageId}`, (route) =>
+    route.fulfill({
+      status: 200,
+      json: {
+        ...ownerPage(
+          1,
+          "Clara",
+          "Happy anniversary to my favorite chapter.",
+          "2026-08-20T00:05:00.000Z",
+        ),
+        template: {
+          id: "77777777-7777-4777-8777-777777777777",
+          key: "anniversary-keepsake",
+          name: "Anniversary Keepsake",
+          templateVersionId: "88888888-8888-4888-8888-888888888888",
+          version: 1,
+          registryKey: "anniversary.anniversary-keepsake",
+        },
+      },
+    }),
+  );
+
+  await page.goto(`/dashboard/pages/${pageId}/edit?section=content`);
+  const tablist = page.getByRole("tablist", { name: "Letter content areas" });
+  await expect(
+    tablist.getByRole("tab", { name: "Words", exact: true }),
+  ).toBeVisible();
+  await expect(
+    tablist.getByRole("tab", { name: "Photos", exact: true }),
+  ).toBeVisible();
+  await expect(
+    tablist.getByRole("tab", { name: "Music", exact: true }),
+  ).toBeVisible();
+  await expect(
+    tablist.getByRole("tab", { name: "Questions", exact: true }),
+  ).toHaveCount(0);
+
+  await tablist.getByRole("tab", { name: "Music", exact: true }).click();
+  await page
+    .getByRole("group", { name: "Content navigation" })
+    .getByRole("button", { name: "Finish", exact: true })
+    .click();
+
+  await expect(page).toHaveURL(/section=overview/u);
+  const checklist = page.getByRole("region", {
+    name: "Field checklist",
+    exact: true,
+  });
+  await expect(
+    checklist.getByRole("region", { name: "Words", exact: true }),
+  ).toBeVisible();
+  await expect(
+    checklist.getByRole("region", { name: "Photos", exact: true }),
+  ).toBeVisible();
+  await expect(
+    checklist.getByRole("region", { name: "Music", exact: true }),
+  ).toBeVisible();
+  await expect(
+    checklist.getByRole("region", { name: "Questions", exact: true }),
+  ).toHaveCount(0);
+});
+
+test("Published Anniversary Keepsake Analytics hides Responses and inbox links (AC-5)", async ({
+  page,
+}) => {
+  let submissionsRequested = false;
+  await page.route(`**/api/v1/pages/${pageId}`, (route) =>
+    route.fulfill({
+      status: 200,
+      json: {
+        ...ownerPage(
+          2,
+          "Clara",
+          "Happy anniversary to my favorite chapter.",
+          "2026-08-20T00:05:00.000Z",
+        ),
+        status: "PUBLISHED",
+        template: {
+          id: "77777777-7777-4777-8777-777777777777",
+          key: "anniversary-keepsake",
+          name: "Anniversary Keepsake",
+          templateVersionId: "88888888-8888-4888-8888-888888888888",
+          version: 1,
+          registryKey: "anniversary.anniversary-keepsake",
+        },
+      },
+    }),
+  );
+  await page.route(`**/api/v1/pages/${pageId}/analytics**`, (route) =>
+    route.fulfill({
+      status: 200,
+      json: {
+        visitorDays: 30,
+        views: 12,
+        visitors: 5,
+        totalResponses: 0,
+        unreadResponses: 0,
+        averageActiveSeconds: 42,
+        measuredViews: 12,
+        activity: [
+          {
+            date: "2026-08-20",
+            views: 12,
+            visitors: 5,
+            responses: 0,
+            averageActiveSeconds: 42,
+            measuredViews: 12,
+          },
+        ],
+      },
+    }),
+  );
+  await page.route(`**/api/v1/pages/${pageId}/submissions**`, (route) => {
+    submissionsRequested = true;
+    return route.fulfill({
+      status: 200,
+      json: { items: [], nextCursor: null },
+    });
+  });
+
+  await page.goto(`/dashboard/pages/${pageId}/edit?section=analytics`);
+  await expect(page.getByText("Letter opens · last 30 days")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Recent responses" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /See all/u })).toHaveCount(0);
+  await expect(page.getByText("Unread", { exact: true })).toHaveCount(0);
+  expect(submissionsRequested).toBe(false);
+});

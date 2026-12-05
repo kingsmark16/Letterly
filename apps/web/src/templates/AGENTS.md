@@ -32,6 +32,10 @@ close together. Templates consume validated render models from
 | `birthday-wish/realistic-cake-canvas.tsx` | Interactive 3D cake canvas, flame flickering, smoke physics, and particle fireworks |
 | `birthday-wish/use-birthday-wish-opening.ts` | Candle blowout interaction hook, pure timer state, and focus transfer |
 | `birthday-wish/preview.tsx` and `birthday-wish/thumbnail.tsx` | Centered Midnight Patisserie cake illustration and preview presentation |
+| `anniversary-keepsake/renderer.tsx` | Anniversary Keepsake Moonlit Silver and Deep Indigo presentation, silk ribbon ritual, and pearl-white paginated letter |
+| `anniversary-keepsake/ribbon-keepsake-cover.tsx` and `anniversary-keepsake/first-section.tsx` | Interactive ice-blue silk ribbon cover and celestial twin-rings editorial hero |
+| `anniversary-keepsake/use-anniversary-keepsake-opening.ts` | Interruptible GSAP ribbon untie and re-tie hook, locked password focus, and heading focus transfer |
+| `anniversary-keepsake/preview.tsx` and `anniversary-keepsake/thumbnail.tsx` | Moonlit Silver sample keepsake preview and catalog card thumbnail |
 
 ## Conventions
 
@@ -77,5 +81,6 @@ close together. Templates consume validated render models from
 - [Shared page audio](../../../../docs/specs/0017-shared-page-audio.md)
 - [YouTube music links](../../../../docs/specs/0020-youtube-music-links.md)
 - [Birthday Wish template](../../../../docs/specs/0025-birthday-wish-template.md)
+- [Anniversary Keepsake template](../../../../docs/specs/0026-anniversary-keepsake-template.md)
 
 _Drafted by /sync from the introducing change, worth a quick human pass._

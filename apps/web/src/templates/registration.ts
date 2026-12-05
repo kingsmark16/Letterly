@@ -32,6 +32,18 @@ const presentationMetadata = {
     publicDescription: "A personal birthday wish shared through Letterly.",
     metadataTag: "birthday-wish",
   },
+  "anniversary.anniversary-keepsake": {
+    previewDescription:
+      "A moonlit indigo keepsake sealed with an ice-blue silk ribbon that unfolds into a lasting letter.",
+    dialogDescription:
+      "Invite them to untie the silk ribbon, then unfold a personal anniversary letter with photo memories and a soundtrack.",
+    previewLabel: "Anniversary Keepsake sample preview",
+    thumbnailAppearance: "letter",
+    publicTitle: "An Anniversary Keepsake on Letterly",
+    publicDescription:
+      "A personal anniversary keepsake shared through Letterly.",
+    metadataTag: "anniversary-keepsake",
+  },
 } as const satisfies Record<
   (typeof templateDefinitions)[number]["definition"]["registryKey"],
   {

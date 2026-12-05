@@ -109,7 +109,7 @@ test("catalog seed preserves launch templates and planned category statuses", as
     })),
     [
       { key: "birthday", name: "Birthday", status: "ACTIVE" },
-      { key: "anniversary", name: "Anniversary", status: "INACTIVE" },
+      { key: "anniversary", name: "Anniversary", status: "ACTIVE" },
       { key: "monthsary", name: "Monthsary", status: "INACTIVE" },
       { key: "thank-you", name: "Thank You", status: "INACTIVE" },
       { key: "appreciation", name: "Appreciation", status: "INACTIVE" },
@@ -123,6 +123,12 @@ test("catalog seed preserves launch templates and planned category statuses", as
         categoryId_key: { categoryId: "category-id", key: "choose-your-heart" },
       },
       { categoryId_key: { categoryId: "category-id", key: "birthday-wish" } },
+      {
+        categoryId_key: {
+          categoryId: "category-id",
+          key: "anniversary-keepsake",
+        },
+      },
     ],
   );
   assert.deepEqual(
@@ -144,6 +150,13 @@ test("catalog seed preserves launch templates and planned category statuses", as
         name: "Birthday Wish",
         description:
           "A warm birthday keepsake card with a candle wish ritual, photo memories, and music.",
+        displayOrder: 1,
+        status: "ACTIVE",
+      },
+      {
+        name: "Anniversary Keepsake",
+        description:
+          "A moonlit indigo keepsake card with a silk ribbon untie ritual, photo memories, and music.",
         displayOrder: 1,
         status: "ACTIVE",
       },
@@ -186,6 +199,17 @@ test("catalog seed preserves launch templates and planned category statuses", as
         templateId: "template-3",
         version: 1,
         registryKey: "birthday.birthday-wish",
+        status: "ACTIVE",
+      },
+      select: { id: true, registryKey: true, version: true, templateId: true },
+    },
+    {
+      where: { templateId_version: { templateId: "template-4", version: 1 } },
+      update: {},
+      create: {
+        templateId: "template-4",
+        version: 1,
+        registryKey: "anniversary.anniversary-keepsake",
         status: "ACTIVE",
       },
       select: { id: true, registryKey: true, version: true, templateId: true },

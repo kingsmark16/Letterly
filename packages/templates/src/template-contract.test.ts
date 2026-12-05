@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  anniversaryKeepsakeContentSchema,
+  anniversaryKeepsakeTemplate,
+} from "@letterly/templates/anniversary-keepsake";
+import {
   birthdayWishContentSchema,
   birthdayWishTemplate,
 } from "@letterly/templates/birthday-wish";
@@ -117,6 +121,25 @@ const templateContractFixtures = {
     },
     longPayload: {
       schema: birthdayWishContentSchema,
+      valid: maximumLetterContent,
+      invalid: overLimitLetterContent,
+    },
+  },
+  [anniversaryKeepsakeTemplate.registryKey]: {
+    definition: anniversaryKeepsakeTemplate,
+    optionalContent: {
+      recipientName: "Ari",
+      mainMessage:
+        "Happy anniversary keepsake with no optional title or sign off.",
+      sections: [],
+    },
+    unsupportedContent: null,
+    unsupportedSettings: {
+      ...anniversaryKeepsakeTemplate.defaultSettings,
+      autoPlayMusic: "sometimes",
+    },
+    longPayload: {
+      schema: anniversaryKeepsakeContentSchema,
       valid: maximumLetterContent,
       invalid: overLimitLetterContent,
     },

@@ -38,4 +38,9 @@ export type PublicTemplatePresentationProps =
       registryKey: "birthday.birthday-wish";
       version: 1;
       payload: SecretLetterPresentationPayload;
+    }
+  | {
+      registryKey: "anniversary.anniversary-keepsake";
+      version: 1;
+      payload: SecretLetterPresentationPayload;
     };

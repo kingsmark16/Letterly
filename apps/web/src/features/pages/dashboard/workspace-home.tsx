@@ -36,7 +36,7 @@ const homeCategories: HomeCategory[] = [
     thumbnail: categoryThumbnails.anniversary,
     title: "Anniversary",
     description: "Celebrate love and milestones.",
-    isAvailable: false,
+    isAvailable: true,
   },
   {
     key: "thank-you",

@@ -1,4 +1,5 @@
 import {
+  anniversaryKeepsakeTemplate,
   birthdayWishTemplate,
   chooseYourHeartDefaultGraph,
   chooseYourHeartTemplate,
@@ -117,6 +118,27 @@ const publicProjectionContexts = {
     template: birthdayWishTemplate,
     media: { images: [] },
   },
+  [anniversaryKeepsakeTemplate.registryKey]: {
+    page: {
+      id: '44444444-4444-4444-8444-444444444444',
+      slug: 'long-anniversary-keepsake',
+      displaySlug: 'long-anniversary-keepsake',
+      content: {
+        ...compatibilityContent,
+        recipientName: 'Juliet',
+        mainMessage: longLetter,
+      },
+      settings: anniversaryKeepsakeTemplate.defaultSettings,
+      templateVersion: {
+        registryKey: anniversaryKeepsakeTemplate.registryKey,
+        version: anniversaryKeepsakeTemplate.version,
+        template: { key: anniversaryKeepsakeTemplate.renderer.key },
+      },
+      pageJourney: null,
+    },
+    template: anniversaryKeepsakeTemplate,
+    media: { images: [] },
+  },
 } satisfies Record<RegisteredTemplateKey, PublicProjectionContext>;
 
 describe('public persistence projection template contracts', () => {
@@ -205,6 +227,23 @@ describe('public persistence projection template contracts', () => {
       ).toThrow();
     });
   }
+
+  it('always projects Anniversary Keepsake with response disabled', () => {
+    const context =
+      publicProjectionContexts[anniversaryKeepsakeTemplate.registryKey];
+    const adapter = resolvePublicProjectionAdapter(
+      context.page.templateVersion,
+    );
+    expect(adapter).toBeDefined();
+    expect(adapter?.project(context)).toMatchObject({
+      template: {
+        registryKey: 'anniversary.anniversary-keepsake',
+        key: 'anniversary-keepsake',
+        version: 1,
+      },
+      response: { enabled: false },
+    });
+  });
 
   it.each([
     { registryKey: 'unknown', version: 1 },

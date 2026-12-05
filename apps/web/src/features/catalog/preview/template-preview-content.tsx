@@ -49,7 +49,9 @@ export function TemplatePreviewContent({
               ? styles.journeyPreviewScroll
               : registration?.templateKey === "birthday-wish"
                 ? styles.birthdayPreviewScroll
-                : ""
+                : registration?.templateKey === "anniversary-keepsake"
+                  ? styles.anniversaryPreviewScroll
+                  : ""
           }`}
           role="region"
           aria-label={registration?.previewLabel ?? "Template sample preview"}
@@ -62,7 +64,9 @@ export function TemplatePreviewContent({
                   ? styles.journeyPreview
                   : registration.templateKey === "birthday-wish"
                     ? styles.birthdayPreview
-                    : undefined
+                    : registration.templateKey === "anniversary-keepsake"
+                      ? styles.anniversaryPreview
+                      : undefined
               }
             >
               <RegisteredTemplatePreview

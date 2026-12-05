@@ -37,6 +37,7 @@ _Every box is a suggested next action. You can skip a check when you understand 
 | 22  | OAuth only authentication                          | Cross cutting | in-progress |
 | 23  | Birthday Wish template                             | Slice 13      | done        |
 | 24  | Admin operations console                          | Enhancement   | in-progress |
+| 25  | Anniversary Keepsake template                      | Slice 14      | done        |
 
 ## Foundations
 
@@ -531,6 +532,28 @@ Give administrators a dedicated light workspace for creator and page management,
 - [x] Sync durable context: `/sync`.
 
 Spec [Admin operations console](../specs/_root/0001-admin-operations-console/index.md), code in `apps/api/src/modules/admin/`, `apps/web/src/features/admin/`, `apps/web/src/app/admin/`, `packages/contracts/src/`, and `packages/database/prisma/`. Existing feature 11 remains done. Node 24 verification, OAuth verification, and staging provisioning remain separate release prerequisites recorded elsewhere.
+
+## Slice 14: Anniversary Keepsake template
+
+### 25. Anniversary Keepsake template, done
+
+Activate the Anniversary category and build the Anniversary Keepsake template (`anniversary.anniversary-keepsake` version 1) with a cool Moonlit Silver and Deep Indigo palette, a silk ribbon untie opening ritual, paginated pearl white letter stationery, photo memories, optional music, and optional password protection, without questions or visitor replies.
+
+**Done when:** the Anniversary category and Anniversary Keepsake template are active in the catalog, creators can edit and publish Anniversary Keepsake drafts with Words, Photos, and Music tabs, visitors can untie the silk ribbon by pointer or keyboard to unfold the keepsake card, and contract, API, and browser suites pass.
+
+- [x] Design the Anniversary Keepsake template (spec): `/architect Anniversary Keepsake template` · [0026](../specs/0026-anniversary-keepsake-template.md)
+- [x] Build it: `/develop Anniversary Keepsake template`
+  - [x] Slice 1: Add `anniversaryKeepsakeTemplate` in `@letterly/templates`, activate `anniversary` in the catalog, update shared contracts, and extend contract and catalog tests. Covers AC-1 and AC-2.
+  - [x] Slice 2: Register `anniversary.anniversary-keepsake` version 1 across API draft, publish, publication, persistence, owner projection, and public projection adapters with unit coverage. Covers AC-3 and AC-4.
+  - [x] Slice 3: Build the `Anniversary Keepsake` renderer, ribbon opening hook, preview, thumbnail, capability aware draft editor tabs, and web registrations. Covers AC-5 through AC-9.
+  - [x] Slice 4: Update browser catalog fixtures and verify unit, API, and Playwright browser coverage. Covers AC-10.
+- [x] Verify it: `/check verify Anniversary Keepsake template` (desktop and mobile Playwright checks pass across `web-template-registration`, `editor-controls`, `workspace-navigation`, and `landing-foundation`, with 0 Axe WCAG AA violations across cover, unfolded, and locked states)
+- [x] Test it: `/test Anniversary Keepsake template`
+- [x] Review it: `/check review Anniversary Keepsake template` (independent read only review recorded at [the 2026-12-05 findings report](../reviews/2026-12-05-feat-anniversary-keepsake-template.md); all blockers, majors, and minors resolved and re-verified)
+- [x] Document it: `/document Anniversary Keepsake template` (recorded in `CHANGELOG.md`)
+- [x] Sync it: `/sync` (updated template, pages API, and web template `AGENTS.md` context files)
+
+Spec [0026](../specs/0026-anniversary-keepsake-template.md)
 
 ## Deferred
 

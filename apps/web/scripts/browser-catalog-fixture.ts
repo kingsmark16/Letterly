@@ -31,7 +31,7 @@ const syntheticCategory = {
   key: "fixture-growth",
   name: "Growth fixtures",
   description: "An isolated browser fixture category.",
-  displayOrder: 3,
+  displayOrder: 4,
 };
 const fixtureCategories = [...catalogCategories, syntheticCategory];
 

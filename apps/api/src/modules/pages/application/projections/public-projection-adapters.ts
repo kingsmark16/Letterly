@@ -1,5 +1,6 @@
 import { createTemplateImplementationRegistry } from '@letterly/templates/implementation-registry';
 import { templateDefinitions } from '@letterly/templates/catalog';
+import { anniversaryKeepsakePublicProjection } from './anniversary-keepsake-public-projection';
 import { birthdayWishPublicProjection } from './birthday-wish-public-projection';
 import { chooseYourHeartPublicProjection } from './choose-your-heart-public-projection';
 import type { PublicProjectionAdapter } from './public-projection';
@@ -9,6 +10,7 @@ const adapters = {
   'confession.secret-letter': secretLetterPublicProjection,
   'confession.choose-your-heart': chooseYourHeartPublicProjection,
   'birthday.birthday-wish': birthdayWishPublicProjection,
+  'anniversary.anniversary-keepsake': anniversaryKeepsakePublicProjection,
 } satisfies Record<
   (typeof templateDefinitions)[number]['definition']['registryKey'],
   PublicProjectionAdapter

@@ -1,5 +1,5 @@
 import type { PageSummary } from "@letterly/contracts/pages";
-import { Gift, Heart, Mail } from "lucide-react";
+import { Gift, Heart, Mail, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { TemplateFirstSectionThumbnail } from "../../../components/template-first-section-thumbnail";
 import styles from "./page-workspace.module.css";
@@ -37,6 +37,10 @@ function TemplateBadgeIcon({
 }): React.JSX.Element {
   if (templateKey === "birthday-wish") {
     return <Gift aria-hidden="true" strokeWidth={1.85} />;
+  }
+
+  if (templateKey === "anniversary-keepsake") {
+    return <Sparkles aria-hidden="true" strokeWidth={1.85} />;
   }
 
   if (templateKey === "choose-your-heart") {

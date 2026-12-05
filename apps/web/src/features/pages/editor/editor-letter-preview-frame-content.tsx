@@ -17,6 +17,12 @@ const BirthdayWishRenderer = dynamic(() =>
   ),
 );
 
+const AnniversaryKeepsakeRenderer = dynamic(() =>
+  import("../../../templates/anniversary-keepsake/renderer").then(
+    (module) => module.AnniversaryKeepsakeRenderer,
+  ),
+);
+
 const readyMessage = {
   channel: editorLetterPreviewChannel,
   type: "ready",
@@ -70,6 +76,20 @@ export function EditorLetterPreviewFrameContent(): React.JSX.Element {
   if (payload.templateKey === "birthday-wish") {
     return (
       <BirthdayWishRenderer
+        model={payload.model}
+        showAudioPlayerWhenEmpty
+        audioUrl={payload.audio?.mediaUrl}
+        audioTitle={payload.audio?.title}
+        audioDurationMilliseconds={payload.audio?.durationMilliseconds}
+        audioLink={payload.audioLink ?? undefined}
+        audioMetadataUrl={payload.audioMetadataUrl ?? undefined}
+      />
+    );
+  }
+
+  if (payload.templateKey === "anniversary-keepsake") {
+    return (
+      <AnniversaryKeepsakeRenderer
         model={payload.model}
         showAudioPlayerWhenEmpty
         audioUrl={payload.audio?.mediaUrl}

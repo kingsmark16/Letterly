@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { AnniversaryKeepsakeThumbnail } from "./anniversary-keepsake/thumbnail";
 import { BirthdayWishThumbnail } from "./birthday-wish/thumbnail";
 import type { ChooseYourHeartQuestion } from "./choose-your-heart/first-section";
 import { ChooseYourHeartThumbnail } from "./choose-your-heart/thumbnail";
@@ -13,4 +14,5 @@ export const templateThumbnails = {
   "confession.secret-letter": SecretLetterThumbnail,
   "confession.choose-your-heart": ChooseYourHeartThumbnail,
   "birthday.birthday-wish": BirthdayWishThumbnail,
+  "anniversary.anniversary-keepsake": AnniversaryKeepsakeThumbnail,
 } satisfies Record<WebTemplateId, ComponentType<TemplateThumbnailInput>>;

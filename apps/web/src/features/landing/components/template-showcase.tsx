@@ -32,6 +32,12 @@ function getTemplateThumbnail(template: TemplateCatalogSummary) {
     return categoryThumbnails.birthday;
   }
   if (
+    template.key === "anniversary-keepsake" ||
+    template.categoryKey === "anniversary"
+  ) {
+    return categoryThumbnails.anniversary;
+  }
+  if (
     template.categoryKey === "celebration" ||
     template.categoryKey === "thank-you"
   ) {
@@ -68,7 +74,7 @@ function TemplateArtwork({
       <div className={styles.artworkOverlay} />
       <span
         className={`${styles.cardFloatingBadge} ${
-          isJourney
+          isJourney || template.categoryKey === "anniversary"
             ? styles.badgeAnniversary
             : template.categoryKey === "birthday"
               ? styles.badgeBirthday
@@ -77,7 +83,7 @@ function TemplateArtwork({
                 : styles.badgeConfession
         }`}
       >
-        {isJourney
+        {isJourney || template.categoryKey === "anniversary"
           ? "Anniversary"
           : template.categoryKey === "confession"
             ? "Confession"
@@ -115,9 +121,11 @@ function TemplateCard({ template }: TemplateCardProps): React.JSX.Element {
                   ? "Confession"
                   : template.categoryKey === "birthday"
                     ? "Birthday"
-                    : template.categoryKey === "celebration"
-                      ? "Celebration"
-                      : template.categoryKey.replace(/-/g, " ")}
+                    : template.categoryKey === "anniversary"
+                      ? "Anniversary"
+                      : template.categoryKey === "celebration"
+                        ? "Celebration"
+                        : template.categoryKey.replace(/-/g, " ")}
             </span>
             <h3>
               <a
@@ -134,8 +142,10 @@ function TemplateCard({ template }: TemplateCardProps): React.JSX.Element {
                   ? "Turn a heartfelt question into an interactive journey."
                   : template.key === "birthday-wish"
                     ? "Make their day extra special with a personalized page."
-                    : (template.description ??
-                      "A personal way to say what matters.")}
+                    : template.key === "anniversary-keepsake"
+                      ? "Celebrate your shared story with a moonlit keepsake letter."
+                      : (template.description ??
+                        "A personal way to say what matters.")}
             </p>
           </div>
           <div className={styles.cardActions}>

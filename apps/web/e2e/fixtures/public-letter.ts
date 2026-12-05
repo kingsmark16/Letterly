@@ -104,4 +104,32 @@ export const publicLetterFixtures = {
     },
     recipientName: "Birthday Reader",
   }),
+  "fixture-anniversary": publicSecretLetterResponseSchema.parse({
+    displaySlug: "fixture-anniversary",
+    canonicalUrl: "http://127.0.0.1:3100/p/fixture-anniversary",
+    template: {
+      registryKey: "anniversary.anniversary-keepsake",
+      key: "anniversary-keepsake",
+      version: 1,
+    },
+    title: "Every moonlit chapter with you",
+    recipientName: "Anniversary Reader",
+    mainMessage:
+      "Thank you for every quiet evening and shared milestone together.",
+    creatorName: "Julian",
+    sections: [],
+    images: [],
+    response: { enabled: false },
+  }),
+  "fixture-anniversary-locked": publicSecretLetterResponseSchema.parse({
+    state: "LOCKED",
+    displaySlug: "fixture-anniversary-locked",
+    canonicalUrl: "http://127.0.0.1:3100/p/fixture-anniversary-locked",
+    template: {
+      registryKey: "anniversary.anniversary-keepsake",
+      key: "anniversary-keepsake",
+      version: 1,
+    },
+    recipientName: "Anniversary Reader",
+  }),
 };

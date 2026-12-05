@@ -11,6 +11,7 @@ import { type WebApiError } from "../../../lib/api/errors";
 
 interface PublicReportFormProps {
   slug: string;
+  tone?: "default" | "moonlit";
 }
 
 const reasons = [
@@ -46,6 +47,7 @@ function reportErrorMessage(error: WebApiError): string {
 
 export function PublicReportForm({
   slug,
+  tone = "default",
 }: PublicReportFormProps): React.JSX.Element {
   const messageId = useId();
   const errorId = useId();
@@ -118,35 +120,63 @@ export function PublicReportForm({
     }
   }
 
+  const isMoonlit = tone === "moonlit";
+
   return (
-    <footer className="mx-auto w-full max-w-2xl border-t border-border/70 px-1 py-2 sm:px-5 sm:py-3">
+    <footer
+      className={`mx-auto w-full max-w-2xl border-t px-1 py-2 sm:px-5 sm:py-3 ${
+        isMoonlit ? "border-slate-300/25" : "border-border/70"
+      }`}
+    >
       <nav
         aria-label="Letter links"
         className="flex flex-wrap items-center justify-center gap-x-0.5 whitespace-nowrap sm:gap-x-1.5"
       >
         <Link
-          className="inline-flex min-h-11 shrink-0 items-center font-display text-base font-semibold tracking-tight text-ink transition-colors hover:text-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
+          className={
+            isMoonlit
+              ? "inline-flex min-h-11 shrink-0 items-center font-display text-base font-semibold tracking-tight text-slate-50 transition-colors hover:text-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+              : "inline-flex min-h-11 shrink-0 items-center font-display text-base font-semibold tracking-tight text-ink transition-colors hover:text-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
+          }
           href="/"
           aria-label="Letterly home"
         >
           Letterly
         </Link>
-        <span aria-hidden="true" className="shrink-0 text-border">
+        <span
+          aria-hidden="true"
+          className={
+            isMoonlit ? "shrink-0 text-slate-400/70" : "shrink-0 text-border"
+          }
+        >
           /
         </span>
         <Link
-          className="inline-flex min-h-11 shrink-0 items-center text-label font-semibold text-wine underline decoration-rose underline-offset-4 transition-colors hover:text-wine-hover hover:decoration-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
+          className={
+            isMoonlit
+              ? "inline-flex min-h-11 shrink-0 items-center text-label font-semibold text-sky-200 underline decoration-sky-300/80 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+              : "inline-flex min-h-11 shrink-0 items-center text-label font-semibold text-wine underline decoration-rose underline-offset-4 transition-colors hover:text-wine-hover hover:decoration-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
+          }
           href="/templates"
         >
           Create your own letter
         </Link>
-        <span aria-hidden="true" className="shrink-0 text-border">
+        <span
+          aria-hidden="true"
+          className={
+            isMoonlit ? "shrink-0 text-slate-400/70" : "shrink-0 text-border"
+          }
+        >
           /
         </span>
 
         <a
           ref={triggerRef}
-          className="inline-flex min-h-11 shrink-0 items-center gap-1 px-0.5 text-label font-semibold text-ink-muted underline decoration-border underline-offset-4 transition-colors hover:text-wine hover:decoration-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
+          className={
+            isMoonlit
+              ? "inline-flex min-h-11 shrink-0 items-center gap-1 px-0.5 text-label font-semibold text-slate-300 underline decoration-slate-400/70 underline-offset-4 transition-colors hover:text-sky-200 hover:decoration-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+              : "inline-flex min-h-11 shrink-0 items-center gap-1 px-0.5 text-label font-semibold text-ink-muted underline decoration-border underline-offset-4 transition-colors hover:text-wine hover:decoration-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
+          }
           href="#report-letter"
           aria-haspopup="dialog"
           aria-controls="report-letter"

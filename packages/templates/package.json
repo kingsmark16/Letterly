@@ -17,6 +17,7 @@
     "./media": "./src/media.ts",
     "./secret-letter": "./src/secret-letter.ts",
     "./birthday-wish": "./src/birthday-wish.ts",
+    "./anniversary-keepsake": "./src/anniversary-keepsake.ts",
     "./choose-your-heart": "./src/choose-your-heart.ts",
     "./journey": "./src/journey.ts"
   },

@@ -23,6 +23,12 @@ const BirthdayWishRenderer = dynamic(() =>
   ),
 );
 
+const AnniversaryKeepsakeRenderer = dynamic(() =>
+  import("../../../templates/anniversary-keepsake/renderer").then(
+    (module) => module.AnniversaryKeepsakeRenderer,
+  ),
+);
+
 interface PublishControlsProps {
   page: OwnerPageProjection;
   isDirty: boolean;
@@ -258,6 +264,31 @@ export function PublishControls({
                 <div className={styles.previewFrame}>
                   {page.template.key === "birthday-wish" ? (
                     <BirthdayWishRenderer
+                      preview
+                      model={{
+                        ...(previewTitle !== undefined
+                          ? { title: previewTitle }
+                          : {}),
+                        recipientName: page.content.recipientName,
+                        mainMessage: page.content.mainMessage,
+                        ...(previewCreatorName !== undefined
+                          ? { creatorName: previewCreatorName }
+                          : {}),
+                        sections: [],
+                        images: page.images
+                          .filter(
+                            (image) =>
+                              image.state === "READY" && image.mediaUrl,
+                          )
+                          .map((image) => ({
+                            imageId: image.imageId,
+                            mediaUrl: image.mediaUrl as string,
+                            caption: image.caption,
+                          })),
+                      }}
+                    />
+                  ) : page.template.key === "anniversary-keepsake" ? (
+                    <AnniversaryKeepsakeRenderer
                       preview
                       model={{
                         ...(previewTitle !== undefined

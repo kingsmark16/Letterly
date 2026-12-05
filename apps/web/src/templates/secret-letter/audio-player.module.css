@@ -1492,3 +1492,124 @@
     align-content: center;
   }
 }
+
+/* Strictly cool-toned Moonlit Silver & Deep Indigo theme for Anniversary Keepsake */
+.player[data-tone="moonlit"] {
+  border-color: rgba(186, 230, 253, 0.36);
+  background: linear-gradient(
+    145deg,
+    rgba(16, 26, 56, 0.96),
+    rgba(10, 16, 36, 0.98)
+  );
+  box-shadow:
+    0 16px 36px rgba(3, 7, 20, 0.62),
+    inset 0 1px 0 rgba(248, 250, 252, 0.16);
+  color: #f8fafc;
+}
+
+.compactPlayer[data-tone="moonlit"] .youtubeDisclosure,
+.player[data-tone="moonlit"] .youtubeDisclosure {
+  color: #cbd5e1;
+}
+
+.compactPlayer[data-tone="moonlit"] .compactButton,
+.player[data-tone="moonlit"] .playButton {
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 55%, #93c5fd 100%);
+  color: #0b132b;
+  border: 1px solid rgba(224, 242, 254, 0.72);
+  box-shadow: 0 8px 20px rgba(3, 8, 24, 0.45);
+}
+
+.compactPlayer[data-tone="moonlit"] .compactButton:hover,
+.player[data-tone="moonlit"] .playButton:hover {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 55%, #bae6fd 100%);
+}
+
+.compactPlayer[data-tone="moonlit"] .compactButton:focus-visible,
+.player[data-tone="moonlit"] .playButton:focus-visible,
+.player[data-tone="moonlit"] .muteButton:focus-visible,
+.player[data-tone="moonlit"] .progress:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+.player[data-tone="moonlit"] .note {
+  color: #7dd3fc;
+}
+
+.player[data-tone="moonlit"] .title {
+  color: #f8fafc;
+}
+
+.player[data-tone="moonlit"] .time,
+.player[data-tone="moonlit"] .emptyTrack {
+  color: #cbd5e1;
+}
+
+.player[data-tone="moonlit"] .disc {
+  background: radial-gradient(
+    circle at 38% 35%,
+    #1e293b 0%,
+    #0f172a 55%,
+    #070b1a 100%
+  );
+  border-color: rgba(186, 230, 253, 0.35);
+  box-shadow: 0 10px 24px rgba(3, 7, 20, 0.65);
+}
+
+.player[data-tone="moonlit"] .discLabel {
+  background: radial-gradient(circle at 35% 35%, #bae6fd, #38bdf8 55%, #1d4ed8);
+  border-color: rgba(248, 250, 252, 0.75);
+}
+
+.player[data-tone="moonlit"] .muteButton {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(186, 230, 253, 0.36);
+  color: #e2e8f0;
+}
+
+.player[data-tone="moonlit"] .muteButton:hover {
+  border-color: #7dd3fc;
+  background: rgba(30, 58, 138, 0.55);
+}
+
+.player[data-tone="moonlit"] .progress {
+  accent-color: #7dd3fc;
+}
+
+.player[data-tone="moonlit"] .progress::-webkit-slider-runnable-track,
+.player[data-tone="moonlit"] .progress::-moz-range-track {
+  background: rgba(148, 163, 184, 0.32);
+}
+
+.player[data-tone="moonlit"] .progress::-moz-range-progress {
+  background: #7dd3fc;
+}
+
+.player[data-tone="moonlit"] .progress::-webkit-slider-thumb,
+.player[data-tone="moonlit"] .progress::-moz-range-thumb {
+  background: #e0f2fe;
+  border-color: #1d4ed8;
+}
+
+.player[data-tone="moonlit"] .confettiHeart {
+  color: #7dd3fc;
+}
+
+.player[data-tone="moonlit"] .confettiPetal {
+  background: linear-gradient(145deg, #e0f2fe, #60a5fa);
+}
+
+.player[data-tone="moonlit"] .confettiSpark {
+  background: #e2e8f0;
+}
+
+.player[data-tone="moonlit"] .error,
+.compactPlayer[data-tone="moonlit"] .error {
+  color: #fecaca;
+}
+
+.player[data-tone="moonlit"] .errorRecoveryLink,
+.compactPlayer[data-tone="moonlit"] .errorRecoveryLink {
+  color: #bae6fd;
+}

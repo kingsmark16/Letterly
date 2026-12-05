@@ -18,7 +18,7 @@ export const categoryDefinitions = [
     name: "Anniversary",
     description: "Personal pages for anniversaries and milestones.",
     displayOrder: 3,
-    status: "INACTIVE",
+    status: "ACTIVE",
   },
   {
     key: "monthsary",

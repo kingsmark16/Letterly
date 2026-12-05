@@ -48,6 +48,15 @@ const editors = {
       ),
     ),
   },
+  "anniversary.anniversary-keepsake": {
+    registryKey: "anniversary.anniversary-keepsake",
+    version: 1,
+    implementation: dynamic(() =>
+      import("./secret-letter-draft-editor").then(
+        (module) => module.SecretLetterDraftEditor,
+      ),
+    ),
+  },
 } satisfies Record<
   WebTemplateId,
   WebTemplateImplementation<ComponentType<PageEditorProps>>

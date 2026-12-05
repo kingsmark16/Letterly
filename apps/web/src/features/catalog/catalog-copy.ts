@@ -10,6 +10,8 @@ const templateIntroByKey: Record<string, string> = {
   "secret-letter": "For the words you want someone to keep.",
   "choose-your-heart": "Turn a heartfelt question into an interactive journey.",
   "birthday-wish": "A candle wish and keepsake card made for their day.",
+  "anniversary-keepsake":
+    "A moonlit indigo keepsake card sealed with a silk ribbon.",
 };
 
 export function getTemplateIntro(

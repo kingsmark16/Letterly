@@ -1,4 +1,5 @@
 import {
+  anniversaryKeepsakeTemplate,
   birthdayWishTemplate,
   chooseYourHeartTemplate,
   chooseYourHeartDefaultGraph,
@@ -72,10 +73,27 @@ const birthdayWish = {
   },
 } satisfies PublicProjectionContext;
 
+const anniversaryKeepsake = {
+  canonicalUrl: 'https://letterly.example/p/anniversary-keepsake',
+  template: {
+    registryKey: 'anniversary.anniversary-keepsake',
+    key: 'anniversary-keepsake',
+    version: 1,
+  },
+  page: {
+    displaySlug: 'anniversary-keepsake',
+    canonicalSlug: 'anniversary-keepsake',
+    template: { key: 'anniversary-keepsake' as const, version: 1 },
+    recipientName: 'Juliet',
+    mainMessage: 'Happy anniversary keepsake.',
+  },
+} satisfies PublicProjectionContext;
+
 const publicTransportContexts = {
   [secretLetterTemplate.registryKey]: letter,
   [chooseYourHeartTemplate.registryKey]: journey,
   [birthdayWishTemplate.registryKey]: birthdayWish,
+  [anniversaryKeepsakeTemplate.registryKey]: anniversaryKeepsake,
 } satisfies Record<RegisteredTemplateKey, PublicProjectionContext>;
 
 type PublicProjectionResult = ReturnType<PublicProjectionAdapter['project']>;
@@ -209,6 +227,26 @@ describe('public transport projection adapters', () => {
   it.each([letter, journey])('rejects the other template body', (context) => {
     const other = context === letter ? journey : letter;
     expect(() => project({ ...context, page: other.page })).toThrow();
+  });
+
+  it('forces response disabled for Anniversary Keepsake even if input carries enabled response', () => {
+    expect(
+      project({
+        ...anniversaryKeepsake,
+        page: {
+          ...anniversaryKeepsake.page,
+          response: {
+            enabled: true,
+            requiredAnswers: false,
+            visitorMessageEnabled: true,
+            visitorMessagePrompt: 'Private message',
+            visitorMessagePrivacyText: 'Only the page creator can read this',
+            visitorMessageMaxLength: 2000,
+            textAnswerMaxLength: 2000,
+          },
+        },
+      }),
+    ).toHaveProperty('response', { enabled: false });
   });
 
   it('rejects malformed legacy content instead of bypassing validation', () => {

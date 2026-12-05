@@ -39,6 +39,15 @@ const previews = {
       ),
     ),
   },
+  "anniversary.anniversary-keepsake": {
+    registryKey: "anniversary.anniversary-keepsake",
+    version: 1,
+    implementation: dynamic(() =>
+      import("../../../templates/anniversary-keepsake/preview").then(
+        (module) => module.AnniversaryKeepsakePreview,
+      ),
+    ),
+  },
 } satisfies Record<WebTemplateId, WebTemplateImplementation<ComponentType>>;
 const resolvePreview = createWebTemplateImplementationRegistry(
   webTemplateRegistrations,

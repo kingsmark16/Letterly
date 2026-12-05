@@ -30,6 +30,14 @@ const publicPresentations = {
       ),
     ),
   },
+  "anniversary.anniversary-keepsake": {
+    version: 1,
+    component: dynamic<PublicTemplatePresentationProps>(() =>
+      import("./anniversary-keepsake-presentation").then(
+        (module) => module.AnniversaryKeepsakePresentation,
+      ),
+    ),
+  },
 } satisfies Record<
   WebTemplateId,
   {

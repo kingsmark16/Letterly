@@ -1,5 +1,6 @@
 import { createTemplateImplementationRegistry } from '@letterly/templates/implementation-registry';
 import { templateDefinitions } from '@letterly/templates/catalog';
+import { anniversaryKeepsakePublicationAdapter } from './anniversary-keepsake-publication';
 import { birthdayWishPublicationAdapter } from './birthday-wish-publication';
 import { chooseYourHeartPublicationAdapter } from './choose-your-heart-publication';
 import { secretLetterPublicationAdapter } from './secret-letter-publication';
@@ -9,6 +10,7 @@ const adapters = {
   'confession.secret-letter': secretLetterPublicationAdapter,
   'confession.choose-your-heart': chooseYourHeartPublicationAdapter,
   'birthday.birthday-wish': birthdayWishPublicationAdapter,
+  'anniversary.anniversary-keepsake': anniversaryKeepsakePublicationAdapter,
 } satisfies Record<
   (typeof templateDefinitions)[number]['definition']['registryKey'],
   TemplatePublicationAdapter

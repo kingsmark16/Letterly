@@ -1,5 +1,6 @@
 import { createTemplateImplementationRegistry } from '@letterly/templates/implementation-registry';
 import { templateDefinitions } from '@letterly/templates/catalog';
+import { anniversaryKeepsakeDraftPolicy } from './anniversary-keepsake-draft';
 import { birthdayWishDraftPolicy } from './birthday-wish-draft';
 import { chooseYourHeartDraftPolicy } from './choose-your-heart-draft';
 import { secretLetterDraftPolicy } from './secret-letter-draft';
@@ -9,6 +10,7 @@ const policies = {
   'confession.secret-letter': secretLetterDraftPolicy,
   'confession.choose-your-heart': chooseYourHeartDraftPolicy,
   'birthday.birthday-wish': birthdayWishDraftPolicy,
+  'anniversary.anniversary-keepsake': anniversaryKeepsakeDraftPolicy,
 } satisfies Record<
   (typeof templateDefinitions)[number]['definition']['registryKey'],
   TemplateDraftPolicy

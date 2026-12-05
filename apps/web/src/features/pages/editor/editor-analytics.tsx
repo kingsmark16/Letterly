@@ -182,9 +182,11 @@ function formatActiveTime(seconds: number): string {
 export function EditorAnalytics({
   page,
   active,
+  supportsResponses = true,
 }: {
   page: OwnerPageProjection;
   active: boolean;
+  supportsResponses?: boolean;
 }): React.JSX.Element {
   const queryClient = useQueryClient();
   const [days, setDays] = useState<PageAnalyticsPeriod>(30);
@@ -200,7 +202,7 @@ export function EditorAnalytics({
     queryKey: pageKeys.submissions(page.id, replyFilter),
     queryFn: ({ signal }) =>
       listSubmissions(page.id, { filter: replyFilter, size: 5 }, { signal }),
-    enabled: active,
+    enabled: active && supportsResponses,
   });
   const markReadMutation = useMutation({
     mutationFn: (submissionId: string) =>
@@ -314,16 +316,20 @@ export function EditorAnalytics({
               <strong>{analytics.visitors.toLocaleString()}</strong>
               <small>Unique browsers · last {days} days</small>
             </div>
-            <div className={styles.stat}>
-              <span>Responses</span>
-              <strong>{analytics.totalResponses.toLocaleString()}</strong>
-              <small>Last {days} days</small>
-            </div>
-            <div className={styles.stat}>
-              <span>Unread</span>
-              <strong>{analytics.unreadResponses.toLocaleString()}</strong>
-              <small>All time</small>
-            </div>
+            {supportsResponses ? (
+              <>
+                <div className={styles.stat}>
+                  <span>Responses</span>
+                  <strong>{analytics.totalResponses.toLocaleString()}</strong>
+                  <small>Last {days} days</small>
+                </div>
+                <div className={styles.stat}>
+                  <span>Unread</span>
+                  <strong>{analytics.unreadResponses.toLocaleString()}</strong>
+                  <small>All time</small>
+                </div>
+              </>
+            ) : null}
           </section>
 
           <div className={styles.contentGrid}>
@@ -335,8 +341,9 @@ export function EditorAnalytics({
                 <div>
                   <h3 id="activity-title">Activity</h3>
                   <p>
-                    Letter opens, visitors, and replies over the last {days}{" "}
-                    days
+                    {supportsResponses
+                      ? `Letter opens, visitors, and replies over the last ${days} days`
+                      : `Letter opens and visitors over the last ${days} days`}
                   </p>
                 </div>
               </div>
@@ -347,15 +354,19 @@ export function EditorAnalytics({
                 <span>
                   <i className={styles.visitorKey} /> Visitors
                 </span>
-                <span>
-                  <i className={styles.responseKey} /> Responses
-                </span>
+                {supportsResponses ? (
+                  <span>
+                    <i className={styles.responseKey} /> Responses
+                  </span>
+                ) : null}
               </div>
               {analytics.views === 0 &&
-              analytics.activity.every((day) => day.responses === 0) ? (
+              (!supportsResponses ||
+                analytics.activity.every((day) => day.responses === 0)) ? (
                 <p className={styles.emptyChart}>
-                  Activity will appear here as people open and respond to your
-                  letter.
+                  {supportsResponses
+                    ? "Activity will appear here as people open and respond to your letter."
+                    : "Activity will appear here as people open your letter."}
                 </p>
               ) : (
                 <ChartContainer config={chartConfig} className={styles.chart}>
@@ -405,14 +416,16 @@ export function EditorAnalytics({
                       strokeWidth={2}
                       strokeDasharray="6 3"
                     />
-                    <Area
-                      type="monotone"
-                      dataKey="responses"
-                      stroke="var(--color-responses)"
-                      fillOpacity={0}
-                      strokeWidth={2}
-                      strokeDasharray="2 3"
-                    />
+                    {supportsResponses ? (
+                      <Area
+                        type="monotone"
+                        dataKey="responses"
+                        stroke="var(--color-responses)"
+                        fillOpacity={0}
+                        strokeWidth={2}
+                        strokeDasharray="2 3"
+                      />
+                    ) : null}
                   </AreaChart>
                 </ChartContainer>
               )}
@@ -494,112 +507,128 @@ export function EditorAnalytics({
               )}
             </section>
 
-            <section className={styles.replies} aria-labelledby="replies-title">
-              <div className={styles.sectionHeading}>
-                <div>
-                  <h3 id="replies-title">Recent responses</h3>
-                  <p>
-                    Replies from the past five days. Only you can read them.
-                  </p>
-                </div>
-                <Link href={filteredInboxPath}>
-                  See all{" "}
-                  <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
-                </Link>
-              </div>
-              <div
-                className={styles.filter}
-                role="group"
-                aria-label="Filter recent responses"
+            {supportsResponses ? (
+              <section
+                className={styles.replies}
+                aria-labelledby="replies-title"
               >
-                {(["all", "unread"] as const).map((filter) => (
-                  <button
-                    key={filter}
-                    type="button"
-                    aria-pressed={replyFilter === filter}
-                    onClick={() => setReplyFilter(filter)}
-                  >
-                    {filter === "all" ? "All" : "Unread"}
-                  </button>
-                ))}
-              </div>
-              {submissionsQuery.isPending ? (
-                <ResponseLoading />
-              ) : submissionsQuery.isError ? (
-                <div className={styles.replyState} role="alert">
-                  <strong>Responses could not be loaded.</strong>
-                  <button
-                    type="button"
-                    onClick={() => void submissionsQuery.refetch()}
-                  >
-                    Try again
-                  </button>
+                <div className={styles.sectionHeading}>
+                  <div>
+                    <h3 id="replies-title">Recent responses</h3>
+                    <p>
+                      Replies from the past five days. Only you can read them.
+                    </p>
+                  </div>
+                  <Link href={filteredInboxPath}>
+                    See all{" "}
+                    <ArrowRight
+                      size={15}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                  </Link>
                 </div>
-              ) : recentResponses.length === 0 ? (
-                <p className={styles.replyState}>
-                  {replyFilter === "unread"
-                    ? "No unread responses from the past five days."
-                    : responses.length > 0
-                      ? "No responses from the past five days."
-                      : "No responses yet. New replies will appear here."}
-                </p>
-              ) : (
-                <ul className={styles.replyList}>
-                  {recentResponses.map((response) => (
-                    <li key={response.id}>
-                      <button
-                        type="button"
-                        onClick={() => openResponse(response)}
-                        className={styles.replyLink}
-                      >
-                        <span className={styles.replyText}>
-                          <strong>Anonymous response</strong>
-                          <span>
-                            {response.answerCount}{" "}
-                            {response.answerCount === 1 ? "answer" : "answers"}
-                            {response.hasVisitorMessage
-                              ? " · private message"
-                              : ""}
-                          </span>
-                        </span>
-                        <span className={styles.replyMeta}>
-                          {response.readState === "UNREAD" ? (
-                            <em>Unread</em>
-                          ) : null}
-                          <time
-                            dateTime={response.submittedAt}
-                            title={formatResponseDate(response.submittedAt)}
-                            aria-label={formatResponseDate(
-                              response.submittedAt,
-                            )}
-                          >
-                            {formatRelativeResponseDate(response.submittedAt)}
-                          </time>
-                        </span>
-                        <span className={styles.replyArrow} aria-hidden="true">
-                          <ArrowRight size={16} strokeWidth={1.8} />
-                        </span>
-                      </button>
-                    </li>
+                <div
+                  className={styles.filter}
+                  role="group"
+                  aria-label="Filter recent responses"
+                >
+                  {(["all", "unread"] as const).map((filter) => (
+                    <button
+                      key={filter}
+                      type="button"
+                      aria-pressed={replyFilter === filter}
+                      onClick={() => setReplyFilter(filter)}
+                    >
+                      {filter === "all" ? "All" : "Unread"}
+                    </button>
                   ))}
-                </ul>
-              )}
-            </section>
+                </div>
+                {submissionsQuery.isPending ? (
+                  <ResponseLoading />
+                ) : submissionsQuery.isError ? (
+                  <div className={styles.replyState} role="alert">
+                    <strong>Responses could not be loaded.</strong>
+                    <button
+                      type="button"
+                      onClick={() => void submissionsQuery.refetch()}
+                    >
+                      Try again
+                    </button>
+                  </div>
+                ) : recentResponses.length === 0 ? (
+                  <p className={styles.replyState}>
+                    {replyFilter === "unread"
+                      ? "No unread responses from the past five days."
+                      : responses.length > 0
+                        ? "No responses from the past five days."
+                        : "No responses yet. New replies will appear here."}
+                  </p>
+                ) : (
+                  <ul className={styles.replyList}>
+                    {recentResponses.map((response) => (
+                      <li key={response.id}>
+                        <button
+                          type="button"
+                          onClick={() => openResponse(response)}
+                          className={styles.replyLink}
+                        >
+                          <span className={styles.replyText}>
+                            <strong>Anonymous response</strong>
+                            <span>
+                              {response.answerCount}{" "}
+                              {response.answerCount === 1
+                                ? "answer"
+                                : "answers"}
+                              {response.hasVisitorMessage
+                                ? " · private message"
+                                : ""}
+                            </span>
+                          </span>
+                          <span className={styles.replyMeta}>
+                            {response.readState === "UNREAD" ? (
+                              <em>Unread</em>
+                            ) : null}
+                            <time
+                              dateTime={response.submittedAt}
+                              title={formatResponseDate(response.submittedAt)}
+                              aria-label={formatResponseDate(
+                                response.submittedAt,
+                              )}
+                            >
+                              {formatRelativeResponseDate(response.submittedAt)}
+                            </time>
+                          </span>
+                          <span
+                            className={styles.replyArrow}
+                            aria-hidden="true"
+                          >
+                            <ArrowRight size={16} strokeWidth={1.8} />
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ) : null}
           </div>
         </>
       ) : null}
-      <SubmissionResponseDialog
-        pageId={page.id}
-        responseId={selectedResponse?.id ?? null}
-        readStatus={selectedReadStatus}
-        readError={selectedReadError}
-        onRetryRead={() => {
-          if (selectedResponse) {
-            markReadMutation.mutate(selectedResponse.id);
-          }
-        }}
-        onClose={() => setSelectedResponse(null)}
-      />
+      {supportsResponses ? (
+        <SubmissionResponseDialog
+          pageId={page.id}
+          responseId={selectedResponse?.id ?? null}
+          readStatus={selectedReadStatus}
+          readError={selectedReadError}
+          onRetryRead={() => {
+            if (selectedResponse) {
+              markReadMutation.mutate(selectedResponse.id);
+            }
+          }}
+          onClose={() => setSelectedResponse(null)}
+        />
+      ) : null}
     </div>
   );
 }

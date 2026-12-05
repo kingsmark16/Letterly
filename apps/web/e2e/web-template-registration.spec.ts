@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { templateCatalogPageResponseSchema } from "@letterly/contracts/catalog";
 
@@ -22,6 +23,13 @@ const templates = [
     name: "Birthday Wish",
     id: "66666666-6666-4666-8666-666666666666",
     sample: "Blow out the candle",
+  },
+  {
+    category: "anniversary",
+    key: "anniversary-keepsake",
+    name: "Anniversary Keepsake",
+    id: "88888888-8888-4888-8888-888888888888",
+    sample: "Untie the ribbon",
   },
 ];
 
@@ -478,5 +486,84 @@ test("public Birthday Wish candle ritual unfolds keepsake card and preserves loc
   ).text();
   expect(lockedHtml).not.toContain(
     "Wishing you the brightest birthday and a year full of joy.",
+  );
+});
+
+test("public Anniversary Keepsake ribbon ritual unfolds keepsake card and preserves locked boundary", async ({
+  page,
+  request,
+}) => {
+  await page.route("**/p/*/visit**", (route) =>
+    route.fulfill({ json: { viewId: null } }),
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/p/fixture-anniversary");
+  await expect(page).toHaveTitle(/An Anniversary Keepsake on Letterly/);
+  await expect(page.locator('meta[name="letterly-template"]')).toHaveAttribute(
+    "content",
+    "anniversary-keepsake",
+  );
+  const ribbonButton = page.getByRole("button", {
+    name: "Untie the ribbon and open your anniversary keepsake",
+    exact: true,
+  });
+  await expect(ribbonButton).toBeVisible();
+  const ribbonBox = await ribbonButton.boundingBox();
+  expect(ribbonBox).not.toBeNull();
+  expect(ribbonBox!.width).toBeGreaterThanOrEqual(44);
+  expect(ribbonBox!.height).toBeGreaterThanOrEqual(44);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await ribbonButton.focus();
+  await page.keyboard.press("Enter");
+
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Happy Anniversary, Anniversary Reader",
+      exact: true,
+    }),
+  ).toBeFocused();
+  await expect(
+    page.getByText("Dear Anniversary Reader,", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByText(
+        "Thank you for every quiet evening and shared milestone together.",
+        { exact: false },
+      )
+      .first(),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  const retieButton = page.getByRole("button", {
+    name: "Re-tie ribbon",
+    exact: true,
+  });
+  await retieButton.click();
+  await expect(ribbonButton).toBeVisible();
+  await expect(ribbonButton).toBeFocused();
+
+  await page.goto("/p/fixture-anniversary-locked");
+  await expect(
+    page.getByText("This letter is protected.", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("[data-password-input]")).toBeFocused();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  const lockedHtml = await (
+    await request.get("/p/fixture-anniversary-locked")
+  ).text();
+  expect(lockedHtml).not.toContain(
+    "Thank you for every quiet evening and shared milestone together.",
   );
 });

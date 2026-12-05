@@ -18,6 +18,12 @@ const BirthdayWishRenderer = dynamic(() =>
   ),
 );
 
+const AnniversaryKeepsakeRenderer = dynamic(() =>
+  import("../../../templates/anniversary-keepsake/renderer").then(
+    (module) => module.AnniversaryKeepsakeRenderer,
+  ),
+);
+
 type LockedLetterProps = {
   slug: string;
   recipientName?: string;
@@ -32,7 +38,9 @@ export function LockedLetter({
   const LockedRenderer =
     templateKey === "birthday-wish"
       ? BirthdayWishRenderer
-      : SecretLetterRenderer;
+      : templateKey === "anniversary-keepsake"
+        ? AnniversaryKeepsakeRenderer
+        : SecretLetterRenderer;
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -49,7 +57,8 @@ export function LockedLetter({
       setPassword("");
       setPending(false);
       router.replace(
-        templateKey === "birthday-wish"
+        templateKey === "birthday-wish" ||
+          templateKey === "anniversary-keepsake"
           ? `/p/${encodeURIComponent(slug)}`
           : `/p/${encodeURIComponent(slug)}?opening=1#letter-content`,
         {

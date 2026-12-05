@@ -99,6 +99,11 @@ export {
   birthdayWishTemplate,
 } from "@letterly/templates/birthday-wish";
 export {
+  anniversaryKeepsakeContentSchema,
+  anniversaryKeepsakeSettingsSchema,
+  anniversaryKeepsakeTemplate,
+} from "@letterly/templates/anniversary-keepsake";
+export {
   templateRegistry,
   resolveTemplate,
   resolveTemplateFromDefinitions,

@@ -1,5 +1,6 @@
 import { createTemplateImplementationRegistry } from '@letterly/templates/implementation-registry';
 import { templateDefinitions } from '@letterly/templates/catalog';
+import { anniversaryKeepsakeDraftPersistenceAdapter } from './anniversary-keepsake-draft-persistence';
 import { birthdayWishDraftPersistenceAdapter } from './birthday-wish-draft-persistence';
 import { chooseYourHeartDraftPersistenceAdapter } from './choose-your-heart-draft-persistence';
 import type { TemplateDraftPersistenceAdapter } from './draft-persistence-adapter';
@@ -9,6 +10,8 @@ const adapters = {
   'confession.secret-letter': secretLetterDraftPersistenceAdapter,
   'confession.choose-your-heart': chooseYourHeartDraftPersistenceAdapter,
   'birthday.birthday-wish': birthdayWishDraftPersistenceAdapter,
+  'anniversary.anniversary-keepsake':
+    anniversaryKeepsakeDraftPersistenceAdapter,
 } satisfies Record<
   (typeof templateDefinitions)[number]['definition']['registryKey'],
   TemplateDraftPersistenceAdapter

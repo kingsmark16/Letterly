@@ -3,6 +3,7 @@
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { getWebTemplate } from "../../../templates/registration";
 import { LoadingState } from "../../../components/loading-state";
 import { authClient } from "../../../lib/auth-client";
 import {
@@ -80,7 +81,23 @@ export function ResponsePagePicker(): React.JSX.Element {
     );
   }
 
-  const pages = pagesQuery.data?.pages.flatMap((page) => page.items) ?? [];
+  const pages = (
+    pagesQuery.data?.pages.flatMap((page) => page.items) ?? []
+  ).filter((page) => {
+    const registration =
+      getWebTemplate({
+        templateKey: page.template.key,
+        registryKey: page.template.registryKey,
+        version: page.template.version,
+      }) ??
+      getWebTemplate({
+        templateKey: page.template.key,
+        version: page.template.version,
+      });
+    return registration
+      ? registration.capabilities.includes("questions")
+      : true;
+  });
 
   return (
     <main className={workspaceStyles.page} id="dashboard-content">

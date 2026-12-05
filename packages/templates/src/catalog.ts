@@ -1,3 +1,4 @@
+import { anniversaryKeepsakeTemplate } from "@letterly/templates/anniversary-keepsake";
 import { birthdayWishTemplate } from "@letterly/templates/birthday-wish";
 import { chooseYourHeartTemplate } from "@letterly/templates/choose-your-heart";
 import { secretLetterTemplate } from "@letterly/templates/secret-letter";
@@ -31,6 +32,15 @@ export const templateDefinitions = [
     displayOrder: 1,
     status: "ACTIVE",
     definition: birthdayWishTemplate,
+  },
+  {
+    categoryKey: "anniversary",
+    name: "Anniversary Keepsake",
+    description:
+      "A moonlit indigo keepsake card with a silk ribbon untie ritual, photo memories, and music.",
+    displayOrder: 1,
+    status: "ACTIVE",
+    definition: anniversaryKeepsakeTemplate,
   },
 ] as const;
 

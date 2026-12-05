@@ -228,7 +228,7 @@ export function SecretLetterDraftEditor({
     version: pageQuery.data.template.version,
   });
   const supportsQuestions =
-    templateRegistration?.capabilities.includes("questions") ?? true;
+    templateRegistration?.capabilities.includes("questions") ?? false;
   const availableWorkspaceOptions = supportsQuestions
     ? contentWorkspaceOptions
     : contentWorkspaceOptions.filter((option) => option.id !== "questions");
@@ -1107,7 +1107,9 @@ export function SecretLetterDraftEditor({
                     templateKey={
                       page.template.key === "birthday-wish"
                         ? "birthday-wish"
-                        : "secret-letter"
+                        : page.template.key === "anniversary-keepsake"
+                          ? "anniversary-keepsake"
+                          : "secret-letter"
                     }
                     title={title}
                     recipientName={recipientName}
@@ -1166,6 +1168,7 @@ export function SecretLetterDraftEditor({
                   <EditorAnalytics
                     page={page}
                     active={activeSection === "analytics"}
+                    supportsResponses={supportsQuestions}
                   />
                 </section>
               ) : null}
@@ -1179,6 +1182,7 @@ export function SecretLetterDraftEditor({
               >
                 <EditorSettings
                   page={page}
+                  supportsResponses={supportsQuestions}
                   onChanged={() => {
                     void queryClient.invalidateQueries({
                       queryKey: pageKeys.detail(pageId),
@@ -1201,7 +1205,9 @@ export function SecretLetterDraftEditor({
                 templateKey={
                   page.template.key === "birthday-wish"
                     ? "birthday-wish"
-                    : "secret-letter"
+                    : page.template.key === "anniversary-keepsake"
+                      ? "anniversary-keepsake"
+                      : "secret-letter"
                 }
                 title={title}
                 recipientName={recipientName}
