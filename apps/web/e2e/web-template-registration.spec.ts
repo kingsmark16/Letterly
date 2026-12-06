@@ -1,6 +1,31 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { templateCatalogPageResponseSchema } from "@letterly/contracts/catalog";
+
+async function waitForSettledPreviewReveal(
+  page: Page,
+  sheetSelector: string,
+): Promise<void> {
+  await expect(
+    page.locator('[data-opened="true"][data-revealed="true"]'),
+  ).toHaveCount(1);
+  const sheet = page.locator(sheetSelector);
+  await sheet.scrollIntoViewIfNeeded();
+  await expect
+    .poll(async () =>
+      sheet.evaluate((element) => {
+        let current: HTMLElement | null = element as HTMLElement;
+        while (current) {
+          if (Number.parseFloat(getComputedStyle(current).opacity) < 0.99) {
+            return false;
+          }
+          current = current.parentElement;
+        }
+        return true;
+      }),
+    )
+    .toBe(true);
+}
 
 const templates = [
   {
@@ -701,6 +726,7 @@ test("Month by Month preview and rich public page cover motion, gallery, paginat
   await expect(page.getByText("Dear Nadia,", { exact: true })).toBeVisible();
   await expect(page.locator("main")).toHaveCount(1);
   await expect(page.locator("h1")).toHaveCount(1);
+  await waitForSettledPreviewReveal(page, "[data-mbm-letter-sheet]");
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
   // 2. Default-motion rich public page: corner peel, gallery, pagination, cool eucalyptus audio
@@ -941,6 +967,7 @@ test("Pressed Note preview and rich public page cover motion, gallery, paginatio
   await expect(page.getByText("Dear Hannah,", { exact: true })).toBeVisible();
   await expect(page.locator("main")).toHaveCount(1);
   await expect(page.locator("h1")).toHaveCount(1);
+  await waitForSettledPreviewReveal(page, "[data-pn-letter-sheet]");
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
   // 2. Default-motion rich public page: embossed seal click, gallery, pagination, sage audio
@@ -1181,6 +1208,7 @@ test("Golden Tribute preview and rich public page cover motion, gallery, paginat
   await expect(page.getByText("Dear Marcus,", { exact: true })).toBeVisible();
   await expect(page.locator("main")).toHaveCount(1);
   await expect(page.locator("h1")).toHaveCount(1);
+  await waitForSettledPreviewReveal(page, "[data-gt-letter-sheet]");
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
   // 2. Default-motion rich public page: brass bookmark clasp click, gallery, pagination, amber audio

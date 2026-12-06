@@ -10,6 +10,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { PageAudioLink } from "@letterly/contracts/pages";
 import type { SecretLetterRenderModel } from "@letterly/templates";
 import { SecretLetterAudioPlayer } from "../secret-letter/audio-player";
+import { getAudioPlayerToneClassName } from "../secret-letter/audio-player-tones";
 import { paginateMessage } from "../secret-letter/message-pagination";
 import { ClaspedFolioCover } from "./clasped-folio-cover";
 import { GoldenTributeFirstSection } from "./first-section";
@@ -621,6 +622,7 @@ export function GoldenTributeRenderer(
                           active={hydrated && opened && revealed && !locked}
                           compact
                           tone="amber"
+                          toneClassName={getAudioPlayerToneClassName("amber")}
                           formatLabel={audioLink ? "YouTube" : "Audio"}
                         />
                       ) : null

@@ -10,6 +10,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { PageAudioLink } from "@letterly/contracts/pages";
 import type { SecretLetterRenderModel } from "@letterly/templates";
 import { SecretLetterAudioPlayer } from "../secret-letter/audio-player";
+import { getAudioPlayerToneClassName } from "../secret-letter/audio-player-tones";
 import { paginateMessage } from "../secret-letter/message-pagination";
 import { AnniversaryKeepsakeFirstSection } from "./first-section";
 import { RibbonKeepsakeCover } from "./ribbon-keepsake-cover";
@@ -596,6 +597,7 @@ export function AnniversaryKeepsakeRenderer(
                       active={hydrated && opened && revealed && !locked}
                       compact
                       tone="moonlit"
+                      toneClassName={getAudioPlayerToneClassName("moonlit")}
                       formatLabel={audioLink ? "YouTube" : "Audio"}
                     />
                   ) : null

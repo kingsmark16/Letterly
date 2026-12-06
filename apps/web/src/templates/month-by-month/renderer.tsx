@@ -10,6 +10,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { PageAudioLink } from "@letterly/contracts/pages";
 import type { SecretLetterRenderModel } from "@letterly/templates";
 import { SecretLetterAudioPlayer } from "../secret-letter/audio-player";
+import { getAudioPlayerToneClassName } from "../secret-letter/audio-player-tones";
 import { paginateMessage } from "../secret-letter/message-pagination";
 import { CalendarCoverLeaf } from "./calendar-cover-leaf";
 import { MonthByMonthFirstSection } from "./first-section";
@@ -633,6 +634,9 @@ export function MonthByMonthRenderer(
                           active={hydrated && opened && revealed && !locked}
                           compact
                           tone="eucalyptus"
+                          toneClassName={getAudioPlayerToneClassName(
+                            "eucalyptus",
+                          )}
                           formatLabel={audioLink ? "YouTube" : "Audio"}
                         />
                       ) : null
