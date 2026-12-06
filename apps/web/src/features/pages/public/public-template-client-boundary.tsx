@@ -54,6 +54,14 @@ const publicPresentations = {
       ),
     ),
   },
+  "appreciation.golden-tribute": {
+    version: 1,
+    component: dynamic<PublicTemplatePresentationProps>(() =>
+      import("./golden-tribute-presentation").then(
+        (module) => module.GoldenTributePresentation,
+      ),
+    ),
+  },
 } satisfies Record<
   WebTemplateId,
   {

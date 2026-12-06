@@ -1,6 +1,7 @@
 import { anniversaryKeepsakeTemplate } from "@letterly/templates/anniversary-keepsake";
 import { birthdayWishTemplate } from "@letterly/templates/birthday-wish";
 import { chooseYourHeartTemplate } from "@letterly/templates/choose-your-heart";
+import { goldenTributeTemplate } from "@letterly/templates/golden-tribute";
 import { monthByMonthTemplate } from "@letterly/templates/month-by-month";
 import { pressedNoteTemplate } from "@letterly/templates/pressed-note";
 import { secretLetterTemplate } from "@letterly/templates/secret-letter";
@@ -61,6 +62,15 @@ export const templateDefinitions = [
     displayOrder: 1,
     status: "ACTIVE",
     definition: pressedNoteTemplate,
+  },
+  {
+    categoryKey: "appreciation",
+    name: "Golden Tribute",
+    description:
+      "A gilded amber dedication folio with a brass bookmark clasp ritual, photo memories, and music.",
+    displayOrder: 1,
+    status: "ACTIVE",
+    definition: goldenTributeTemplate,
   },
 ] as const;
 

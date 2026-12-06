@@ -30,6 +30,12 @@ const MonthByMonthRenderer = dynamic(() =>
   ),
 );
 
+const GoldenTributeRenderer = dynamic(() =>
+  import("../../../templates/golden-tribute/renderer").then(
+    (module) => module.GoldenTributeRenderer,
+  ),
+);
+
 const PressedNoteRenderer = dynamic(() =>
   import("../../../templates/pressed-note/renderer").then(
     (module) => module.PressedNoteRenderer,
@@ -56,7 +62,9 @@ export function LockedLetter({
           ? MonthByMonthRenderer
           : templateKey === "pressed-note"
             ? PressedNoteRenderer
-            : SecretLetterRenderer;
+            : templateKey === "golden-tribute"
+              ? GoldenTributeRenderer
+              : SecretLetterRenderer;
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -76,7 +84,8 @@ export function LockedLetter({
         templateKey === "birthday-wish" ||
           templateKey === "anniversary-keepsake" ||
           templateKey === "month-by-month" ||
-          templateKey === "pressed-note"
+          templateKey === "pressed-note" ||
+          templateKey === "golden-tribute"
           ? `/p/${encodeURIComponent(slug)}`
           : `/p/${encodeURIComponent(slug)}?opening=1#letter-content`,
         {

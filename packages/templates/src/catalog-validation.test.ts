@@ -36,7 +36,7 @@ test("canonical launch identities remain unchanged and resolve only pinned versi
       ["anniversary", "ACTIVE"],
       ["monthsary", "ACTIVE"],
       ["thank-you", "ACTIVE"],
-      ["appreciation", "INACTIVE"],
+      ["appreciation", "ACTIVE"],
     ],
   );
   assert.deepEqual(
@@ -48,6 +48,7 @@ test("canonical launch identities remain unchanged and resolve only pinned versi
       "anniversary.anniversary-keepsake",
       "monthsary.month-by-month",
       "thank-you.pressed-note",
+      "appreciation.golden-tribute",
     ],
   );
   for (const { definition } of templateDefinitions) {

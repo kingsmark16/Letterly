@@ -1,5 +1,13 @@
 import type { PageSummary } from "@letterly/contracts/pages";
-import { Calendar, Gift, Heart, Leaf, Mail, Sparkles } from "lucide-react";
+import {
+  Award,
+  Calendar,
+  Gift,
+  Heart,
+  Leaf,
+  Mail,
+  Sparkles,
+} from "lucide-react";
 import Link from "next/link";
 import { TemplateFirstSectionThumbnail } from "../../../components/template-first-section-thumbnail";
 import styles from "./page-workspace.module.css";
@@ -49,6 +57,10 @@ function TemplateBadgeIcon({
 
   if (templateKey === "pressed-note") {
     return <Leaf aria-hidden="true" strokeWidth={1.85} />;
+  }
+
+  if (templateKey === "golden-tribute") {
+    return <Award aria-hidden="true" strokeWidth={1.85} />;
   }
 
   if (templateKey === "choose-your-heart") {

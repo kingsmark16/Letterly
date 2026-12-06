@@ -24,6 +24,7 @@
 | `src/anniversary-keepsake.ts` | Anniversary Keepsake v1 definition (`anniversary.anniversary-keepsake`) |
 | `src/month-by-month.ts` | Month by Month v1 definition (`monthsary.month-by-month`) |
 | `src/pressed-note.ts` | Pressed Note v1 definition (`thank-you.pressed-note`) |
+| `src/golden-tribute.ts` | Golden Tribute v1 definition (`appreciation.golden-tribute`) |
 | `src/graphemes.ts` | Shared Unicode grapheme counting |
 | `src/template-contract.test.ts` | Exhaustive contract fixtures for registered definitions, capabilities, identities, and content boundaries |
 | `package.json` | Browser safe package exports and the local type check command |
@@ -72,5 +73,6 @@ pnpm scaffold:template --category <key> --template <key> --version <integer> --d
 * [Anniversary Keepsake template](../../docs/specs/0026-anniversary-keepsake-template.md)
 * [Month by Month template](../../docs/specs/0027-month-by-month-template.md)
 * [Pressed Note template](../../docs/specs/0028-pressed-note-template.md)
+* [Golden Tribute template](../../docs/specs/0029-golden-tribute-template.md)
 
 _Drafted by /audit from the repo, worth a quick human pass. Edit freely: once a line stops matching this draft, later runs treat it as curated and will flag rather than overwrite it._

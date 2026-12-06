@@ -35,6 +35,12 @@ const MonthByMonthRenderer = dynamic(() =>
   ),
 );
 
+const GoldenTributeRenderer = dynamic(() =>
+  import("../../../templates/golden-tribute/renderer").then(
+    (module) => module.GoldenTributeRenderer,
+  ),
+);
+
 const PressedNoteRenderer = dynamic(() =>
   import("../../../templates/pressed-note/renderer").then(
     (module) => module.PressedNoteRenderer,
@@ -351,6 +357,31 @@ export function PublishControls({
                     />
                   ) : page.template.key === "pressed-note" ? (
                     <PressedNoteRenderer
+                      preview
+                      model={{
+                        ...(previewTitle !== undefined
+                          ? { title: previewTitle }
+                          : {}),
+                        recipientName: page.content.recipientName,
+                        mainMessage: page.content.mainMessage,
+                        ...(previewCreatorName !== undefined
+                          ? { creatorName: previewCreatorName }
+                          : {}),
+                        sections: [],
+                        images: page.images
+                          .filter(
+                            (image) =>
+                              image.state === "READY" && image.mediaUrl,
+                          )
+                          .map((image) => ({
+                            imageId: image.imageId,
+                            mediaUrl: image.mediaUrl as string,
+                            caption: image.caption,
+                          })),
+                      }}
+                    />
+                  ) : page.template.key === "golden-tribute" ? (
+                    <GoldenTributeRenderer
                       preview
                       model={{
                         ...(previewTitle !== undefined

@@ -53,4 +53,9 @@ export type PublicTemplatePresentationProps =
       registryKey: "thank-you.pressed-note";
       version: 1;
       payload: SecretLetterPresentationPayload;
+    }
+  | {
+      registryKey: "appreciation.golden-tribute";
+      version: 1;
+      payload: SecretLetterPresentationPayload;
     };

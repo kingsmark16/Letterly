@@ -20,6 +20,7 @@
     "./anniversary-keepsake": "./src/anniversary-keepsake.ts",
     "./month-by-month": "./src/month-by-month.ts",
     "./pressed-note": "./src/pressed-note.ts",
+    "./golden-tribute": "./src/golden-tribute.ts",
     "./choose-your-heart": "./src/choose-your-heart.ts",
     "./journey": "./src/journey.ts"
   },

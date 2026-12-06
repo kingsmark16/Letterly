@@ -262,4 +262,69 @@ export const publicLetterFixtures = {
     },
     recipientName: "Grateful Reader",
   }),
+  "fixture-appreciation": publicSecretLetterResponseSchema.parse({
+    displaySlug: "fixture-appreciation",
+    canonicalUrl: "http://127.0.0.1:3100/p/fixture-appreciation",
+    template: {
+      registryKey: "appreciation.golden-tribute",
+      key: "golden-tribute",
+      version: 1,
+    },
+    title: "How much you truly mean to us",
+    recipientName: "Valued Reader",
+    mainMessage:
+      "You bring rare steadiness and warmth to everything you touch, and we are grateful for you.",
+    creatorName: "Sam",
+    sections: [],
+    images: [],
+    response: { enabled: false },
+  }),
+  "fixture-appreciation-rich": publicSecretLetterResponseSchema.parse({
+    displaySlug: "fixture-appreciation-rich",
+    canonicalUrl: "http://127.0.0.1:3100/p/fixture-appreciation-rich",
+    template: {
+      registryKey: "appreciation.golden-tribute",
+      key: "golden-tribute",
+      version: 1,
+    },
+    title: "How much you truly mean to us",
+    recipientName: "Valued Reader",
+    mainMessage: paginatedMessage,
+    creatorName: "Sam",
+    sections: [],
+    images: [
+      {
+        imageId: "40000000-0000-4000-8000-000000000501",
+        caption: "Unavailable appreciation frame",
+        mediaUrl:
+          "/p/fixture-appreciation-rich/media/40000000-0000-4000-8000-000000000501",
+      },
+      {
+        imageId: "40000000-0000-4000-8000-000000000502",
+        caption: "Saved gilded amber walk frame",
+        mediaUrl:
+          "/p/fixture-appreciation-rich/media/40000000-0000-4000-8000-000000000502",
+      },
+    ],
+    audioLink: {
+      id: "50000000-0000-4000-8000-000000000501",
+      provider: "YOUTUBE",
+      videoId: "abcdefghijk",
+      displayTitle: "Fixture Appreciation song",
+      durationSeconds: null,
+      metadataExpiresAt: null,
+    },
+    response: { enabled: false },
+  }),
+  "fixture-appreciation-locked": publicSecretLetterResponseSchema.parse({
+    state: "LOCKED",
+    displaySlug: "fixture-appreciation-locked",
+    canonicalUrl: "http://127.0.0.1:3100/p/fixture-appreciation-locked",
+    template: {
+      registryKey: "appreciation.golden-tribute",
+      key: "golden-tribute",
+      version: 1,
+    },
+    recipientName: "Valued Reader",
+  }),
 };

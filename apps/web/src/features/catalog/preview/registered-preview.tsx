@@ -66,6 +66,15 @@ const previews = {
       ),
     ),
   },
+  "appreciation.golden-tribute": {
+    registryKey: "appreciation.golden-tribute",
+    version: 1,
+    implementation: dynamic(() =>
+      import("../../../templates/golden-tribute/preview").then(
+        (module) => module.GoldenTributePreview,
+      ),
+    ),
+  },
 } satisfies Record<WebTemplateId, WebTemplateImplementation<ComponentType>>;
 const resolvePreview = createWebTemplateImplementationRegistry(
   webTemplateRegistrations,

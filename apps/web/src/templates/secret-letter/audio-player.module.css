@@ -1918,3 +1918,147 @@
 .compactPlayer[data-tone="sage"] .errorRecoveryLink {
   color: #2b5342;
 }
+
+/* Gilded Amber & Warm Parchment theme for Golden Tribute */
+.player[data-tone="amber"] {
+  border-color: #bca06c;
+  background: linear-gradient(155deg, #fffdfa 0%, #f6eddb 100%);
+  box-shadow:
+    0 14px 32px rgba(35, 23, 11, 0.14),
+    inset 0 1px 0 #ffffff;
+  color: #23170b;
+}
+
+.compactPlayer[data-tone="amber"] .youtubeDisclosure,
+.player[data-tone="amber"] .youtubeDisclosure {
+  color: #523b24;
+}
+
+.compactPlayer[data-tone="amber"] .compactButton,
+.player[data-tone="amber"] .playButton {
+  background: linear-gradient(135deg, #3b2a1a 0%, #24180d 100%);
+  color: #fffdfa;
+  border: 1px solid #24180d;
+  box-shadow: 0 8px 18px rgba(35, 23, 11, 0.24);
+}
+
+.compactPlayer[data-tone="amber"] .compactButton:hover,
+.player[data-tone="amber"] .playButton:hover {
+  background: linear-gradient(135deg, #4d3820 0%, #3b2a1a 100%);
+  box-shadow: 0 11px 22px rgba(35, 23, 11, 0.32);
+}
+
+.compactPlayer[data-tone="amber"] .compactButton:focus-visible,
+.player[data-tone="amber"] .playButton:focus-visible,
+.player[data-tone="amber"] .muteButton:focus-visible,
+.player[data-tone="amber"] .progress:focus-visible {
+  outline: 2px solid #6b410d;
+  outline-offset: 2px;
+}
+
+.player[data-tone="amber"] .note {
+  color: #fffdfa;
+  background: #784b11;
+  box-shadow: 0 7px 16px rgba(35, 23, 11, 0.24);
+}
+
+.player[data-tone="amber"] .title {
+  color: #23170b;
+}
+
+.player[data-tone="amber"] .time,
+.player[data-tone="amber"] .emptyTrack {
+  color: #523b24;
+}
+
+.player[data-tone="amber"] .disc {
+  background: radial-gradient(
+    circle at 38% 35%,
+    #4d3820 0%,
+    #2b1e12 55%,
+    #1a1008 100%
+  );
+  border-color: #bca06c;
+  box-shadow: 0 10px 22px rgba(35, 23, 11, 0.26);
+}
+
+.player[data-tone="amber"] .discMarker {
+  background: #f7eedb;
+  box-shadow:
+    0 0 0 3px rgba(188, 160, 108, 0.32),
+    0 0 12px rgba(247, 238, 219, 0.8);
+}
+
+.player[data-tone="amber"] .discLabel {
+  background: radial-gradient(circle at 35% 35%, #ecd29b, #b6802e 55%, #784b11);
+  border-color: rgba(255, 253, 250, 0.85);
+}
+
+.player[data-tone="amber"] .muteButton {
+  background: #f7eedb;
+  border-color: #bca06c;
+  color: #23170b;
+}
+
+.player[data-tone="amber"] .muteButton:hover {
+  border-color: #784b11;
+  background: #efe0bf;
+}
+
+.player[data-tone="amber"] .muteButton[aria-pressed="true"] {
+  border-color: #24180d;
+  background: #784b11;
+  color: #fffdfa;
+}
+
+.player[data-tone="amber"] .progress {
+  accent-color: #784b11;
+  background: linear-gradient(
+    90deg,
+    #784b11 var(--progress-position, 0%),
+    rgba(120, 75, 17, 0.2) var(--progress-position, 0%)
+  );
+}
+
+.player[data-tone="amber"] .progress::-webkit-slider-runnable-track,
+.player[data-tone="amber"] .progress::-moz-range-track {
+  background: transparent;
+}
+
+.player[data-tone="amber"] .progress::-moz-range-progress {
+  background: #784b11;
+}
+
+.player[data-tone="amber"] .progress::-webkit-slider-thumb,
+.player[data-tone="amber"] .progress::-moz-range-thumb {
+  background: #24180d;
+  border-color: #fffdfa;
+  box-shadow: 0 3px 10px rgba(35, 23, 11, 0.3);
+}
+
+.player[data-tone="amber"] .youtubeEmbed,
+.compactPlayer[data-tone="amber"] .youtubeEmbed {
+  background: #24180d;
+}
+
+.player[data-tone="amber"] .confettiHeart {
+  color: #b6802e;
+}
+
+.player[data-tone="amber"] .confettiPetal {
+  background: linear-gradient(145deg, #ecd29b, #b6802e);
+}
+
+.player[data-tone="amber"] .confettiSpark {
+  background: #d6aa62;
+}
+
+.player[data-tone="amber"] .error,
+.compactPlayer[data-tone="amber"] .error {
+  color: #23170b;
+}
+
+.player[data-tone="amber"] .errorRecoveryLink,
+.compactPlayer[data-tone="amber"] .errorRecoveryLink {
+  color: #784b11;
+}

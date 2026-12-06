@@ -365,6 +365,7 @@ export const publicSecretLetterProjectionSchema = z
         "anniversary-keepsake",
         "month-by-month",
         "pressed-note",
+        "golden-tribute",
       ]),
       version: z.number().int().positive(),
     }),

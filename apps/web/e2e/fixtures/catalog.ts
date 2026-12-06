@@ -29,6 +29,10 @@ const fixtureIds: Record<string, { id: string; versionId: string }> = {
     id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
     versionId: "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
   },
+  "appreciation.golden-tribute": {
+    id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    versionId: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+  },
 };
 
 export const { catalogCategories, catalogTemplates } =

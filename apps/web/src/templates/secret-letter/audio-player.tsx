@@ -93,7 +93,7 @@ export function SecretLetterAudioPlayer({
   compact?: boolean;
   fillWorkspace?: boolean;
   romantic?: boolean;
-  tone?: "default" | "moonlit" | "eucalyptus" | "sage";
+  tone?: "default" | "moonlit" | "eucalyptus" | "sage" | "amber";
   formatLabel?: string;
 }): React.JSX.Element {
   const hasTrack = Boolean(src?.trim() || youtubeVideoId?.trim());

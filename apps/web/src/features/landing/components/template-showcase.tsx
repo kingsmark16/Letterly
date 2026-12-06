@@ -44,6 +44,12 @@ function getTemplateThumbnail(template: TemplateCatalogSummary) {
     return categoryThumbnails.monthsary;
   }
   if (
+    template.key === "golden-tribute" ||
+    template.categoryKey === "appreciation"
+  ) {
+    return categoryThumbnails.appreciation;
+  }
+  if (
     template.key === "pressed-note" ||
     template.categoryKey === "celebration" ||
     template.categoryKey === "thank-you"
@@ -89,9 +95,11 @@ function TemplateArtwork({
                 ? styles.badgeMonthsary
                 : template.categoryKey === "thank-you"
                   ? styles.badgeThankYou
-                  : template.categoryKey === "celebration"
-                    ? styles.badgeCelebration
-                    : styles.badgeConfession
+                  : template.categoryKey === "appreciation"
+                    ? styles.badgeAppreciation
+                    : template.categoryKey === "celebration"
+                      ? styles.badgeCelebration
+                      : styles.badgeConfession
         }`}
       >
         {isJourney || template.categoryKey === "anniversary"
@@ -104,9 +112,11 @@ function TemplateArtwork({
                 ? "Monthsary"
                 : template.categoryKey === "thank-you"
                   ? "Thank You"
-                  : template.categoryKey === "celebration"
-                    ? "Celebration"
-                    : template.categoryKey.replace(/-/g, " ")}
+                  : template.categoryKey === "appreciation"
+                    ? "Appreciation"
+                    : template.categoryKey === "celebration"
+                      ? "Celebration"
+                      : template.categoryKey.replace(/-/g, " ")}
       </span>
     </div>
   );
@@ -142,9 +152,11 @@ function TemplateCard({ template }: TemplateCardProps): React.JSX.Element {
                         ? "Monthsary"
                         : template.categoryKey === "thank-you"
                           ? "Thank You"
-                          : template.categoryKey === "celebration"
-                            ? "Celebration"
-                            : template.categoryKey.replace(/-/g, " ")}
+                          : template.categoryKey === "appreciation"
+                            ? "Appreciation"
+                            : template.categoryKey === "celebration"
+                              ? "Celebration"
+                              : template.categoryKey.replace(/-/g, " ")}
             </span>
             <h3>
               <a
@@ -167,8 +179,10 @@ function TemplateCard({ template }: TemplateCardProps): React.JSX.Element {
                         ? "Turn another calendar page together with a frosted eucalyptus keepsake."
                         : template.key === "pressed-note"
                           ? "Seal your gratitude on sunlit sage botanical cotton stationery."
-                          : (template.description ??
-                            "A personal way to say what matters.")}
+                          : template.key === "golden-tribute"
+                            ? "Honor them with a gilded amber folio and brass bookmark clasp."
+                            : (template.description ??
+                              "A personal way to say what matters.")}
             </p>
           </div>
           <div className={styles.cardActions}>

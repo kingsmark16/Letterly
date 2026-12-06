@@ -52,6 +52,13 @@ const homeCategories: HomeCategory[] = [
     description: "Send gratitude that stays.",
     isAvailable: true,
   },
+  {
+    key: "appreciation",
+    thumbnail: categoryThumbnails.appreciation,
+    title: "Appreciation",
+    description: "Honor who they are to you.",
+    isAvailable: true,
+  },
 ];
 
 const benefits = [

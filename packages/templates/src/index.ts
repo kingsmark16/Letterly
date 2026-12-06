@@ -114,6 +114,11 @@ export {
   pressedNoteTemplate,
 } from "@letterly/templates/pressed-note";
 export {
+  goldenTributeContentSchema,
+  goldenTributeSettingsSchema,
+  goldenTributeTemplate,
+} from "@letterly/templates/golden-tribute";
+export {
   templateRegistry,
   resolveTemplate,
   resolveTemplateFromDefinitions,

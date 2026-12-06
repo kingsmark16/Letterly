@@ -67,19 +67,9 @@ test("reference navigation reflows and the mobile menu restores focus", async ({
     await expect(
       navigation.getByRole("link", { name: "Thank You", exact: true }),
     ).toHaveAttribute("href", "/templates/thank-you");
-    for (const category of ["Appreciation"]) {
-      await expect(
-        navigation.getByText(category, { exact: true }),
-      ).toBeVisible();
-      await expect(
-        navigation
-          .locator('[aria-disabled="true"]')
-          .filter({ hasText: category }),
-      ).toBeVisible();
-      await expect(
-        navigation.getByRole("link", { name: category, exact: true }),
-      ).toHaveCount(0);
-    }
+    await expect(
+      navigation.getByRole("link", { name: "Appreciation", exact: true }),
+    ).toHaveAttribute("href", "/templates/appreciation");
     await expect(
       navigation.getByRole("link", { name: "Responses", exact: true }),
     ).toHaveAttribute("href", "/dashboard/responses");
@@ -95,7 +85,7 @@ test("reference navigation reflows and the mobile menu restores focus", async ({
     await expect(
       navigation.getByText("Favorites", { exact: true }),
     ).toBeAttached();
-    await expect(navigation.getByText("Coming soon")).toHaveCount(2);
+    await expect(navigation.getByText("Coming soon")).toHaveCount(1);
     await expect(navigation.getByText("Sharing", { exact: true })).toHaveCount(
       0,
     );
@@ -305,6 +295,9 @@ test("workspace Home opens the reference based creation page", async ({
   await expect(
     page.getByRole("link", { name: "Browse Thank You category" }),
   ).toHaveAttribute("href", "/templates/thank-you");
+  await expect(
+    page.getByRole("link", { name: "Browse Appreciation category" }),
+  ).toHaveAttribute("href", "/templates/appreciation");
 
   const heroFigure = page.locator('figure[aria-label^="A pink envelope"]');
   const heroIllustration = heroFigure.locator("img");
@@ -357,7 +350,7 @@ test("workspace Home opens the reference based creation page", async ({
   ).toBeVisible();
 
   const categoryImages = page.locator("[data-category-thumbnail]");
-  await expect(categoryImages).toHaveCount(5);
+  await expect(categoryImages).toHaveCount(6);
 
   for (const width of [320, 390, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -403,7 +396,7 @@ test("workspace Home opens the reference based creation page", async ({
       width <= 672
         ? 2
         : Math.min(
-            5,
+            6,
             Math.max(1, Math.floor((grid.width + grid.gap) / (352 + grid.gap))),
           );
     expect(new Set(imageBoxes.map((box) => box.left)).size).toBe(

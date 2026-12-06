@@ -1113,7 +1113,9 @@ export function SecretLetterDraftEditor({
                             ? "month-by-month"
                             : page.template.key === "pressed-note"
                               ? "pressed-note"
-                              : "secret-letter"
+                              : page.template.key === "golden-tribute"
+                                ? "golden-tribute"
+                                : "secret-letter"
                     }
                     title={title}
                     recipientName={recipientName}
@@ -1215,7 +1217,9 @@ export function SecretLetterDraftEditor({
                         ? "month-by-month"
                         : page.template.key === "pressed-note"
                           ? "pressed-note"
-                          : "secret-letter"
+                          : page.template.key === "golden-tribute"
+                            ? "golden-tribute"
+                            : "secret-letter"
                 }
                 title={title}
                 recipientName={recipientName}

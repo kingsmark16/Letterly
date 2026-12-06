@@ -66,6 +66,18 @@ const presentationMetadata = {
     publicDescription: "A personal thank you note shared through Letterly.",
     metadataTag: "pressed-note",
   },
+  "appreciation.golden-tribute": {
+    previewDescription:
+      "A gilded amber dedication folio closed with an engraved brass bookmark clasp that opens into a tribute letter.",
+    dialogDescription:
+      "Invite them to unclasp the brass bookmark, then unfold a personal appreciation tribute with photo memories and a soundtrack.",
+    previewLabel: "Golden Tribute sample preview",
+    thumbnailAppearance: "letter",
+    publicTitle: "A Golden Tribute on Letterly",
+    publicDescription:
+      "A personal appreciation tribute shared through Letterly.",
+    metadataTag: "golden-tribute",
+  },
 } as const satisfies Record<
   (typeof templateDefinitions)[number]["definition"]["registryKey"],
   {

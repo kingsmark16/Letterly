@@ -251,6 +251,11 @@
   color: #192e25;
   border: 1px solid rgba(74, 107, 92, 0.38);
 }
+.badgeAppreciation {
+  background: rgba(247, 238, 219, 0.96);
+  color: #23170b;
+  border: 1px solid rgba(120, 75, 17, 0.4);
+}
 .badgeCelebration {
   background: rgba(220, 252, 231, 0.95);
   color: #14532d;

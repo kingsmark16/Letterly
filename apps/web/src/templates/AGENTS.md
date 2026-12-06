@@ -44,6 +44,10 @@ close together. Templates consume validated render models from
 | `pressed-note/sealed-pocket-cover.tsx` and `pressed-note/first-section.tsx` | Interactive embossed botanical seal pocket cover and pressed-cotton editorial hero |
 | `pressed-note/use-pressed-note-opening.ts` | Interruptible GSAP seal-break and tuck-back hook, locked password focus, and heading focus transfer |
 | `pressed-note/preview.tsx` and `pressed-note/thumbnail.tsx` | Sunlit Sage sample thank-you preview and miniature pocket-envelope catalog thumbnail |
+| `golden-tribute/renderer.tsx` | Golden Tribute Gilded Amber and Warm Parchment presentation, brass bookmark clasp folio ritual, and ivory paginated letter |
+| `golden-tribute/clasped-folio-cover.tsx` and `golden-tribute/first-section.tsx` | Interactive clothbound espresso-bronze folio cover with brass bookmark clasp and bookplate editorial hero |
+| `golden-tribute/use-golden-tribute-opening.ts` | Interruptible GSAP clasp-open and folio-close hook, locked password focus, and heading focus transfer |
+| `golden-tribute/preview.tsx` and `golden-tribute/thumbnail.tsx` | Gilded Amber sample appreciation preview and miniature dedication folio catalog thumbnail |
 
 ## Conventions
 
@@ -92,5 +96,6 @@ close together. Templates consume validated render models from
 - [Anniversary Keepsake template](../../../../docs/specs/0026-anniversary-keepsake-template.md)
 - [Month by Month template](../../../../docs/specs/0027-month-by-month-template.md)
 - [Pressed Note template](../../../../docs/specs/0028-pressed-note-template.md)
+- [Golden Tribute template](../../../../docs/specs/0029-golden-tribute-template.md)
 
 _Drafted by /sync from the introducing change, worth a quick human pass._

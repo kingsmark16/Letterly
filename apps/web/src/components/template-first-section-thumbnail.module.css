@@ -77,7 +77,8 @@
 .artwork[data-template-thumbnail="birthday-wish"] .actualTemplateFrame,
 .artwork[data-template-thumbnail="anniversary-keepsake"] .actualTemplateFrame,
 .artwork[data-template-thumbnail="month-by-month"] .actualTemplateFrame,
-.artwork[data-template-thumbnail="pressed-note"] .actualTemplateFrame {
+.artwork[data-template-thumbnail="pressed-note"] .actualTemplateFrame,
+.artwork[data-template-thumbnail="golden-tribute"] .actualTemplateFrame {
   top: 0;
   left: 0;
   width: 100%;
@@ -95,6 +96,10 @@
 
 .artwork[data-template-thumbnail="pressed-note"] {
   background: #f7f4ee;
+}
+
+.artwork[data-template-thumbnail="golden-tribute"] {
+  background: #faf6ee;
 }
 
 .pageArtwork .actualTemplateFrame :global(article) {

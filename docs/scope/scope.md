@@ -40,6 +40,7 @@ _Every box is a suggested next action. You can skip a check when you understand 
 | 25  | Anniversary Keepsake template                      | Slice 14      | done        |
 | 26  | Month by Month template                            | Slice 15      | done        |
 | 27  | Pressed Note template                              | Slice 16      | done        |
+| 28  | Golden Tribute template                            | Slice 17      | done        |
 
 ## Foundations
 
@@ -600,6 +601,28 @@ Activate the Thank You category and build the Pressed Note template (`thank-you.
 - [x] Sync it: `/sync` (updated template, pages API, and web template `AGENTS.md` context files)
 
 Spec [0028](../specs/0028-pressed-note-template.md)
+
+## Slice 17: Golden Tribute template
+
+### 28. Golden Tribute template, done
+
+Activate the Appreciation category and build the Golden Tribute template (`appreciation.golden-tribute` version 1) with a Gilded Amber and Warm Parchment bookplate stationery palette, an engraved brass bookmark clasp and clothbound dedication folio opening ritual, paginated ivory letter stationery, photo memories, optional music, and optional password protection, without questions or visitor replies.
+
+**Done when:** the Appreciation category and Golden Tribute template are active in the catalog, creators can edit and publish Golden Tribute drafts with Words, Photos, and Music tabs (and published Analytics without Responses or inbox links), visitors can unclasp the brass bookmark by pointer or keyboard to open the folio tribute, and contract, API, and browser suites pass with zero Axe violations.
+
+- [x] Design the Golden Tribute template (spec): `/architect Golden Tribute template` · [0029](../specs/0029-golden-tribute-template.md)
+- [x] Build it: `/develop Golden Tribute template`
+  - [x] Slice 1: Add `goldenTributeTemplate` in `@letterly/templates`, activate `appreciation` in the catalog, update shared contracts, and extend contract and catalog tests. Covers AC-1 and AC-2.
+  - [x] Slice 2: Register `appreciation.golden-tribute` version 1 across API draft, publish, publication, persistence, owner projection, and public projection adapters with explicit response suppression and unit coverage. Covers AC-3 and AC-4.
+  - [x] Slice 3: Build the `Golden Tribute` renderer, bookmark-clasp opening hook, Gilded Amber tones, category thumbnail, preview, thumbnail, and web registrations. Covers AC-5 through AC-9.
+  - [x] Slice 4: Update browser catalog fixtures and verify unit, API, and Playwright browser coverage with Axe checks across cover, unfolded, report dialog, locked, preview, and audio states. Covers AC-10.
+- [x] Verify it: `/check verify Golden Tribute template` (desktop and mobile Playwright checks pass 113/113 with 1 intentional skip across `web-template-registration`, `editor-controls`, `workspace-navigation`, `landing-foundation`, and `public-journey-adapter`, with 0 Axe WCAG AA violations across cover, unfolded folio, opened amber report dialog, locked screen, opened preview, and expanded amber audio player)
+- [x] Test it: `/test Golden Tribute template`
+- [x] Review it: `/check review Golden Tribute template` (independent read only review recorded at [the 2026-12-06 findings report](../reviews/2026-12-06-feat-appreciation-golden-tribute-template.md); minors and nit resolved and re-verified)
+- [x] Document it: `/document Golden Tribute template` (recorded in `CHANGELOG.md`)
+- [x] Sync it: `/sync` (updated template, pages API, and web template `AGENTS.md` context files)
+
+Spec [0029](../specs/0029-golden-tribute-template.md)
 
 ## Deferred
 

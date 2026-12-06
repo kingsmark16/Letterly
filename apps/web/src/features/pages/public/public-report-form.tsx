@@ -11,7 +11,7 @@ import { type WebApiError } from "../../../lib/api/errors";
 
 interface PublicReportFormProps {
   slug: string;
-  tone?: "default" | "moonlit" | "eucalyptus" | "sage";
+  tone?: "default" | "moonlit" | "eucalyptus" | "sage" | "amber";
 }
 
 const reasons = [
@@ -123,17 +123,20 @@ export function PublicReportForm({
   const isMoonlit = tone === "moonlit";
   const isEucalyptus = tone === "eucalyptus";
   const isSage = tone === "sage";
+  const isAmber = tone === "amber";
 
   return (
     <footer
       className={`mx-auto w-full max-w-2xl border-t px-1 py-2 sm:px-5 sm:py-3 ${
-        isSage
-          ? "border-[#9bb3a4]"
-          : isEucalyptus
-            ? "border-teal-200/25"
-            : isMoonlit
-              ? "border-slate-300/25"
-              : "border-border/70"
+        isAmber
+          ? "border-[#bca06c]"
+          : isSage
+            ? "border-[#9bb3a4]"
+            : isEucalyptus
+              ? "border-teal-200/25"
+              : isMoonlit
+                ? "border-slate-300/25"
+                : "border-border/70"
       }`}
     >
       <nav
@@ -142,13 +145,15 @@ export function PublicReportForm({
       >
         <Link
           className={
-            isSage
-              ? "inline-flex min-h-11 shrink-0 items-center font-display text-base font-semibold tracking-tight text-[#192e25] transition-colors hover:text-[#2b5342] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24503e]"
-              : isEucalyptus
-                ? "inline-flex min-h-11 shrink-0 items-center font-display text-base font-semibold tracking-tight text-teal-50 transition-colors hover:text-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
-                : isMoonlit
-                  ? "inline-flex min-h-11 shrink-0 items-center font-display text-base font-semibold tracking-tight text-slate-50 transition-colors hover:text-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
-                  : "inline-flex min-h-11 shrink-0 items-center font-display text-base font-semibold tracking-tight text-ink transition-colors hover:text-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
+            isAmber
+              ? "inline-flex min-h-11 shrink-0 items-center font-display text-base font-semibold tracking-tight text-[#23170b] transition-colors hover:text-[#784b11] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b410d]"
+              : isSage
+                ? "inline-flex min-h-11 shrink-0 items-center font-display text-base font-semibold tracking-tight text-[#192e25] transition-colors hover:text-[#2b5342] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24503e]"
+                : isEucalyptus
+                  ? "inline-flex min-h-11 shrink-0 items-center font-display text-base font-semibold tracking-tight text-teal-50 transition-colors hover:text-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
+                  : isMoonlit
+                    ? "inline-flex min-h-11 shrink-0 items-center font-display text-base font-semibold tracking-tight text-slate-50 transition-colors hover:text-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+                    : "inline-flex min-h-11 shrink-0 items-center font-display text-base font-semibold tracking-tight text-ink transition-colors hover:text-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
           }
           href="/"
           aria-label="Letterly home"
@@ -158,26 +163,30 @@ export function PublicReportForm({
         <span
           aria-hidden="true"
           className={
-            isSage
-              ? "shrink-0 text-[#6e8a7b]"
-              : isEucalyptus
-                ? "shrink-0 text-teal-200/60"
-                : isMoonlit
-                  ? "shrink-0 text-slate-400/70"
-                  : "shrink-0 text-border"
+            isAmber
+              ? "shrink-0 text-[#a38458]"
+              : isSage
+                ? "shrink-0 text-[#6e8a7b]"
+                : isEucalyptus
+                  ? "shrink-0 text-teal-200/60"
+                  : isMoonlit
+                    ? "shrink-0 text-slate-400/70"
+                    : "shrink-0 text-border"
           }
         >
           /
         </span>
         <Link
           className={
-            isSage
-              ? "inline-flex min-h-11 shrink-0 items-center text-label font-semibold text-[#2b5342] underline decoration-[#58816c] underline-offset-4 transition-colors hover:text-[#192e25] hover:decoration-[#192e25] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24503e]"
-              : isEucalyptus
-                ? "inline-flex min-h-11 shrink-0 items-center text-label font-semibold text-teal-200 underline decoration-teal-300/80 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
-                : isMoonlit
-                  ? "inline-flex min-h-11 shrink-0 items-center text-label font-semibold text-sky-200 underline decoration-sky-300/80 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
-                  : "inline-flex min-h-11 shrink-0 items-center text-label font-semibold text-wine underline decoration-rose underline-offset-4 transition-colors hover:text-wine-hover hover:decoration-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
+            isAmber
+              ? "inline-flex min-h-11 shrink-0 items-center text-label font-semibold text-[#784b11] underline decoration-[#b6802e] underline-offset-4 transition-colors hover:text-[#23170b] hover:decoration-[#23170b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b410d]"
+              : isSage
+                ? "inline-flex min-h-11 shrink-0 items-center text-label font-semibold text-[#2b5342] underline decoration-[#58816c] underline-offset-4 transition-colors hover:text-[#192e25] hover:decoration-[#192e25] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24503e]"
+                : isEucalyptus
+                  ? "inline-flex min-h-11 shrink-0 items-center text-label font-semibold text-teal-200 underline decoration-teal-300/80 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
+                  : isMoonlit
+                    ? "inline-flex min-h-11 shrink-0 items-center text-label font-semibold text-sky-200 underline decoration-sky-300/80 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+                    : "inline-flex min-h-11 shrink-0 items-center text-label font-semibold text-wine underline decoration-rose underline-offset-4 transition-colors hover:text-wine-hover hover:decoration-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
           }
           href="/templates"
         >
@@ -186,13 +195,15 @@ export function PublicReportForm({
         <span
           aria-hidden="true"
           className={
-            isSage
-              ? "shrink-0 text-[#6e8a7b]"
-              : isEucalyptus
-                ? "shrink-0 text-teal-200/60"
-                : isMoonlit
-                  ? "shrink-0 text-slate-400/70"
-                  : "shrink-0 text-border"
+            isAmber
+              ? "shrink-0 text-[#a38458]"
+              : isSage
+                ? "shrink-0 text-[#6e8a7b]"
+                : isEucalyptus
+                  ? "shrink-0 text-teal-200/60"
+                  : isMoonlit
+                    ? "shrink-0 text-slate-400/70"
+                    : "shrink-0 text-border"
           }
         >
           /
@@ -201,13 +212,15 @@ export function PublicReportForm({
         <a
           ref={triggerRef}
           className={
-            isSage
-              ? "inline-flex min-h-11 shrink-0 items-center gap-1 px-0.5 text-label font-semibold text-[#3a5247] underline decoration-[#9bb3a4] underline-offset-4 transition-colors hover:text-[#192e25] hover:decoration-[#2b5342] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24503e]"
-              : isEucalyptus
-                ? "inline-flex min-h-11 shrink-0 items-center gap-1 px-0.5 text-label font-semibold text-slate-300 underline decoration-teal-200/60 underline-offset-4 transition-colors hover:text-teal-200 hover:decoration-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
-                : isMoonlit
-                  ? "inline-flex min-h-11 shrink-0 items-center gap-1 px-0.5 text-label font-semibold text-slate-300 underline decoration-slate-400/70 underline-offset-4 transition-colors hover:text-sky-200 hover:decoration-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
-                  : "inline-flex min-h-11 shrink-0 items-center gap-1 px-0.5 text-label font-semibold text-ink-muted underline decoration-border underline-offset-4 transition-colors hover:text-wine hover:decoration-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
+            isAmber
+              ? "inline-flex min-h-11 shrink-0 items-center gap-1 px-0.5 text-label font-semibold text-[#523b24] underline decoration-[#bca06c] underline-offset-4 transition-colors hover:text-[#23170b] hover:decoration-[#784b11] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b410d]"
+              : isSage
+                ? "inline-flex min-h-11 shrink-0 items-center gap-1 px-0.5 text-label font-semibold text-[#3a5247] underline decoration-[#9bb3a4] underline-offset-4 transition-colors hover:text-[#192e25] hover:decoration-[#2b5342] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24503e]"
+                : isEucalyptus
+                  ? "inline-flex min-h-11 shrink-0 items-center gap-1 px-0.5 text-label font-semibold text-slate-300 underline decoration-teal-200/60 underline-offset-4 transition-colors hover:text-teal-200 hover:decoration-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
+                  : isMoonlit
+                    ? "inline-flex min-h-11 shrink-0 items-center gap-1 px-0.5 text-label font-semibold text-slate-300 underline decoration-slate-400/70 underline-offset-4 transition-colors hover:text-sky-200 hover:decoration-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+                    : "inline-flex min-h-11 shrink-0 items-center gap-1 px-0.5 text-label font-semibold text-ink-muted underline decoration-border underline-offset-4 transition-colors hover:text-wine hover:decoration-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
           }
           href="#report-letter"
           aria-haspopup="dialog"
@@ -237,11 +250,13 @@ export function PublicReportForm({
         ref={dialogRef}
         id="report-letter"
         className={`m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-large border p-0 shadow-medium backdrop:bg-backdrop ${
-          isSage
-            ? "border-[#9bb3a4] bg-[#fdfcfa] text-[#192e25]"
-            : isEucalyptus
-              ? "border-[#a7d1ca] bg-[#f7fbfa] text-[#0b2220]"
-              : "border-border bg-surface text-ink"
+          isAmber
+            ? "border-[#bca06c] bg-[#fffdfa] text-[#23170b]"
+            : isSage
+              ? "border-[#9bb3a4] bg-[#fdfcfa] text-[#192e25]"
+              : isEucalyptus
+                ? "border-[#a7d1ca] bg-[#f7fbfa] text-[#0b2220]"
+                : "border-border bg-surface text-ink"
         }`}
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
@@ -264,11 +279,13 @@ export function PublicReportForm({
             <div>
               <p
                 className={`text-label font-bold uppercase tracking-[0.14em] ${
-                  isSage
-                    ? "text-[#2b5342]"
-                    : isEucalyptus
-                      ? "text-[#115e59]"
-                      : "text-wine"
+                  isAmber
+                    ? "text-[#784b11]"
+                    : isSage
+                      ? "text-[#2b5342]"
+                      : isEucalyptus
+                        ? "text-[#115e59]"
+                        : "text-wine"
                 }`}
               >
                 Safety
@@ -285,11 +302,13 @@ export function PublicReportForm({
             <button
               ref={closeButtonRef}
               className={`inline-flex size-11 shrink-0 items-center justify-center rounded-round border transition-colors ${
-                isSage
-                  ? "border-[#9bb3a4] bg-[#ebf2ed] text-[#192e25] hover:border-[#2b5342] hover:text-[#2b5342]"
-                  : isEucalyptus
-                    ? "border-[#a7d1ca] bg-[#ecf6f4] text-[#0b2220] hover:border-[#0f766e] hover:text-[#115e59]"
-                    : "border-border bg-surface-muted text-ink hover:border-wine hover:text-wine"
+                isAmber
+                  ? "border-[#bca06c] bg-[#f7eedb] text-[#23170b] hover:border-[#784b11] hover:text-[#784b11] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b410d]"
+                  : isSage
+                    ? "border-[#9bb3a4] bg-[#ebf2ed] text-[#192e25] hover:border-[#2b5342] hover:text-[#2b5342] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24503e]"
+                    : isEucalyptus
+                      ? "border-[#a7d1ca] bg-[#ecf6f4] text-[#0b2220] hover:border-[#0f766e] hover:text-[#115e59] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f766e]"
+                      : "border-border bg-surface-muted text-ink hover:border-wine hover:text-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
               }`}
               type="button"
               aria-label="Close report dialog"
@@ -311,22 +330,26 @@ export function PublicReportForm({
               <p
                 id={descriptionId}
                 className={`text-body leading-relaxed ${
-                  isSage
-                    ? "text-[#3a5247]"
-                    : isEucalyptus
-                      ? "text-[#284b47]"
-                      : "text-ink-muted"
+                  isAmber
+                    ? "text-[#523b24]"
+                    : isSage
+                      ? "text-[#3a5247]"
+                      : isEucalyptus
+                        ? "text-[#284b47]"
+                        : "text-ink-muted"
                 }`}
               >
                 We will review the report without exposing your identity.
               </p>
               <button
                 className={`mt-7 min-h-11 rounded-medium px-5 py-3 text-small font-bold ${
-                  isSage
-                    ? "bg-[#21392e] text-[#faf8f4] hover:bg-[#2b5342]"
-                    : isEucalyptus
-                      ? "bg-[#0f4f4a] text-[#f0fdfa] hover:bg-[#115e59]"
-                      : "bg-wine text-surface hover:bg-wine-hover"
+                  isAmber
+                    ? "bg-[#24180d] text-[#fffdfa] hover:bg-[#784b11] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b410d]"
+                    : isSage
+                      ? "bg-[#21392e] text-[#faf8f4] hover:bg-[#2b5342] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24503e]"
+                      : isEucalyptus
+                        ? "bg-[#0f4f4a] text-[#f0fdfa] hover:bg-[#115e59] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f766e]"
+                        : "bg-wine text-surface hover:bg-wine-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
                 }`}
                 type="button"
                 onClick={closeDialog}
@@ -339,11 +362,13 @@ export function PublicReportForm({
               <p
                 id={descriptionId}
                 className={`mt-3 max-w-2xl text-body leading-relaxed ${
-                  isSage
-                    ? "text-[#3a5247]"
-                    : isEucalyptus
-                      ? "text-[#284b47]"
-                      : "text-ink-muted"
+                  isAmber
+                    ? "text-[#523b24]"
+                    : isSage
+                      ? "text-[#3a5247]"
+                      : isEucalyptus
+                        ? "text-[#284b47]"
+                        : "text-ink-muted"
                 }`}
               >
                 Share only what is needed. Your report is private.
@@ -360,11 +385,13 @@ export function PublicReportForm({
                 >
                   <legend
                     className={`text-body font-semibold ${
-                      isSage
-                        ? "text-[#192e25]"
-                        : isEucalyptus
-                          ? "text-[#0b2220]"
-                          : "text-ink"
+                      isAmber
+                        ? "text-[#23170b]"
+                        : isSage
+                          ? "text-[#192e25]"
+                          : isEucalyptus
+                            ? "text-[#0b2220]"
+                            : "text-ink"
                     }`}
                   >
                     What is wrong with this page?
@@ -374,20 +401,24 @@ export function PublicReportForm({
                       <label
                         key={value}
                         className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-medium border px-4 py-3 text-small ${
-                          isSage
-                            ? "border-[#ced9d1] bg-[#ebf2ed] text-[#192e25] hover:border-[#2b5342]"
-                            : isEucalyptus
-                              ? "border-[#a7d1ca] bg-[#ecf6f4] text-[#0b2220] hover:border-[#0f766e]"
-                              : "border-border bg-surface-muted text-ink hover:border-wine"
+                          isAmber
+                            ? "border-[#dccaa8] bg-[#f7eedb] text-[#23170b] hover:border-[#784b11]"
+                            : isSage
+                              ? "border-[#ced9d1] bg-[#ebf2ed] text-[#192e25] hover:border-[#2b5342]"
+                              : isEucalyptus
+                                ? "border-[#a7d1ca] bg-[#ecf6f4] text-[#0b2220] hover:border-[#0f766e]"
+                                : "border-border bg-surface-muted text-ink hover:border-wine"
                         }`}
                       >
                         <input
                           className={
-                            isSage
-                              ? "size-4 accent-[#2b5342]"
-                              : isEucalyptus
-                                ? "size-4 accent-[#0f766e]"
-                                : "size-4 accent-wine"
+                            isAmber
+                              ? "size-4 accent-[#784b11] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b410d]"
+                              : isSage
+                                ? "size-4 accent-[#2b5342] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24503e]"
+                                : isEucalyptus
+                                  ? "size-4 accent-[#0f766e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f766e]"
+                                  : "size-4 accent-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
                           }
                           type="radio"
                           name="report-reason"
@@ -406,22 +437,26 @@ export function PublicReportForm({
                 <div className="space-y-2">
                   <label
                     className={`text-body font-semibold ${
-                      isSage
-                        ? "text-[#192e25]"
-                        : isEucalyptus
-                          ? "text-[#0b2220]"
-                          : "text-ink"
+                      isAmber
+                        ? "text-[#23170b]"
+                        : isSage
+                          ? "text-[#192e25]"
+                          : isEucalyptus
+                            ? "text-[#0b2220]"
+                            : "text-ink"
                     }`}
                     htmlFor={messageId}
                   >
                     Additional details{" "}
                     <span
                       className={`font-normal ${
-                        isSage
-                          ? "text-[#3a5247]"
-                          : isEucalyptus
-                            ? "text-[#284b47]"
-                            : "text-ink-muted"
+                        isAmber
+                          ? "text-[#523b24]"
+                          : isSage
+                            ? "text-[#3a5247]"
+                            : isEucalyptus
+                              ? "text-[#284b47]"
+                              : "text-ink-muted"
                       }`}
                     >
                       (optional)
@@ -430,11 +465,13 @@ export function PublicReportForm({
                   <textarea
                     id={messageId}
                     className={`min-h-28 w-full rounded-medium border px-4 py-3 text-body outline-none focus:ring-2 ${
-                      isSage
-                        ? "border-[#ced9d1] bg-[#f4f7f5] text-[#192e25] focus:border-[#2b5342] focus:ring-[#ced9d1]"
-                        : isEucalyptus
-                          ? "border-[#a7d1ca] bg-[#ecf6f4] text-[#0b2220] focus:border-[#0f766e] focus:ring-[#99f6e4]"
-                          : "border-border bg-surface-muted text-ink focus:border-wine focus:ring-rose"
+                      isAmber
+                        ? "border-[#dccaa8] bg-[#fbf7ef] text-[#23170b] focus:border-[#784b11] focus:ring-[#dccaa8]"
+                        : isSage
+                          ? "border-[#ced9d1] bg-[#f4f7f5] text-[#192e25] focus:border-[#2b5342] focus:ring-[#ced9d1]"
+                          : isEucalyptus
+                            ? "border-[#a7d1ca] bg-[#ecf6f4] text-[#0b2220] focus:border-[#0f766e] focus:ring-[#99f6e4]"
+                            : "border-border bg-surface-muted text-ink focus:border-wine focus:ring-rose"
                     }`}
                     maxLength={1000}
                     value={message}
@@ -447,11 +484,13 @@ export function PublicReportForm({
                   <p
                     id={`${messageId}-count`}
                     className={`text-label ${
-                      isSage
-                        ? "text-[#3a5247]"
-                        : isEucalyptus
-                          ? "text-[#284b47]"
-                          : "text-ink-muted"
+                      isAmber
+                        ? "text-[#523b24]"
+                        : isSage
+                          ? "text-[#3a5247]"
+                          : isEucalyptus
+                            ? "text-[#284b47]"
+                            : "text-ink-muted"
                     }`}
                   >
                     {message.length} / 1000 characters
@@ -461,11 +500,13 @@ export function PublicReportForm({
                   <p
                     id={errorId}
                     className={`text-small ${
-                      isSage
-                        ? "font-semibold text-[#21392e]"
-                        : isEucalyptus
-                          ? "font-semibold text-[#0f4f4a]"
-                          : "text-wine"
+                      isAmber
+                        ? "font-semibold text-[#24180d]"
+                        : isSage
+                          ? "font-semibold text-[#21392e]"
+                          : isEucalyptus
+                            ? "font-semibold text-[#0f4f4a]"
+                            : "text-wine"
                     }`}
                     role="alert"
                   >
@@ -475,11 +516,13 @@ export function PublicReportForm({
                 <div className="flex flex-wrap items-center gap-4">
                   <button
                     className={`min-h-11 rounded-medium px-5 py-3 text-small font-bold disabled:cursor-wait disabled:opacity-60 ${
-                      isSage
-                        ? "bg-[#21392e] text-[#faf8f4] hover:bg-[#2b5342]"
-                        : isEucalyptus
-                          ? "bg-[#0f4f4a] text-[#f0fdfa] hover:bg-[#115e59]"
-                          : "bg-wine text-surface hover:bg-wine-hover"
+                      isAmber
+                        ? "bg-[#24180d] text-[#fffdfa] hover:bg-[#784b11] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b410d]"
+                        : isSage
+                          ? "bg-[#21392e] text-[#faf8f4] hover:bg-[#2b5342] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24503e]"
+                          : isEucalyptus
+                            ? "bg-[#0f4f4a] text-[#f0fdfa] hover:bg-[#115e59] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f766e]"
+                            : "bg-wine text-surface hover:bg-wine-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
                     }`}
                     type="submit"
                     disabled={status === "submitting"}
@@ -492,11 +535,13 @@ export function PublicReportForm({
                   </button>
                   <p
                     className={`text-small ${
-                      isSage
-                        ? "text-[#3a5247]"
-                        : isEucalyptus
-                          ? "text-[#284b47]"
-                          : "text-ink-muted"
+                      isAmber
+                        ? "text-[#523b24]"
+                        : isSage
+                          ? "text-[#3a5247]"
+                          : isEucalyptus
+                            ? "text-[#284b47]"
+                            : "text-ink-muted"
                     }`}
                     role="status"
                     aria-live="polite"

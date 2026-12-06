@@ -4,6 +4,7 @@ import { anniversaryKeepsakeDraftPersistenceAdapter } from './anniversary-keepsa
 import { birthdayWishDraftPersistenceAdapter } from './birthday-wish-draft-persistence';
 import { chooseYourHeartDraftPersistenceAdapter } from './choose-your-heart-draft-persistence';
 import type { TemplateDraftPersistenceAdapter } from './draft-persistence-adapter';
+import { goldenTributeDraftPersistenceAdapter } from './golden-tribute-draft-persistence';
 import { monthByMonthDraftPersistenceAdapter } from './month-by-month-draft-persistence';
 import { pressedNoteDraftPersistenceAdapter } from './pressed-note-draft-persistence';
 import { secretLetterDraftPersistenceAdapter } from './secret-letter-draft-persistence';
@@ -16,6 +17,7 @@ const adapters = {
     anniversaryKeepsakeDraftPersistenceAdapter,
   'monthsary.month-by-month': monthByMonthDraftPersistenceAdapter,
   'thank-you.pressed-note': pressedNoteDraftPersistenceAdapter,
+  'appreciation.golden-tribute': goldenTributeDraftPersistenceAdapter,
 } satisfies Record<
   (typeof templateDefinitions)[number]['definition']['registryKey'],
   TemplateDraftPersistenceAdapter

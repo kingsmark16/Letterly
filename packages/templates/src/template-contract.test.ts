@@ -17,6 +17,10 @@ import {
   pressedNoteTemplate,
 } from "@letterly/templates/pressed-note";
 import {
+  goldenTributeContentSchema,
+  goldenTributeTemplate,
+} from "@letterly/templates/golden-tribute";
+import {
   chooseYourHeartDefaultGraph,
   chooseYourHeartTemplate,
 } from "@letterly/templates/choose-your-heart";
@@ -184,6 +188,25 @@ const templateContractFixtures = {
     },
     longPayload: {
       schema: pressedNoteContentSchema,
+      valid: maximumLetterContent,
+      invalid: overLimitLetterContent,
+    },
+  },
+  [goldenTributeTemplate.registryKey]: {
+    definition: goldenTributeTemplate,
+    optionalContent: {
+      recipientName: "Ari",
+      mainMessage:
+        "An appreciation tribute with no optional title or sign off.",
+      sections: [],
+    },
+    unsupportedContent: null,
+    unsupportedSettings: {
+      ...goldenTributeTemplate.defaultSettings,
+      autoPlayMusic: "sometimes",
+    },
+    longPayload: {
+      schema: goldenTributeContentSchema,
       valid: maximumLetterContent,
       invalid: overLimitLetterContent,
     },

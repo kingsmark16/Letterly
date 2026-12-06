@@ -3,6 +3,7 @@ import {
   birthdayWishTemplate,
   chooseYourHeartDefaultGraph,
   chooseYourHeartTemplate,
+  goldenTributeTemplate,
   monthByMonthTemplate,
   pressedNoteTemplate,
   secretLetterTemplate,
@@ -183,6 +184,27 @@ const publicProjectionContexts = {
     template: pressedNoteTemplate,
     media: { images: [] },
   },
+  [goldenTributeTemplate.registryKey]: {
+    page: {
+      id: '77777777-7777-4777-8777-777777777777',
+      slug: 'long-golden-tribute',
+      displaySlug: 'long-golden-tribute',
+      content: {
+        ...compatibilityContent,
+        recipientName: 'Juliet',
+        mainMessage: longLetter,
+      },
+      settings: goldenTributeTemplate.defaultSettings,
+      templateVersion: {
+        registryKey: goldenTributeTemplate.registryKey,
+        version: goldenTributeTemplate.version,
+        template: { key: goldenTributeTemplate.renderer.key },
+      },
+      pageJourney: null,
+    },
+    template: goldenTributeTemplate,
+    media: { images: [] },
+  },
 } satisfies Record<RegisteredTemplateKey, PublicProjectionContext>;
 
 describe('public persistence projection template contracts', () => {
@@ -315,6 +337,22 @@ describe('public persistence projection template contracts', () => {
       template: {
         registryKey: 'thank-you.pressed-note',
         key: 'pressed-note',
+        version: 1,
+      },
+      response: { enabled: false },
+    });
+  });
+
+  it('always projects Golden Tribute with response disabled', () => {
+    const context = publicProjectionContexts[goldenTributeTemplate.registryKey];
+    const adapter = resolvePublicProjectionAdapter(
+      context.page.templateVersion,
+    );
+    expect(adapter).toBeDefined();
+    expect(adapter?.project(context)).toMatchObject({
+      template: {
+        registryKey: 'appreciation.golden-tribute',
+        key: 'golden-tribute',
         version: 1,
       },
       response: { enabled: false },

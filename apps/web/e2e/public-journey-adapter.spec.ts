@@ -330,6 +330,7 @@ test("public template routes load only their registered renderer bundle", async 
       includesChooseYourHeart: source.includes("Return to letter"),
       includesMonthByMonth: source.includes("Turn the calendar page"),
       includesPressedNote: source.includes("Break the seal & open"),
+      includesGoldenTribute: source.includes("Unclasp & open folio"),
     };
     await context.close();
     return bundle;
@@ -352,6 +353,11 @@ test("public template routes load only their registered renderer bundle", async 
     "Break the seal and open your thank you note",
   );
 
+  const goldenTribute = await inspectRoute(
+    "/p/fixture-appreciation",
+    "Unclasp the brass bookmark and open your appreciation folio",
+  );
+
   console.info(
     JSON.stringify({
       event: "public-template-bundle-measurement",
@@ -359,20 +365,30 @@ test("public template routes load only their registered renderer bundle", async 
       chooseYourHeart,
       monthByMonth,
       pressedNote,
+      goldenTribute,
     }),
   );
   expect(secretLetter.includesSecretLetter).toBe(true);
   expect(secretLetter.includesChooseYourHeart).toBe(false);
   expect(secretLetter.includesMonthByMonth).toBe(false);
   expect(secretLetter.includesPressedNote).toBe(false);
+  expect(secretLetter.includesGoldenTribute).toBe(false);
   expect(chooseYourHeart.includesChooseYourHeart).toBe(true);
   expect(chooseYourHeart.includesSecretLetter).toBe(false);
   expect(chooseYourHeart.includesMonthByMonth).toBe(false);
   expect(chooseYourHeart.includesPressedNote).toBe(false);
+  expect(chooseYourHeart.includesGoldenTribute).toBe(false);
   expect(monthByMonth.includesMonthByMonth).toBe(true);
   expect(monthByMonth.includesChooseYourHeart).toBe(false);
   expect(monthByMonth.includesPressedNote).toBe(false);
+  expect(monthByMonth.includesGoldenTribute).toBe(false);
   expect(pressedNote.includesPressedNote).toBe(true);
   expect(pressedNote.includesChooseYourHeart).toBe(false);
   expect(pressedNote.includesMonthByMonth).toBe(false);
+  expect(pressedNote.includesGoldenTribute).toBe(false);
+  expect(goldenTribute.includesGoldenTribute).toBe(true);
+  expect(goldenTribute.includesSecretLetter).toBe(false);
+  expect(goldenTribute.includesPressedNote).toBe(false);
+  expect(goldenTribute.includesChooseYourHeart).toBe(false);
+  expect(goldenTribute.includesMonthByMonth).toBe(false);
 });

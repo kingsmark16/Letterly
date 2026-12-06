@@ -16,6 +16,8 @@ const templateIntroByKey: Record<string, string> = {
     "A frosted eucalyptus desk calendar leaf that turns into a keepsake letter.",
   "pressed-note":
     "A sunlit sage pocket envelope with an embossed botanical seal for heartfelt thanks.",
+  "golden-tribute":
+    "A gilded amber dedication folio with a brass bookmark clasp for lasting appreciation.",
 };
 
 export function getTemplateIntro(

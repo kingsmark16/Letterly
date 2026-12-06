@@ -39,6 +39,6 @@ export const categoryDefinitions = [
     name: "Appreciation",
     description: "Let someone know how much they mean to you.",
     displayOrder: 6,
-    status: "INACTIVE",
+    status: "ACTIVE",
   },
 ] as const;

@@ -55,7 +55,9 @@ export function TemplatePreviewContent({
                     ? styles.monthsaryPreviewScroll
                     : registration?.templateKey === "pressed-note"
                       ? styles.thankYouPreviewScroll
-                      : ""
+                      : registration?.templateKey === "golden-tribute"
+                        ? styles.appreciationPreviewScroll
+                        : ""
           }`}
           role="region"
           aria-label={registration?.previewLabel ?? "Template sample preview"}
@@ -74,7 +76,9 @@ export function TemplatePreviewContent({
                         ? styles.monthsaryPreview
                         : registration.templateKey === "pressed-note"
                           ? styles.thankYouPreview
-                          : undefined
+                          : registration.templateKey === "golden-tribute"
+                            ? styles.appreciationPreview
+                            : undefined
               }
             >
               <RegisteredTemplatePreview

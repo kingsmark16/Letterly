@@ -44,6 +44,7 @@ function categoryIconName(categoryKey: string): CategoryIconName {
   if (categoryKey === "anniversary") return "anniversary";
   if (categoryKey === "monthsary") return "monthsary";
   if (categoryKey === "thank-you") return "thank-you";
+  if (categoryKey === "appreciation") return "appreciation";
   if (categoryKey === "just-because") return "just-because";
   return "all";
 }
