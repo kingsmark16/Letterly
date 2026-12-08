@@ -172,6 +172,8 @@ model User {
   sessions                      Session[]
   accounts                      Account[]
   pages                         Page[]
+  favoritePages                 CreatorFavoritePage[]
+  favoriteTemplates             CreatorFavoriteTemplate[]
   moderationActionsAsActor      ModerationAction[]       @relation("ModerationActor")
   moderationActionsAsUserTarget ModerationAction[]       @relation("ModerationUserTarget")
   auditEventsAsActor            AuditEvent[]             @relation("AuditActor")
@@ -255,9 +257,10 @@ model Template {
   description  String?
   status       CatalogStatus     @default(ACTIVE)
   displayOrder Int
-  versions     TemplateVersion[]
-  createdAt    DateTime          @default(now())
-  updatedAt    DateTime          @updatedAt
+  versions          TemplateVersion[]
+  favoriteTemplates CreatorFavoriteTemplate[]
+  createdAt         DateTime                  @default(now())
+  updatedAt         DateTime                  @updatedAt
 
   @@unique([categoryId, key])
   @@index([status, displayOrder, id])
@@ -316,6 +319,7 @@ model Page {
   visits              PageVisit[]
   viewSessions        PageViewSession[]
   reports             PageReport[]
+  favoritePages       CreatorFavoritePage[]
   moderationActions   ModerationAction[]    @relation("ModerationPageTarget")
 
   @@index([creatorId, status, updatedAt])
@@ -930,4 +934,30 @@ model JobLease {
   leaseExpiresAt DateTime
 
   @@index([leaseExpiresAt])
+}
+
+model CreatorFavoritePage {
+  id        String   @id @default(uuid()) @db.Uuid
+  creatorId String
+  creator   User     @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  pageId    String   @db.Uuid
+  page      Page     @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([creatorId, pageId])
+  @@index([creatorId, createdAt(sort: Desc), id(sort: Desc)])
+  @@index([pageId])
+}
+
+model CreatorFavoriteTemplate {
+  id         String   @id @default(uuid()) @db.Uuid
+  creatorId  String
+  creator    User     @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  templateId String   @db.Uuid
+  template   Template @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([creatorId, templateId])
+  @@index([creatorId, createdAt(sort: Desc), id(sort: Desc)])
+  @@index([templateId])
 }

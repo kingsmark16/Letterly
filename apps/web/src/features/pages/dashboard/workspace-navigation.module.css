@@ -888,26 +888,30 @@
 }
 
 @media (min-width: 64rem) and (max-height: 48rem) {
+  .sidebar {
+    padding-block: 4px 8px;
+  }
+
   .brand {
-    padding: 10px 12px 4px;
+    padding: 6px 12px 2px;
   }
 
   .logo {
-    width: 104px;
+    width: 96px;
   }
 
   .brand > p {
-    margin-top: 6px;
+    margin-top: 4px;
     font-size: 10.5px;
-    line-height: 1.35;
+    line-height: 1.3;
   }
 
   .navigation {
-    margin-top: 4px;
+    margin-top: 2px;
   }
 
   .navGroup + .navGroup {
-    margin-top: 4px;
+    margin-top: 2px;
   }
 
   .groupLabel {
@@ -926,12 +930,12 @@
   }
 
   .account {
-    padding-top: 4px;
+    padding-top: 2px;
   }
 
   .accountTrigger {
-    min-height: 62px;
-    padding-top: 6px;
+    min-height: 54px;
+    padding-top: 4px;
   }
 }
 

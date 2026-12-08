@@ -25,6 +25,7 @@ import styles from "./editor-settings.module.css";
 interface EditorSettingsProps {
   page: OwnerPageProjection;
   dangerZone?: React.ReactNode;
+  supportsResponses?: boolean;
   onChanged: (response: PageLifecycleResponse) => void;
 }
 
@@ -68,6 +69,7 @@ function UnpublishIcon(): React.JSX.Element {
 export function EditorSettings({
   page,
   dangerZone,
+  supportsResponses = true,
   onChanged,
 }: EditorSettingsProps): React.JSX.Element {
   const queryClient = useQueryClient();
@@ -395,8 +397,9 @@ export function EditorSettings({
                 <div>
                   <h4>Unpublish letter</h4>
                   <p>
-                    Stop visits through the public link. Your letter and replies
-                    stay saved.
+                    {supportsResponses
+                      ? "Stop visits through the public link. Your letter and replies stay saved."
+                      : "Stop visits through the public link. Your letter stays saved."}
                   </p>
                 </div>
                 <button
@@ -444,7 +447,11 @@ export function EditorSettings({
         open={unpublishOpen}
         onOpenChange={setUnpublishOpen}
         title="Unpublish this letter?"
-        description="The public link will stop working immediately. Your letter and replies stay saved, and you can publish it again later."
+        description={
+          supportsResponses
+            ? "The public link will stop working immediately. Your letter and replies stay saved, and you can publish it again later."
+            : "The public link will stop working immediately. Your letter stays saved, and you can publish it again later."
+        }
         confirmLabel="Unpublish"
         cancelLabel="Keep published"
         pendingLabel="Unpublishing..."

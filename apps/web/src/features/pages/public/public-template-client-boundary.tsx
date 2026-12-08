@@ -30,6 +30,38 @@ const publicPresentations = {
       ),
     ),
   },
+  "anniversary.anniversary-keepsake": {
+    version: 1,
+    component: dynamic<PublicTemplatePresentationProps>(() =>
+      import("./anniversary-keepsake-presentation").then(
+        (module) => module.AnniversaryKeepsakePresentation,
+      ),
+    ),
+  },
+  "monthsary.month-by-month": {
+    version: 1,
+    component: dynamic<PublicTemplatePresentationProps>(() =>
+      import("./month-by-month-presentation").then(
+        (module) => module.MonthByMonthPresentation,
+      ),
+    ),
+  },
+  "thank-you.pressed-note": {
+    version: 1,
+    component: dynamic<PublicTemplatePresentationProps>(() =>
+      import("./pressed-note-presentation").then(
+        (module) => module.PressedNotePresentation,
+      ),
+    ),
+  },
+  "appreciation.golden-tribute": {
+    version: 1,
+    component: dynamic<PublicTemplatePresentationProps>(() =>
+      import("./golden-tribute-presentation").then(
+        (module) => module.GoldenTributePresentation,
+      ),
+    ),
+  },
 } satisfies Record<
   WebTemplateId,
   {

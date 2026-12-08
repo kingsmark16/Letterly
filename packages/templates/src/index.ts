@@ -99,6 +99,26 @@ export {
   birthdayWishTemplate,
 } from "@letterly/templates/birthday-wish";
 export {
+  anniversaryKeepsakeContentSchema,
+  anniversaryKeepsakeSettingsSchema,
+  anniversaryKeepsakeTemplate,
+} from "@letterly/templates/anniversary-keepsake";
+export {
+  monthByMonthContentSchema,
+  monthByMonthSettingsSchema,
+  monthByMonthTemplate,
+} from "@letterly/templates/month-by-month";
+export {
+  pressedNoteContentSchema,
+  pressedNoteSettingsSchema,
+  pressedNoteTemplate,
+} from "@letterly/templates/pressed-note";
+export {
+  goldenTributeContentSchema,
+  goldenTributeSettingsSchema,
+  goldenTributeTemplate,
+} from "@letterly/templates/golden-tribute";
+export {
   templateRegistry,
   resolveTemplate,
   resolveTemplateFromDefinitions,

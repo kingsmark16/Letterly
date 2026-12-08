@@ -1,0 +1,1293 @@
+.rootFrame {
+  --gt-canvas-top: #faf6ee;
+  --gt-canvas-mid: #f2ebdc;
+  --gt-canvas-deep: #e8dfcc;
+  --gt-paper: #fffdfa;
+  --gt-paper-tint: #faf3e3;
+  --gt-surface-amber: #f7eedb;
+  --gt-border: #dccaa8;
+  --gt-border-strong: #bca06c;
+  --gt-ink: #23170b;
+  --gt-ink-muted: #523b24;
+  --gt-amber-accent: #784b11;
+  --gt-espresso-deep: #24180d;
+  --gt-folio-top: #3b2a1a;
+  --gt-folio-mid: #2b1e12;
+  --gt-folio-deep: #1e140b;
+  --gt-ivory-bright: #fffdfa;
+  --gt-ivory-soft: #efe3cc;
+  --gt-focus-light: #6b410d;
+  --gt-focus-dark: #f7e7c8;
+
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  background:
+    radial-gradient(
+      circle at 18% 12%,
+      rgba(182, 128, 46, 0.12),
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 84% 20%,
+      rgba(214, 170, 98, 0.2),
+      transparent 46%
+    ),
+    linear-gradient(
+      172deg,
+      var(--gt-canvas-top) 0%,
+      var(--gt-canvas-mid) 50%,
+      var(--gt-canvas-deep) 100%
+    );
+  color: var(--gt-ink);
+  overflow-x: clip;
+}
+
+.previewRootFrame {
+  min-height: 100%;
+}
+
+.root {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+.previewRootFrame .root {
+  min-height: 100%;
+}
+
+.skipLink {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  background: var(--gt-espresso-deep);
+  color: var(--gt-ivory-bright);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 180ms ease;
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--gt-focus-light);
+  outline-offset: 3px;
+}
+
+/* ============================================================================
+   Opening Clothbound Dedication Folio & Brass Bookmark Clasp Overlay
+   ============================================================================ */
+
+.folioOverlay {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem) clamp(1rem, 3vw, 2rem);
+  box-sizing: border-box;
+}
+
+.previewRootFrame .folioOverlay {
+  min-height: 100%;
+  padding: 1.25rem 1rem;
+}
+
+/* No-JS fallback: immediately reveal the letter when not hydrated and not locked */
+.root:not([data-hydrated]):not([data-locked]) .folioOverlay {
+  display: none;
+}
+
+/* Opened state: hide overlay cleanly */
+.root[data-opened="true"]:not([data-resetting="true"]) .folioOverlay {
+  display: none;
+}
+
+/* Before opening (when JS hydrated): hide main content so overlay is focused */
+.root[data-hydrated="true"]:not([data-opened="true"]) .mainContent {
+  display: none;
+}
+
+.folioStage {
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.folioShell {
+  position: relative;
+  width: 100%;
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    180deg,
+    var(--gt-folio-top) 0%,
+    var(--gt-folio-mid) 56%,
+    var(--gt-folio-deep) 100%
+  );
+  border: 1px solid rgba(35, 23, 11, 0.34);
+  box-shadow:
+    0 24px 60px rgba(35, 23, 11, 0.22),
+    0 4px 16px rgba(35, 23, 11, 0.1);
+  padding: clamp(0.85rem, 2.5vw, 1.25rem) clamp(0.85rem, 2.5vw, 1.25rem) 0
+    clamp(1.35rem, 3.2vw, 1.85rem);
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.folioSpine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 4;
+  width: clamp(0.6rem, 1.4vw, 0.85rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  background: linear-gradient(180deg, #24180d 0%, #140c06 100%);
+  border-right: 1px solid rgba(229, 186, 115, 0.36);
+}
+
+.folioSpineRib {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: rgba(247, 231, 200, 0.32);
+}
+
+.bookplateCard {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+  padding: clamp(1.4rem, 3.6vw, 2.15rem) clamp(1.15rem, 3.5vw, 2rem)
+    clamp(2.2rem, 4.5vw, 2.85rem);
+  border-radius: 1.1rem 1.1rem 0.35rem 0.35rem;
+  background: linear-gradient(
+    180deg,
+    var(--gt-paper) 0%,
+    var(--gt-paper-tint) 100%
+  );
+  border: 1px solid var(--gt-border);
+  box-shadow: 0 10px 26px rgba(35, 23, 11, 0.18);
+  color: var(--gt-ink);
+}
+
+.bookplateInnerBorder {
+  position: absolute;
+  inset: 0.55rem;
+  border: 1px solid rgba(120, 75, 17, 0.22);
+  border-radius: 0.75rem;
+  pointer-events: none;
+}
+
+.coverKicker {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  background: var(--gt-surface-amber);
+  border: 1px solid var(--gt-border);
+  color: var(--gt-amber-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.coverForLabel {
+  margin: 0.25rem 0 0;
+  color: var(--gt-ink-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.coverRecipient {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.95rem, 5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--gt-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.coverSubtitle {
+  margin: 0;
+  max-width: 30ch;
+  color: var(--gt-ink-muted);
+  font-size: 0.96rem;
+  line-height: 1.48;
+  text-wrap: balance;
+}
+
+.coverFiligreeStage {
+  width: 100%;
+  max-width: 15rem;
+  margin-top: 0.15rem;
+}
+
+.coverFiligreeSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.folioBand {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.95rem;
+  margin-top: -1.35rem;
+  margin-right: calc(clamp(0.85rem, 2.5vw, 1.25rem) * -1);
+  margin-left: calc(clamp(1.35rem, 3.2vw, 1.85rem) * -1);
+  padding: 2.35rem clamp(1.25rem, 4vw, 2.25rem) clamp(1.75rem, 4vw, 2.35rem);
+  background: linear-gradient(180deg, #352516 0%, #271a0f 55%, #1b1109 100%);
+  border-top: 1px solid rgba(247, 231, 200, 0.3);
+  box-shadow: 0 -10px 26px rgba(18, 11, 5, 0.3);
+  color: var(--gt-ivory-bright);
+}
+
+.folioStitchLine {
+  position: absolute;
+  inset: 0.45rem 0 auto;
+  border-top: 1px dashed rgba(247, 231, 200, 0.2);
+  pointer-events: none;
+}
+
+.brassClaspButton {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 4.15rem;
+  height: 4.15rem;
+  margin-top: -4.45rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid rgba(247, 231, 200, 0.84);
+  background: radial-gradient(
+    circle at 34% 30%,
+    #a87424 0%,
+    #784b11 62%,
+    #4c2e08 100%
+  );
+  color: var(--gt-ivory-bright);
+  box-shadow:
+    0 10px 24px rgba(18, 11, 5, 0.48),
+    0 0 0 4px rgba(255, 253, 250, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.brassClaspButton:hover:not(:disabled) {
+  transform: scale(1.06);
+  border-color: #ffffff;
+  box-shadow:
+    0 12px 28px rgba(18, 11, 5, 0.56),
+    0 0 0 6px rgba(255, 253, 250, 0.28);
+}
+
+.brassClaspButton:focus-visible {
+  outline: 2px solid var(--gt-focus-light);
+  outline-offset: 4px;
+  box-shadow:
+    0 0 0 2px var(--gt-espresso-deep),
+    0 0 0 4px var(--gt-focus-dark),
+    0 10px 24px rgba(18, 11, 5, 0.48);
+}
+
+.brassClaspButton:disabled {
+  cursor: default;
+}
+
+.brassClaspRing {
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 253, 250, 0.56);
+}
+
+.claspBookmarkSvg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.folioLead {
+  position: relative;
+  margin: 0.25rem 0 0;
+  max-width: 38ch;
+  color: var(--gt-ivory-soft);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.openFolioButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  min-width: 14rem;
+  padding: 0.75rem 1.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 253, 250, 0.92);
+  background: #faf6ee;
+  color: var(--gt-ink);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 24px rgba(18, 11, 5, 0.34);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.openFolioButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow:
+    0 14px 30px rgba(18, 11, 5, 0.4),
+    0 0 0 3px rgba(247, 231, 200, 0.28);
+}
+
+.openFolioButton:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.openFolioButton:focus-visible {
+  outline: 2px solid var(--gt-focus-dark);
+  outline-offset: 3px;
+}
+
+.openFolioButton:disabled {
+  opacity: 0.8;
+  cursor: default;
+}
+
+.actionButtonIcon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+
+.folioHint {
+  position: relative;
+  margin: 0;
+  color: var(--gt-ivory-soft);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  max-width: 34ch;
+}
+
+/* ============================================================================
+   Locked Password Prompt Styling (Warm Parchment Bookplate Card)
+   ============================================================================ */
+
+.lockedOpeningScene {
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+.passwordPrompt {
+  width: 100%;
+}
+
+.passwordPrompt [data-unlock-card] {
+  border-radius: 1.5rem;
+  padding: clamp(1.6rem, 4vw, 2.5rem);
+  background: var(--gt-paper);
+  border: 1px solid var(--gt-border-strong);
+  box-shadow: 0 22px 54px rgba(35, 23, 11, 0.14);
+  color: var(--gt-ink);
+}
+
+.passwordPrompt [data-unlock-copy] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.passwordPrompt [data-unlock-kicker] {
+  margin: 0;
+  color: var(--gt-amber-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.passwordPrompt [data-unlock-title] {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.65rem, 4vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.16;
+  color: var(--gt-ink);
+}
+
+.passwordPrompt [data-unlock-intro] {
+  margin: 0;
+  color: var(--gt-ink-muted);
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.passwordPrompt [data-unlock-form] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.passwordPrompt [data-unlock-label] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--gt-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.passwordPrompt [data-unlock-field] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 0.5rem 0 0.85rem;
+  border-radius: 0.85rem;
+  background: #fbf7ef;
+  border: 1px solid var(--gt-border-strong);
+}
+
+.passwordPrompt [data-unlock-field]:focus-within {
+  border-color: var(--gt-focus-light);
+  box-shadow: 0 0 0 2px rgba(120, 75, 17, 0.22);
+}
+
+.passwordPrompt [data-unlock-field-mark] {
+  color: var(--gt-amber-accent);
+  font-size: 0.85rem;
+}
+
+.passwordPrompt [data-password-input] {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--gt-ink);
+  font-size: 1rem;
+  outline: none;
+}
+
+.passwordPrompt [data-password-input]::placeholder {
+  color: #6b533b;
+}
+
+.passwordPrompt [data-password-toggle] {
+  min-width: 2.75rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--gt-border-strong);
+  background: var(--gt-paper);
+  color: var(--gt-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.passwordPrompt [data-password-toggle]:focus-visible {
+  outline: 2px solid var(--gt-focus-light);
+  outline-offset: 2px;
+}
+
+.passwordPrompt [data-unlock-error] {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  background: var(--gt-surface-amber);
+  border: 1px solid var(--gt-border-strong);
+  border-left: 3px solid var(--gt-focus-light);
+  color: var(--gt-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.passwordPrompt [data-unlock-submit] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--gt-espresso-deep);
+  background: linear-gradient(135deg, #3b2a1a 0%, #24180d 100%);
+  color: var(--gt-ivory-bright);
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.passwordPrompt [data-unlock-submit]:focus-visible {
+  outline: 2px solid var(--gt-focus-light);
+  outline-offset: 3px;
+}
+
+/* ============================================================================
+   Unfolded Golden Tribute Keepsake Shell
+   ============================================================================ */
+
+.mainContent {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem) clamp(1rem, 3.2vw, 2rem)
+    clamp(3rem, 6vw, 4.75rem);
+  box-sizing: border-box;
+}
+
+.keepsakeShell {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.srOnlyHeading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.srOnlyHeading:focus {
+  outline: none;
+}
+
+/* ============================================================================
+   Hero Section & Top Bar
+   ============================================================================ */
+
+.heroSection {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3.5vw, 2.4rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    180deg,
+    var(--gt-paper) 0%,
+    var(--gt-paper-tint) 100%
+  );
+  border: 1px solid var(--gt-border);
+  box-shadow: 0 18px 48px rgba(35, 23, 11, 0.08);
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(120, 75, 17, 0.18);
+}
+
+.editionMark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--gt-amber-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.editionDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--gt-amber-accent);
+}
+
+.topBarActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.audioSlot {
+  display: flex;
+  align-items: center;
+  color: var(--gt-ink);
+}
+
+.replayButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--gt-border-strong);
+  background: var(--gt-surface-amber);
+  color: var(--gt-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.replayButton:hover {
+  background: #efe0bf;
+  border-color: var(--gt-amber-accent);
+  color: var(--gt-espresso-deep);
+}
+
+.replayButton:focus-visible {
+  outline: 2px solid var(--gt-focus-light);
+  outline-offset: 2px;
+}
+
+.replayIcon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.heroEditorial {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.heroEyebrow {
+  margin: 0;
+  color: var(--gt-amber-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(2rem, 4.6vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--gt-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.heroLead {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--gt-ink-muted);
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  line-height: 1.65;
+}
+
+.heroCrestFrame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.1rem;
+  border-radius: 1.25rem;
+  background: var(--gt-surface-amber);
+  border: 1px solid var(--gt-border);
+}
+
+.heroCrestInnerBorder {
+  position: absolute;
+  inset: 0.5rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(120, 75, 17, 0.16);
+  pointer-events: none;
+}
+
+.heroCrestSvg {
+  width: min(100%, 12.25rem);
+  height: auto;
+  display: block;
+}
+
+.heroCrestCaption {
+  color: var(--gt-ink-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ============================================================================
+   Section Headers & Appreciation Pillars
+   ============================================================================ */
+
+.sectionHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 1.1rem;
+}
+
+.sectionEyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--gt-amber-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--gt-ink);
+}
+
+.sectionSubhint {
+  margin: 0;
+  color: var(--gt-ink-muted);
+  font-size: 0.86rem;
+}
+
+.pillarsSection {
+  width: 100%;
+}
+
+.pillarsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pillarCardButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-height: 8.5rem;
+  padding: 1.2rem;
+  border-radius: 1.15rem;
+  border: 1px solid var(--gt-border);
+  background: var(--gt-paper);
+  color: var(--gt-ink);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 8px 24px rgba(35, 23, 11, 0.05);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.pillarCardButton:hover {
+  transform: translateY(-2px);
+  border-color: var(--gt-border-strong);
+  box-shadow: 0 12px 28px rgba(35, 23, 11, 0.09);
+}
+
+.pillarCardButton[aria-pressed="true"] {
+  border-color: var(--gt-amber-accent);
+  background: var(--gt-surface-amber);
+  box-shadow: 0 12px 28px rgba(35, 23, 11, 0.11);
+}
+
+.pillarCardButton:focus-visible {
+  outline: 2px solid var(--gt-focus-light);
+  outline-offset: 2px;
+}
+
+.pillarCardTop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pillarNumber {
+  color: var(--gt-ink-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.pillarTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #efe0bf;
+  border: 1px solid var(--gt-border-strong);
+  color: var(--gt-espresso-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.inlineBookmarkIcon {
+  width: 0.72rem;
+  height: 0.72rem;
+}
+
+.pillarTitle {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--gt-ink);
+  line-height: 1.25;
+}
+
+.pillarDetail {
+  margin: 0;
+  color: var(--gt-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* ============================================================================
+   Photo Memory Gallery
+   ============================================================================ */
+
+.memorySection {
+  width: 100%;
+}
+
+.memoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.memoryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border-radius: 1.15rem;
+  background: var(--gt-paper);
+  border: 1px solid var(--gt-border);
+  box-shadow: 0 10px 26px rgba(35, 23, 11, 0.07);
+}
+
+.memoryMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--gt-ink-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.memoryViewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--gt-surface-amber);
+  border: 1px solid var(--gt-border);
+}
+
+.memoryImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.memoryFallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  color: var(--gt-ink-muted);
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.memoryCaption {
+  margin: 0;
+  color: var(--gt-ink);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================================================
+   Warm Ivory Parchment Tribute Letter Sheet
+   ============================================================================ */
+
+.letterSection {
+  width: 100%;
+}
+
+.letterPaper {
+  position: relative;
+  padding: clamp(1.75rem, 5vw, 3.5rem) clamp(1.35rem, 5vw, 3.75rem);
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    180deg,
+    var(--gt-paper) 0%,
+    var(--gt-paper-tint) 100%
+  );
+  border: 1px solid var(--gt-border-strong);
+  box-shadow:
+    0 20px 52px rgba(35, 23, 11, 0.1),
+    inset 0 1px 0 #ffffff;
+  color: var(--gt-ink);
+  overflow: hidden;
+}
+
+.paperInnerBorder {
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid rgba(120, 75, 17, 0.22);
+  border-radius: 1rem;
+  pointer-events: none;
+}
+
+.paperHeaderRow {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(120, 75, 17, 0.2);
+}
+
+.paperKicker {
+  margin: 0 0 0.25rem;
+  color: var(--gt-amber-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.paperHeading {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--gt-ink);
+}
+
+.paperBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--gt-surface-amber);
+  border: 1px solid var(--gt-border);
+  color: var(--gt-espresso-deep);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.paperSalutation {
+  position: relative;
+  margin: 1.75rem 0 1rem;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+  font-weight: 600;
+  color: var(--gt-ink);
+  overflow-wrap: anywhere;
+}
+
+.paperBody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  max-width: 66ch;
+}
+
+.paperParagraph {
+  margin: 0;
+  color: var(--gt-ink);
+  font-size: clamp(1rem, 1.4vw, 1.08rem);
+  line-height: 1.78;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.paperPagination {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(120, 75, 17, 0.2);
+}
+
+.paperPageBtn {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--gt-border-strong);
+  background: var(--gt-paper);
+  color: var(--gt-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.paperPageBtn:hover:not(:disabled) {
+  background: var(--gt-surface-amber);
+  border-color: var(--gt-amber-accent);
+}
+
+.paperPageBtn:focus-visible {
+  outline: 2px solid var(--gt-focus-light);
+  outline-offset: 2px;
+}
+
+.paperPageBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.paperPageIndicator {
+  color: var(--gt-ink-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.paperFooterRow {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(120, 75, 17, 0.2);
+}
+
+.paperSignoff {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.paperSignoffLabel {
+  color: var(--gt-ink-muted);
+  font-size: 0.9rem;
+}
+
+.paperSignoffName {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--gt-ink);
+  overflow-wrap: anywhere;
+}
+
+.amberBookmarkButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--gt-border-strong);
+  background: var(--gt-surface-amber);
+  color: var(--gt-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.amberBookmarkButton:hover {
+  background: #efe0bf;
+  border-color: var(--gt-amber-accent);
+}
+
+.amberBookmarkButton[aria-pressed="true"] {
+  background: var(--gt-espresso-deep);
+  border-color: var(--gt-espresso-deep);
+  color: var(--gt-ivory-bright);
+}
+
+.amberBookmarkButton:focus-visible {
+  outline: 2px solid var(--gt-focus-light);
+  outline-offset: 2px;
+}
+
+.sealIcon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* ============================================================================
+   Report Slot & Preview Footer
+   ============================================================================ */
+
+.reportSlot {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.5rem;
+}
+
+.previewFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: var(--gt-paper);
+  border: 1px solid var(--gt-border);
+  color: var(--gt-ink-muted);
+  font-size: 0.88rem;
+}
+
+.previewFooter p {
+  margin: 0;
+}
+
+.previewFooterLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-block: 0.35rem;
+  color: var(--gt-amber-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.previewFooterLink:focus-visible {
+  outline: 2px solid var(--gt-focus-light);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   Responsive & Reduced Motion
+   ============================================================================ */
+
+@media (max-width: 56rem) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .pillarsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 36rem) {
+  .topBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .paperInnerBorder {
+    inset: 0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skipLink,
+  .brassClaspButton,
+  .openFolioButton,
+  .replayButton,
+  .pillarCardButton,
+  .paperPageBtn,
+  .amberBookmarkButton {
+    transition: none;
+  }
+}

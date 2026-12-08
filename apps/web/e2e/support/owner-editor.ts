@@ -12,6 +12,7 @@ export async function installOwnerEditorRoutes(
 ): Promise<void> {
   const reads: ReadonlyArray<readonly [string, unknown]> = [
     ["**/api/auth/get-session", session],
+    ["**/api/v1/favorites/ids", { pageIds: [], templateIds: [] }],
     [`**/api/v1/pages/${pageId}`, owner],
     [`**/api/v1/pages/${pageId}/questions`, []],
     [

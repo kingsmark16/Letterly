@@ -32,6 +32,22 @@ close together. Templates consume validated render models from
 | `birthday-wish/realistic-cake-canvas.tsx` | Interactive 3D cake canvas, flame flickering, smoke physics, and particle fireworks |
 | `birthday-wish/use-birthday-wish-opening.ts` | Candle blowout interaction hook, pure timer state, and focus transfer |
 | `birthday-wish/preview.tsx` and `birthday-wish/thumbnail.tsx` | Centered Midnight Patisserie cake illustration and preview presentation |
+| `anniversary-keepsake/renderer.tsx` | Anniversary Keepsake Moonlit Silver and Deep Indigo presentation, silk ribbon ritual, and pearl-white paginated letter |
+| `anniversary-keepsake/ribbon-keepsake-cover.tsx` and `anniversary-keepsake/first-section.tsx` | Interactive ice-blue silk ribbon cover and celestial twin-rings editorial hero |
+| `anniversary-keepsake/use-anniversary-keepsake-opening.ts` | Interruptible GSAP ribbon untie and re-tie hook, locked password focus, and heading focus transfer |
+| `anniversary-keepsake/preview.tsx` and `anniversary-keepsake/thumbnail.tsx` | Moonlit Silver sample keepsake preview and catalog card thumbnail |
+| `month-by-month/renderer.tsx` | Month by Month Frosted Eucalyptus and Deep Pine-Teal presentation, desk calendar page-turn ritual, and porcelain paginated letter |
+| `month-by-month/calendar-cover-leaf.tsx` and `month-by-month/first-section.tsx` | Interactive brushed-silver binder calendar leaf cover with curled peel corner and botanical calendar editorial hero |
+| `month-by-month/use-month-by-month-opening.ts` | Interruptible GSAP calendar turn and replay hook, locked password focus, and heading focus transfer |
+| `month-by-month/preview.tsx` and `month-by-month/thumbnail.tsx` | Frosted Eucalyptus sample monthsary preview and miniature calendar catalog thumbnail |
+| `pressed-note/renderer.tsx` | Pressed Note Sunlit Sage and Cotton Linen presentation, embossed wax-seal pocket-envelope ritual, and cotton paginated letter |
+| `pressed-note/sealed-pocket-cover.tsx` and `pressed-note/first-section.tsx` | Interactive embossed botanical seal pocket cover and pressed-cotton editorial hero |
+| `pressed-note/use-pressed-note-opening.ts` | Interruptible GSAP seal-break and tuck-back hook, locked password focus, and heading focus transfer |
+| `pressed-note/preview.tsx` and `pressed-note/thumbnail.tsx` | Sunlit Sage sample thank-you preview and miniature pocket-envelope catalog thumbnail |
+| `golden-tribute/renderer.tsx` | Golden Tribute Gilded Amber and Warm Parchment presentation, brass bookmark clasp folio ritual, and ivory paginated letter |
+| `golden-tribute/clasped-folio-cover.tsx` and `golden-tribute/first-section.tsx` | Interactive clothbound espresso-bronze folio cover with brass bookmark clasp and bookplate editorial hero |
+| `golden-tribute/use-golden-tribute-opening.ts` | Interruptible GSAP clasp-open and folio-close hook, locked password focus, and heading focus transfer |
+| `golden-tribute/preview.tsx` and `golden-tribute/thumbnail.tsx` | Gilded Amber sample appreciation preview and miniature dedication folio catalog thumbnail |
 
 ## Conventions
 
@@ -77,5 +93,9 @@ close together. Templates consume validated render models from
 - [Shared page audio](../../../../docs/specs/0017-shared-page-audio.md)
 - [YouTube music links](../../../../docs/specs/0020-youtube-music-links.md)
 - [Birthday Wish template](../../../../docs/specs/0025-birthday-wish-template.md)
+- [Anniversary Keepsake template](../../../../docs/specs/0026-anniversary-keepsake-template.md)
+- [Month by Month template](../../../../docs/specs/0027-month-by-month-template.md)
+- [Pressed Note template](../../../../docs/specs/0028-pressed-note-template.md)
+- [Golden Tribute template](../../../../docs/specs/0029-golden-tribute-template.md)
 
 _Drafted by /sync from the introducing change, worth a quick human pass._

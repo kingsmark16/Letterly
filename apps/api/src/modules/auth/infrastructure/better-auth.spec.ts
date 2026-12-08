@@ -72,6 +72,18 @@ describe('Better Auth configuration', () => {
     expect(options.trustedOrigins).toEqual(['https://letterly.example.com']);
   });
 
+  it('disables email and password authentication in every runtime environment', () => {
+    for (const nodeEnv of ['development', 'test', 'production'] as const) {
+      const options = createBetterAuthOptions({
+        ...loadConfig(),
+        NODE_ENV: nodeEnv,
+      });
+
+      expect(options.emailAndPassword).toEqual({ enabled: false });
+      expect(options.emailVerification).toBeUndefined();
+    }
+  });
+
   it('keeps both existing social provider configurations available', () => {
     const options = createBetterAuthOptions(loadConfig());
 

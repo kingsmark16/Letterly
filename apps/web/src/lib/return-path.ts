@@ -52,6 +52,7 @@ export function parseSafeReturnPath(value: string | undefined): string {
       (url.pathname === "/templates" ||
         url.pathname.startsWith("/templates/") ||
         url.pathname === "/dashboard/home" ||
+        url.pathname === "/dashboard/favorites" ||
         url.pathname === "/dashboard/pages" ||
         url.pathname.startsWith("/dashboard/pages/") ||
         url.pathname.startsWith("/dashboard/letters/") ||

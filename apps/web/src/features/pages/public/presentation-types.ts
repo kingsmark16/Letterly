@@ -38,4 +38,24 @@ export type PublicTemplatePresentationProps =
       registryKey: "birthday.birthday-wish";
       version: 1;
       payload: SecretLetterPresentationPayload;
+    }
+  | {
+      registryKey: "anniversary.anniversary-keepsake";
+      version: 1;
+      payload: SecretLetterPresentationPayload;
+    }
+  | {
+      registryKey: "monthsary.month-by-month";
+      version: 1;
+      payload: SecretLetterPresentationPayload;
+    }
+  | {
+      registryKey: "thank-you.pressed-note";
+      version: 1;
+      payload: SecretLetterPresentationPayload;
+    }
+  | {
+      registryKey: "appreciation.golden-tribute";
+      version: 1;
+      payload: SecretLetterPresentationPayload;
     };

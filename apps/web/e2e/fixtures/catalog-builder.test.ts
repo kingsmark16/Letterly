@@ -39,7 +39,7 @@ function entry(version: number, status: CatalogProvisioningStatus = "ACTIVE") {
   };
 }
 
-test("canonical browser catalog preserves launch IDs, metadata, capabilities, and two cards", () => {
+test("canonical browser catalog preserves launch IDs, metadata, capabilities, and active template cards", () => {
   assert.deepEqual(
     catalogCategories,
     categoryDefinitions
@@ -51,10 +51,18 @@ test("canonical browser catalog preserves launch IDs, metadata, capabilities, an
         displayOrder,
       })),
   );
-  assert.equal(catalogTemplates.length, 3);
+  assert.equal(catalogTemplates.length, 7);
   assert.deepEqual(
     catalogTemplates.map((template) => template.id),
-    [familyId, v2Id, "55555555-5555-4555-8555-555555555555"],
+    [
+      familyId,
+      v2Id,
+      "55555555-5555-4555-8555-555555555555",
+      "77777777-7777-4777-8777-777777777777",
+      "99999999-9999-4999-8999-999999999999",
+      "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    ],
   );
   for (const [index, entry] of templateDefinitions.entries()) {
     const template = catalogTemplates[index];

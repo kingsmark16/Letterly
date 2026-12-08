@@ -32,6 +32,52 @@ const presentationMetadata = {
     publicDescription: "A personal birthday wish shared through Letterly.",
     metadataTag: "birthday-wish",
   },
+  "anniversary.anniversary-keepsake": {
+    previewDescription:
+      "A moonlit indigo keepsake sealed with an ice-blue silk ribbon that unfolds into a lasting letter.",
+    dialogDescription:
+      "Invite them to untie the silk ribbon, then unfold a personal anniversary letter with photo memories and a soundtrack.",
+    previewLabel: "Anniversary Keepsake sample preview",
+    thumbnailAppearance: "letter",
+    publicTitle: "An Anniversary Keepsake on Letterly",
+    publicDescription:
+      "A personal anniversary keepsake shared through Letterly.",
+    metadataTag: "anniversary-keepsake",
+  },
+  "monthsary.month-by-month": {
+    previewDescription:
+      "A frosted eucalyptus desk calendar leaf that turns aside to reveal a monthly keepsake letter.",
+    dialogDescription:
+      "Invite them to turn the calendar page, then unfold a personal monthsary letter with photo memories and a soundtrack.",
+    previewLabel: "Month by Month sample preview",
+    thumbnailAppearance: "letter",
+    publicTitle: "A Month by Month Keepsake on Letterly",
+    publicDescription: "A personal monthsary keepsake shared through Letterly.",
+    metadataTag: "month-by-month",
+  },
+  "thank-you.pressed-note": {
+    previewDescription:
+      "A sunlit sage pocket envelope sealed with an embossed botanical crest that slides open into a gratitude letter.",
+    dialogDescription:
+      "Invite them to break the embossed botanical seal, then unfold a personal thank you note with photo memories and a soundtrack.",
+    previewLabel: "Pressed Note sample preview",
+    thumbnailAppearance: "letter",
+    publicTitle: "A Pressed Note on Letterly",
+    publicDescription: "A personal thank you note shared through Letterly.",
+    metadataTag: "pressed-note",
+  },
+  "appreciation.golden-tribute": {
+    previewDescription:
+      "A gilded amber dedication folio closed with an engraved brass bookmark clasp that opens into a tribute letter.",
+    dialogDescription:
+      "Invite them to unclasp the brass bookmark, then unfold a personal appreciation tribute with photo memories and a soundtrack.",
+    previewLabel: "Golden Tribute sample preview",
+    thumbnailAppearance: "letter",
+    publicTitle: "A Golden Tribute on Letterly",
+    publicDescription:
+      "A personal appreciation tribute shared through Letterly.",
+    metadataTag: "golden-tribute",
+  },
 } as const satisfies Record<
   (typeof templateDefinitions)[number]["definition"]["registryKey"],
   {

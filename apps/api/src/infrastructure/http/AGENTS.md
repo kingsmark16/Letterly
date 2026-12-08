@@ -26,6 +26,7 @@ This area owns transport concerns shared by the NestJS API, including stable err
 - Production authentication limits require an authenticated TLS Redis or Valkey URL. Reject insecure or unauthenticated configuration at startup.
 - Keep browser token creation at a browser facing boundary and store only hashes in visitor records.
 - Health request paths set `Cache-Control: no-store` in request context before body parsing or routing, and bypass the JSON parser. The exception filter repeats the cache header for health errors and skips Sentry only for the typed readiness-unavailable exception; keep unrelated 5xx monitoring enabled.
+- Private `/api/v1/favorites` paths set `Cache-Control: no-store` case insensitively in request context before auth guards run and preserve it in `ApiExceptionFilter` on `4xx` and `5xx`; `rate-limit.service.ts` defines the dedicated `favoritesWrites` policy (60 writes per 60 seconds per creator, failing closed with `503`).
 
 ## Agent skills
 

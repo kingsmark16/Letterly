@@ -26,6 +26,7 @@ export default defineConfig({
     "**/landing-foundation.spec.ts",
     "**/landing-motion.spec.ts",
     "**/workspace-navigation.spec.ts",
+    "**/workspace-favorites.spec.ts",
     "**/authenticated-draft-loop.spec.ts",
     "**/choose-your-heart-editor.spec.ts",
     "**/public-journey-adapter.spec.ts",

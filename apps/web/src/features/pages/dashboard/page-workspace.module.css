@@ -216,11 +216,30 @@
   border: 1px solid var(--letterly-border);
   border-radius: 1rem;
   box-shadow: 0 4px 14px rgba(50, 28, 37, 0.04);
-  text-decoration: none;
   transition:
     transform var(--letterly-motion-standard) var(--ease-gentle),
     border-color var(--letterly-motion-fast) var(--ease-standard),
     box-shadow var(--letterly-motion-standard) var(--ease-gentle);
+}
+
+.pageCardLink {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pageCardLink:focus-visible {
+  outline: none;
+}
+
+.pageCardFavorite {
+  position: absolute;
+  top: var(--spacing-2);
+  right: var(--spacing-2);
+  z-index: 3;
 }
 
 .pageCardArtwork {
@@ -255,25 +274,30 @@
 }
 
 .pageCard:hover,
-.pageCard:focus-visible {
+.pageCard:has(.pageCardLink:focus-visible) {
   color: inherit;
   border-color: var(--letterly-rose);
   box-shadow: 0 12px 28px rgba(139, 41, 70, 0.09);
   transform: translateY(-0.15rem);
 }
 
+.pageCard:has(.pageCardLink:focus-visible) {
+  outline: var(--letterly-focus-width) solid var(--letterly-focus);
+  outline-offset: var(--letterly-focus-offset);
+}
+
 .pageCard:hover .pageCardBody,
-.pageCard:focus-visible .pageCardBody {
+.pageCard:has(.pageCardLink:focus-visible) .pageCardBody {
   background: #ffffff;
 }
 
 .pageCard:hover h3,
-.pageCard:focus-visible h3 {
+.pageCard:has(.pageCardLink:focus-visible) h3 {
   color: var(--letterly-wine);
 }
 
 .pageCard:hover .cardDividerIcon,
-.pageCard:focus-visible .cardDividerIcon {
+.pageCard:has(.pageCardLink:focus-visible) .cardDividerIcon {
   transform: rotate(-8deg) scale(1.08);
 }
 
@@ -435,7 +459,7 @@
 }
 
 .pageCard:hover .cardDividerLine,
-.pageCard:focus-visible .cardDividerLine {
+.pageCard:has(.pageCardLink:focus-visible) .cardDividerLine {
   background: #c95779;
 }
 
@@ -691,9 +715,9 @@
   .secondaryButton:hover:not(:disabled),
   .filterButton:hover,
   .pageCard:hover,
-  .pageCard:focus-visible,
+  .pageCard:has(.pageCardLink:focus-visible),
   .pageCard:hover .cardDividerIcon,
-  .pageCard:focus-visible .cardDividerIcon {
+  .pageCard:has(.pageCardLink:focus-visible) .cardDividerIcon {
     transform: none;
   }
 

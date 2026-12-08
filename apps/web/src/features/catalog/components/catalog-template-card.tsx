@@ -8,12 +8,15 @@ import { TemplateFirstSectionThumbnail } from "../../../components/template-firs
 import { getCategoryThumbnail } from "../../../lib/category-thumbnails";
 import { createTemplateStartPath } from "../../../lib/return-path";
 import { getTemplateIntro } from "../catalog-copy";
+import { FavoriteToggleButton } from "../../favorites/components/favorite-toggle-button";
 import { CreateDraftButton } from "./create-draft-button";
 import styles from "./catalog-template-card.module.css";
 
 type CatalogTemplateCardProps = {
   categoryName: string;
   template: TemplateCatalogItem | TemplateCatalogSummary;
+  favoriteControl?: React.ReactNode;
+  footerMeta?: React.ReactNode;
 };
 
 function currentVersion(
@@ -27,6 +30,8 @@ function currentVersion(
 export function CatalogTemplateCard({
   categoryName,
   template,
+  favoriteControl,
+  footerMeta,
 }: CatalogTemplateCardProps): React.JSX.Element {
   const version = currentVersion(template);
   const capabilities = version?.capabilities ?? [];
@@ -61,8 +66,19 @@ export function CatalogTemplateCard({
 
       <div className={styles.content}>
         <div className={styles.copy}>
-          <h3>{template.name}</h3>
+          <div className={styles.titleRow}>
+            <h3>{template.name}</h3>
+            {favoriteControl ?? (
+              <FavoriteToggleButton
+                targetType="template"
+                targetId={template.id}
+                itemLabel={template.name}
+                variant="inline"
+              />
+            )}
+          </div>
           <p>{getTemplateIntro(template.key, template.description)}</p>
+          {footerMeta ? <div className={styles.meta}>{footerMeta}</div> : null}
           <div className={styles.actions}>
             <TemplatePreviewDialog
               capabilities={capabilities}

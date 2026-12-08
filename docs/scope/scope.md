@@ -34,9 +34,14 @@ _Every box is a suggested next action. You can skip a check when you understand 
 | 19  | YouTube music links                                | Slice 12      | done        |
 | 20  | Repository organization and template extensibility | Cross cutting | done        |
 | 21  | Development, staging, and production deployment    | Cross cutting | in-progress |
-| 22  | OAuth only authentication                          | Cross cutting | in-progress |
+| 22  | OAuth only authentication                          | Cross cutting | done        |
 | 23  | Birthday Wish template                             | Slice 13      | done        |
-| 24  | Admin operations console                          | Enhancement   | in-progress |
+| 24  | Admin operations console                           | Enhancement   | done        |
+| 25  | Anniversary Keepsake template                      | Slice 14      | done        |
+| 26  | Month by Month template                            | Slice 15      | done        |
+| 27  | Pressed Note template                              | Slice 16      | done        |
+| 28  | Golden Tribute template                            | Slice 17      | done        |
+| 29  | Workspace Favorites                                | Slice 18      | done        |
 
 ## Foundations
 
@@ -376,7 +381,7 @@ Extend the existing Better Auth email and password flow with email verification,
 - [x] Document it: /document email password verification and recovery
 - [x] Sync durable context: /sync
 
-### 22. OAuth only authentication, in-progress
+### 22. OAuth only authentication, done
 
 Keep Google and Facebook sign in and account creation, and remove email and password sign in, sign up, verification, and recovery from every environment. Preserve existing account records without a database migration; password only users need an already linked OAuth provider to continue.
 
@@ -387,8 +392,8 @@ Keep Google and Facebook sign in and account creation, and remove email and pass
   - [x] Disable credential endpoints at the API boundary and retain OAuth, sessions, sign out, cookies, and data access. Covers AC-2 through AC-4 and AC-7.
   - [x] Remove credential and recovery forms, routes, mail delivery, shared credential contracts, and reset-token handling. Covers AC-1, AC-3, and AC-5.
   - [x] Remove Resend and credential feature configuration and update current documentation and context. Covers AC-6 and AC-8.
-- [ ] Verify it: `/check verify OAuth only authentication`
-- [ ] Test it: `/test OAuth only authentication`
+- [x] Verify it: `/check verify OAuth only authentication` (live OAuth sign in verified on staging during Feature 24 verification; retired credential routes, Better Auth disable options, and config absence verified)
+- [x] Test it: `/test OAuth only authentication` (28 API auth unit tests covering all retired credential paths, normalization, malformed paths, and `emailAndPassword.enabled = false` across all runtimes, plus 128 web unit tests and `pnpm check:commit` passing)
 - [x] Review it: `/check review OAuth only authentication` (GPT-5 independent review recorded at [the 2026-10-15 findings report](../reviews/2026-10-15-codex-staging-disable-email-password-auth.md))
 - [x] Document it: `/document OAuth only authentication`
 - [x] Sync durable context: `/sync`
@@ -482,7 +487,7 @@ Keep local development simple and provide isolated staging and production web an
   - [ ] Provision staging with Container Apps Express and app-level secrets; retain standard Container Apps and Key Vault for production, with environment-scoped identities and role assignments in Bicep.
   - [x] Extend CI and add staging and production release jobs with migration, readiness, smoke, and promotion gates.
   - [x] Document branch, environment, provider, secret, cost, and rollback setup.
-  - Azure portal provisioning created the staging Express environment and app on 2026-10-14. The first container startup failed because the image omitted linked workspace packages; the Dockerfile fix is prepared, but a replacement image, app secrets, and a passing `/ready` check are still outstanding. The current Bicep environment name differs from the portal-created environment and must be reconciled before applying it.
+  - Staging is live as of 2026-11-21 (`https://letterly-staging.vercel.app` and `letterly-api-staging` on Azure Container Apps Express `express-southeastasia-5shm2e8`, with workspace packages in the GHCR image, app secrets configured, and `/health` and `/ready` returning HTTP 200). Staging Express Bicep reconciliation (`managedEnvironmentName` parameter and `CONTAINER_APP_NAME`) is complete; provisioning standard Container Apps and Key Vault for production and promoting `staging` to `main` remain open.
 - [x] Review it (fresh model): `/check review deployment feature 21 M12 landing timing test fix` (test only timing stabilization slice).
 
 ## Slice 13: Birthday Wish template
@@ -532,11 +537,121 @@ Give administrators a dedicated light workspace for creator and page management,
 
 Spec [Admin operations console](../specs/_root/0001-admin-operations-console/index.md), code in `apps/api/src/modules/admin/`, `apps/web/src/features/admin/`, `apps/web/src/app/admin/`, `packages/contracts/src/`, and `packages/database/prisma/`. Existing feature 11 remains done. Node 24 verification, OAuth verification, and staging provisioning remain separate release prerequisites recorded elsewhere.
 
+## Slice 14: Anniversary Keepsake template
+
+### 25. Anniversary Keepsake template, done
+
+Activate the Anniversary category and build the Anniversary Keepsake template (`anniversary.anniversary-keepsake` version 1) with a cool Moonlit Silver and Deep Indigo palette, a silk ribbon untie opening ritual, paginated pearl white letter stationery, photo memories, optional music, and optional password protection, without questions or visitor replies.
+
+**Done when:** the Anniversary category and Anniversary Keepsake template are active in the catalog, creators can edit and publish Anniversary Keepsake drafts with Words, Photos, and Music tabs, visitors can untie the silk ribbon by pointer or keyboard to unfold the keepsake card, and contract, API, and browser suites pass.
+
+- [x] Design the Anniversary Keepsake template (spec): `/architect Anniversary Keepsake template` · [0026](../specs/0026-anniversary-keepsake-template.md)
+- [x] Build it: `/develop Anniversary Keepsake template`
+  - [x] Slice 1: Add `anniversaryKeepsakeTemplate` in `@letterly/templates`, activate `anniversary` in the catalog, update shared contracts, and extend contract and catalog tests. Covers AC-1 and AC-2.
+  - [x] Slice 2: Register `anniversary.anniversary-keepsake` version 1 across API draft, publish, publication, persistence, owner projection, and public projection adapters with unit coverage. Covers AC-3 and AC-4.
+  - [x] Slice 3: Build the `Anniversary Keepsake` renderer, ribbon opening hook, preview, thumbnail, capability aware draft editor tabs, and web registrations. Covers AC-5 through AC-9.
+  - [x] Slice 4: Update browser catalog fixtures and verify unit, API, and Playwright browser coverage. Covers AC-10.
+- [x] Verify it: `/check verify Anniversary Keepsake template` (desktop and mobile Playwright checks pass across `web-template-registration`, `editor-controls`, `workspace-navigation`, and `landing-foundation`, with 0 Axe WCAG AA violations across cover, unfolded, and locked states)
+- [x] Test it: `/test Anniversary Keepsake template`
+- [x] Review it: `/check review Anniversary Keepsake template` (independent read only review recorded at [the 2026-12-05 findings report](../reviews/2026-12-05-feat-anniversary-keepsake-template.md); all blockers, majors, and minors resolved and re-verified)
+- [x] Document it: `/document Anniversary Keepsake template` (recorded in `CHANGELOG.md`)
+- [x] Sync it: `/sync` (updated template, pages API, and web template `AGENTS.md` context files)
+
+Spec [0026](../specs/0026-anniversary-keepsake-template.md)
+
+## Slice 15: Month by Month template
+
+### 26. Month by Month template, done
+
+Activate the Monthsary category and build the Month by Month template (`monthsary.month-by-month` version 1) with a cool Frosted Eucalyptus and Deep Pine-Teal palette, a tactile calendar page turn opening ritual, paginated porcelain letter stationery, photo memories, optional music, and optional password protection, without questions or visitor replies.
+
+**Done when:** the Monthsary category and Month by Month template are active in the catalog, creators can edit and publish Month by Month drafts with Words, Photos, and Music tabs (and published Analytics without Responses or inbox links), visitors can turn the calendar leaf by pointer or keyboard to unfold the keepsake, and contract, API, and browser suites pass with zero Axe violations.
+
+- [x] Design the Month by Month template (spec): `/architect Month by Month template` · [0027](../specs/0027-month-by-month-template.md)
+- [x] Build it: `/develop Month by Month template`
+  - [x] Slice 1: Add `monthByMonthTemplate` in `@letterly/templates`, activate `monthsary` in the catalog, update shared contracts, and extend contract and catalog tests. Covers AC-1 and AC-2.
+  - [x] Slice 2: Register `monthsary.month-by-month` version 1 across API draft, publish, publication, persistence, owner projection, and public projection adapters with explicit response suppression and unit coverage. Covers AC-3 and AC-4.
+  - [x] Slice 3: Build the `Month by Month` renderer, calendar page turn hook, cool Frosted Eucalyptus tones, preview, thumbnail, and web registrations. Covers AC-5 through AC-9.
+  - [x] Slice 4: Update browser catalog fixtures and verify unit, API, and Playwright browser coverage with Axe checks across cover, unfolded, and locked states. Covers AC-10.
+- [x] Verify it: `/check verify Month by Month template` (desktop and mobile Playwright checks pass 97/97 across `web-template-registration`, `editor-controls`, `workspace-navigation`, `landing-foundation`, and `public-journey-adapter`, with 0 Axe WCAG AA violations across cover, unfolded keepsake, locked screen, opened preview, and expanded eucalyptus audio player)
+- [x] Test it: `/test Month by Month template`
+- [x] Review it: `/check review Month by Month template` (independent read only review recorded at [the 2026-12-05 findings report](../reviews/2026-12-05-feat-monthsary-month-by-month-template.md); blocker, majors, minors, and nits resolved and re-verified)
+- [x] Document it: `/document Month by Month template` (recorded in `CHANGELOG.md`)
+- [x] Sync it: `/sync` (updated template, pages API, and web template `AGENTS.md` context files)
+
+Spec [0027](../specs/0027-month-by-month-template.md)
+
+## Slice 16: Pressed Note template
+
+### 27. Pressed Note template, done
+
+Activate the Thank You category and build the Pressed Note template (`thank-you.pressed-note` version 1) with a light Sunlit Sage and Cotton Linen stationery palette, an embossed botanical seal and pocket-envelope card-slide opening ritual, paginated cotton letter stationery, photo memories, optional music, and optional password protection, without questions or visitor replies.
+
+**Done when:** the Thank You category and Pressed Note template are active in the catalog, creators can edit and publish Pressed Note drafts with Words, Photos, and Music tabs (and published Analytics without Responses or inbox links), visitors can break the embossed seal by pointer or keyboard to slide open the gratitude card, and contract, API, and browser suites pass with zero Axe violations.
+
+- [x] Design the Pressed Note template (spec): `/architect Pressed Note template` · [0028](../specs/0028-pressed-note-template.md)
+- [x] Build it: `/develop Pressed Note template`
+  - [x] Slice 1: Add `pressedNoteTemplate` in `@letterly/templates`, activate `thank-you` in the catalog, update shared contracts, and extend contract and catalog tests. Covers AC-1 and AC-2.
+  - [x] Slice 2: Register `thank-you.pressed-note` version 1 across API draft, publish, publication, persistence, owner projection, and public projection adapters with explicit response suppression and unit coverage. Covers AC-3 and AC-4.
+  - [x] Slice 3: Build the `Pressed Note` renderer, seal-break opening hook, Sunlit Sage tones, preview, thumbnail, and web registrations. Covers AC-5 through AC-9.
+  - [x] Slice 4: Update browser catalog fixtures and verify unit, API, and Playwright browser coverage with Axe checks across cover, unfolded, locked, preview, and audio states. Covers AC-10.
+- [x] Verify it: `/check verify Pressed Note template` (desktop and mobile Playwright checks pass 105/105 with 1 intentional skip across `web-template-registration`, `editor-controls`, `workspace-navigation`, `landing-foundation`, and `public-journey-adapter`, with 0 Axe WCAG AA violations across cover, unfolded keepsake, opened sage report dialog, locked screen, opened preview, and expanded sage audio player)
+- [x] Test it: `/test Pressed Note template`
+- [x] Review it: `/check review Pressed Note template` (independent read only review recorded at [the 2026-12-06 findings report](../reviews/2026-12-06-feat-thank-you-pressed-note-template.md); major, minor, and nits resolved and re-verified)
+- [x] Document it: `/document Pressed Note template` (recorded in `CHANGELOG.md`)
+- [x] Sync it: `/sync` (updated template, pages API, and web template `AGENTS.md` context files)
+
+Spec [0028](../specs/0028-pressed-note-template.md)
+
+## Slice 17: Golden Tribute template
+
+### 28. Golden Tribute template, done
+
+Activate the Appreciation category and build the Golden Tribute template (`appreciation.golden-tribute` version 1) with a Gilded Amber and Warm Parchment bookplate stationery palette, an engraved brass bookmark clasp and clothbound dedication folio opening ritual, paginated ivory letter stationery, photo memories, optional music, and optional password protection, without questions or visitor replies.
+
+**Done when:** the Appreciation category and Golden Tribute template are active in the catalog, creators can edit and publish Golden Tribute drafts with Words, Photos, and Music tabs (and published Analytics without Responses or inbox links), visitors can unclasp the brass bookmark by pointer or keyboard to open the folio tribute, and contract, API, and browser suites pass with zero Axe violations.
+
+- [x] Design the Golden Tribute template (spec): `/architect Golden Tribute template` · [0029](../specs/0029-golden-tribute-template.md)
+- [x] Build it: `/develop Golden Tribute template`
+  - [x] Slice 1: Add `goldenTributeTemplate` in `@letterly/templates`, activate `appreciation` in the catalog, update shared contracts, and extend contract and catalog tests. Covers AC-1 and AC-2.
+  - [x] Slice 2: Register `appreciation.golden-tribute` version 1 across API draft, publish, publication, persistence, owner projection, and public projection adapters with explicit response suppression and unit coverage. Covers AC-3 and AC-4.
+  - [x] Slice 3: Build the `Golden Tribute` renderer, bookmark-clasp opening hook, Gilded Amber tones, category thumbnail, preview, thumbnail, and web registrations. Covers AC-5 through AC-9.
+  - [x] Slice 4: Update browser catalog fixtures and verify unit, API, and Playwright browser coverage with Axe checks across cover, unfolded, report dialog, locked, preview, and audio states. Covers AC-10.
+- [x] Verify it: `/check verify Golden Tribute template` (desktop and mobile Playwright checks pass 113/113 with 1 intentional skip across `web-template-registration`, `editor-controls`, `workspace-navigation`, `landing-foundation`, and `public-journey-adapter`, with 0 Axe WCAG AA violations across cover, unfolded folio, opened amber report dialog, locked screen, opened preview, and expanded amber audio player)
+- [x] Test it: `/test Golden Tribute template`
+- [x] Review it: `/check review Golden Tribute template` (independent read only review recorded at [the 2026-12-06 findings report](../reviews/2026-12-06-feat-appreciation-golden-tribute-template.md); minors and nit resolved and re-verified)
+- [x] Document it: `/document Golden Tribute template` (recorded in `CHANGELOG.md`)
+- [x] Sync it: `/sync` (updated template, pages API, and web template `AGENTS.md` context files)
+
+Spec [0029](../specs/0029-golden-tribute-template.md)
+
+## Slice 18: Workspace Favorites
+
+### 29. Workspace Favorites, done
+
+Replace the final `Coming soon` placeholder in the creator sidebar with per creator favorites covering both owned pages and active catalog templates, backed by two relational PostgreSQL tables, an isolated NestJS `FavoritesModule`, a shared `creatorId` scoped IDs cache, accessible star toggles across workspace cards and editor headers, and a two tab `/dashboard/favorites` workspace route.
+
+**Done when:** signed in creators can star and unstar their own pages and active catalog templates idempotently within bounded limits, `/dashboard/favorites` lists both in URL synced `Pages` and `Templates` tabs with live count badges and keyboard focus management, public `/api/v1/catalog` remains unpersonalized, and contract, API, OpenAPI, unit, and Playwright browser checks (including `ui-performance.spec.ts` budgets and 0 Axe WCAG AA violations) pass.
+
+- [x] Design Workspace Favorites (spec): `/architect Workspace Favorites` · [0030](../specs/0030-workspace-favorites/index.md)
+- [x] Build it: `/develop Workspace Favorites`
+  - [x] Slice 1: Add `CreatorFavoritePage` and `CreatorFavoriteTemplate` Prisma models, migration, cascade tests, and shared Zod contracts (`packages/contracts/src/favorites.ts` and `FAVORITES_LIMIT_REACHED`). Covers AC-1, AC-2, AC-4, and AC-5.
+  - [x] Slice 2: Build NestJS `FavoritesModule` (`/api/v1/favorites/*`), `favoritesWrites` rate limit policy, `no-store` middleware coverage, OpenAPI registration, and API unit and e2e tests. Covers AC-1 through AC-6.
+  - [x] Slice 3: Add web favorites transport, `creatorId` scoped TanStack Query hooks, `parseSafeReturnPath` allowlist, sidebar link activation, `/dashboard/favorites` tabbed screen, and `FavoriteToggleButton` across `PageSummaryCard`, `CatalogTemplateCard`, and editor headers. Covers AC-6 through AC-9.
+  - [x] Slice 4: Wire Playwright favorites fixtures and authenticated helper mocks, update `workspace-navigation.spec.ts`, add dedicated Favorites browser and accessibility tests, and verify full unit, API, OpenAPI, and `ui-performance.spec.ts` suites. Covers AC-10.
+- [x] Verify it: `/check verify Workspace Favorites` (live Neon PostgreSQL schema verified, live NestJS API and OpenAPI verified, `pnpm check:commit` and `pnpm test` pass across 5 workspaces, live Chromium UI flows pass with 0 Axe WCAG AA violations across desktop and mobile, and `pnpm --filter web test:e2e:fixtures` passes 407/407 with 3 intentional skips and 0 failures including `ui-performance.spec.ts` CSS budgets)
+- [x] Test it: `/test Workspace Favorites`
+- [x] Review it (fresh model): `/check review Workspace Favorites` (independent read only review recorded at [the 2026-12-08 findings report](../reviews/2026-12-08-feat-workspace-favorites.md); majors, minors, and nits resolved and re-verified)
+- [x] Document it: `/document Workspace Favorites` (recorded in `CHANGELOG.md`)
+- [x] Sync it: `/sync` (created API and web favorites `AGENTS.md` context files and updated root, HTTP, catalog, pages, contracts, and database `AGENTS.md` files)
+
+Spec [0030](../specs/0030-workspace-favorites/index.md) · code in `packages/database/prisma/schema.prisma`, `packages/contracts/src/favorites.ts`, `apps/api/src/modules/favorites/`, `apps/web/src/features/favorites/`, `apps/web/src/app/dashboard/favorites/`
+
 ## Deferred
 
 The following remain outside the first release:
 
-1. Birthday and Anniversary categories.
+1. Additional occasion categories beyond the six active catalog categories (Birthday, Anniversary, Monthsary, Thank You, and Appreciation were activated in Features 23 and 25 through 28).
 2. Additional confession templates.
 3. Payments, subscriptions, page credits, and paid feature gates.
 4. Custom domains.

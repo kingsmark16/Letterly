@@ -238,6 +238,10 @@ resource api 'Microsoft.App/containerApps@2024-03-01' = {
                 name: 'SENTRY_ENVIRONMENT'
                 value: environmentName
               }
+              {
+                name: 'CONTAINER_APP_NAME'
+                value: apiName
+              }
             ],
             runtimeEnvironmentEntries,
             runtimeSecretEnvironmentEntries

@@ -31,7 +31,7 @@ const syntheticCategory = {
   key: "fixture-growth",
   name: "Growth fixtures",
   description: "An isolated browser fixture category.",
-  displayOrder: 3,
+  displayOrder: 7,
 };
 const fixtureCategories = [...catalogCategories, syntheticCategory];
 
@@ -313,6 +313,77 @@ const server = createServer((request, response) => {
     },
     [`/api/v1/admin/appeals/${operationsAppeal.id}`]: operationsAppeal,
   };
+  if (request.method === "GET" && url.pathname === "/api/v1/favorites/ids") {
+    response.writeHead(200, {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+    });
+    response.end(JSON.stringify({ pageIds: [], templateIds: [] }));
+    return;
+  }
+  if (
+    request.method === "GET" &&
+    (url.pathname === "/api/v1/favorites/pages" ||
+      url.pathname === "/api/v1/favorites/templates")
+  ) {
+    response.writeHead(200, {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+    });
+    response.end(JSON.stringify({ items: [], nextCursor: null }));
+    return;
+  }
+  if (
+    request.method === "PUT" &&
+    url.pathname.startsWith("/api/v1/favorites/pages/")
+  ) {
+    const pageId = decodeURIComponent(
+      url.pathname.slice("/api/v1/favorites/pages/".length),
+    );
+    response.writeHead(200, {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+    });
+    response.end(
+      JSON.stringify({
+        favorited: true,
+        pageId,
+        favoritedAt: "2026-12-08T07:00:00.000Z",
+      }),
+    );
+    return;
+  }
+  if (
+    request.method === "PUT" &&
+    url.pathname.startsWith("/api/v1/favorites/templates/")
+  ) {
+    const templateId = decodeURIComponent(
+      url.pathname.slice("/api/v1/favorites/templates/".length),
+    );
+    response.writeHead(200, {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+    });
+    response.end(
+      JSON.stringify({
+        favorited: true,
+        templateId,
+        favoritedAt: "2026-12-08T07:00:00.000Z",
+      }),
+    );
+    return;
+  }
+  if (
+    request.method === "DELETE" &&
+    (url.pathname.startsWith("/api/v1/favorites/pages/") ||
+      url.pathname.startsWith("/api/v1/favorites/templates/"))
+  ) {
+    response.writeHead(204, {
+      "Cache-Control": "no-store",
+    });
+    response.end();
+    return;
+  }
   if (request.method === "GET" && Object.hasOwn(operations, url.pathname)) {
     response.writeHead(200, {
       "Content-Type": "application/json",

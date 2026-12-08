@@ -5,6 +5,7 @@ type MusicIconName =
   | "heart"
   | "trash"
   | "volume"
+  | "volumeMuted"
   | "back"
   | "forward"
   | "arrow";
@@ -71,6 +72,11 @@ export function MusicIcon({
       {name === "volume" ? (
         <>
           <path d="m11 4-6 5H2v6h3l6 5ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+        </>
+      ) : null}
+      {name === "volumeMuted" ? (
+        <>
+          <path d="m11 4-6 5H2v6h3l6 5ZM22 9l-6 6m0-6 6 6" />
         </>
       ) : null}
       {name === "back" ? (

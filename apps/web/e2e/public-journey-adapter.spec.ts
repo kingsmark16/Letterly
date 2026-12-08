@@ -229,6 +229,56 @@ test("registered public templates stay readable and keyboard usable on mobile wi
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+
+  await page.goto("/p/fixture-monthsary");
+  const openMonthsary = page.getByRole("button", {
+    name: "Turn the calendar page and open your monthsary letter",
+    exact: true,
+  });
+  await expect(openMonthsary).toBeVisible();
+  await openMonthsary.focus();
+  await expect(openMonthsary).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Happy Monthsary, Monthsary Reader",
+      exact: true,
+    }),
+  ).toBeFocused();
+  await expect(
+    page.getByText("Dear Monthsary Reader,", { exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+
+  await page.goto("/p/fixture-thank-you");
+  const openThankYou = page.getByRole("button", {
+    name: "Break the seal and open your thank you note",
+    exact: true,
+  });
+  await expect(openThankYou).toBeVisible();
+  await openThankYou.focus();
+  await expect(openThankYou).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Thank You, Grateful Reader",
+      exact: true,
+    }),
+  ).toBeFocused();
+  await expect(
+    page.getByText("Dear Grateful Reader,", { exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
 });
 
 test("public template routes load only their registered renderer bundle", async ({
@@ -278,6 +328,9 @@ test("public template routes load only their registered renderer bundle", async 
       ),
       includesSecretLetter: source.includes("Open your letter"),
       includesChooseYourHeart: source.includes("Return to letter"),
+      includesMonthByMonth: source.includes("Turn the calendar page"),
+      includesPressedNote: source.includes("Break the seal & open"),
+      includesGoldenTribute: source.includes("Unclasp & open folio"),
     };
     await context.close();
     return bundle;
@@ -291,16 +344,51 @@ test("public template routes load only their registered renderer bundle", async 
     "/p/fixture-heart-disabled",
     "Continue to Questions",
   );
+  const monthByMonth = await inspectRoute(
+    "/p/fixture-monthsary",
+    "Turn the calendar page and open your monthsary letter",
+  );
+  const pressedNote = await inspectRoute(
+    "/p/fixture-thank-you",
+    "Break the seal and open your thank you note",
+  );
+
+  const goldenTribute = await inspectRoute(
+    "/p/fixture-appreciation",
+    "Unclasp the brass bookmark and open your appreciation folio",
+  );
 
   console.info(
     JSON.stringify({
       event: "public-template-bundle-measurement",
       secretLetter,
       chooseYourHeart,
+      monthByMonth,
+      pressedNote,
+      goldenTribute,
     }),
   );
   expect(secretLetter.includesSecretLetter).toBe(true);
   expect(secretLetter.includesChooseYourHeart).toBe(false);
+  expect(secretLetter.includesMonthByMonth).toBe(false);
+  expect(secretLetter.includesPressedNote).toBe(false);
+  expect(secretLetter.includesGoldenTribute).toBe(false);
   expect(chooseYourHeart.includesChooseYourHeart).toBe(true);
   expect(chooseYourHeart.includesSecretLetter).toBe(false);
+  expect(chooseYourHeart.includesMonthByMonth).toBe(false);
+  expect(chooseYourHeart.includesPressedNote).toBe(false);
+  expect(chooseYourHeart.includesGoldenTribute).toBe(false);
+  expect(monthByMonth.includesMonthByMonth).toBe(true);
+  expect(monthByMonth.includesChooseYourHeart).toBe(false);
+  expect(monthByMonth.includesPressedNote).toBe(false);
+  expect(monthByMonth.includesGoldenTribute).toBe(false);
+  expect(pressedNote.includesPressedNote).toBe(true);
+  expect(pressedNote.includesChooseYourHeart).toBe(false);
+  expect(pressedNote.includesMonthByMonth).toBe(false);
+  expect(pressedNote.includesGoldenTribute).toBe(false);
+  expect(goldenTribute.includesGoldenTribute).toBe(true);
+  expect(goldenTribute.includesSecretLetter).toBe(false);
+  expect(goldenTribute.includesPressedNote).toBe(false);
+  expect(goldenTribute.includesChooseYourHeart).toBe(false);
+  expect(goldenTribute.includesMonthByMonth).toBe(false);
 });

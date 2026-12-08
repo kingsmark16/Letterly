@@ -80,6 +80,8 @@ export function SecretLetterAudioPlayer({
   compact = false,
   fillWorkspace = false,
   romantic = false,
+  tone = "default",
+  toneClassName,
   formatLabel,
 }: {
   src?: string;
@@ -92,6 +94,8 @@ export function SecretLetterAudioPlayer({
   compact?: boolean;
   fillWorkspace?: boolean;
   romantic?: boolean;
+  tone?: "default" | "moonlit" | "eucalyptus" | "sage" | "amber";
+  toneClassName?: string;
   formatLabel?: string;
 }): React.JSX.Element {
   const hasTrack = Boolean(src?.trim() || youtubeVideoId?.trim());
@@ -140,6 +144,7 @@ export function SecretLetterAudioPlayer({
       ref={youtubeDisclosureRef}
       id={youtubeDisclosureId}
       className={styles.youtubeDisclosure}
+      data-ap-part="disclosure"
       role="note"
     >
       This linked song loads a hidden YouTube player and may contact YouTube
@@ -697,6 +702,7 @@ export function SecretLetterAudioPlayer({
   const compactPlayButton = (
     <button
       className={styles.compactButton}
+      data-ap-part="compact-button"
       type="button"
       onClick={openPlayer}
       aria-describedby={youtubeVideoId ? youtubeDisclosureId : undefined}
@@ -712,12 +718,13 @@ export function SecretLetterAudioPlayer({
   );
   const playbackErrorNotice = playbackError ? (
     <div className={styles.errorBlock}>
-      <p className={styles.error} role="alert">
+      <p className={styles.error} data-ap-part="error" role="alert">
         {playbackError}
       </p>
       {youtubeVideoId ? (
         <a
           className={styles.errorRecoveryLink}
+          data-ap-part="error-link"
           href={`https://www.youtube.com/watch?v=${youtubeVideoId}`}
           target="_blank"
           rel="noreferrer noopener"
@@ -778,7 +785,9 @@ export function SecretLetterAudioPlayer({
   return (
     <section
       ref={playerRef}
-      className={`${expanded ? styles.player : styles.compactPlayer}${expanded && fillWorkspace ? ` ${styles.workspacePlayer}` : ""}${romantic ? ` ${styles.romanticPlayer}` : ""}`}
+      data-tone={tone !== "default" ? tone : undefined}
+      data-ap-root={expanded ? "player" : "compact"}
+      className={`${expanded ? styles.player : styles.compactPlayer}${expanded && fillWorkspace ? ` ${styles.workspacePlayer}` : ""}${romantic ? ` ${styles.romanticPlayer}` : ""}${toneClassName ? ` ${toneClassName}` : ""}`}
       aria-label={`Audio player: ${displayTitle}`}
     >
       {src ? (
@@ -845,6 +854,7 @@ export function SecretLetterAudioPlayer({
                 key={`${piece.kind}-${index}`}
                 className={`${styles.confettiPiece} ${CONFETTI_KIND_CLASS[piece.kind]}`}
                 data-confetti-piece
+                data-ap-part={`confetti-${piece.kind}`}
                 style={
                   {
                     "--piece-left": `${piece.left}%`,
@@ -856,19 +866,23 @@ export function SecretLetterAudioPlayer({
           </div>
 
           <div className={styles.heading}>
-            <span className={styles.note} aria-hidden="true">
+            <span className={styles.note} data-audio-note aria-hidden="true">
               {romantic ? <MusicIcon name="note" /> : null}
             </span>
             {romantic ? (
               <div className={styles.trackDetails}>
-                <span className={styles.title}>{displayTitle}</span>
+                <span className={styles.title} data-ap-part="title">
+                  {displayTitle}
+                </span>
                 <span className={styles.trackMetadata}>
                   {formatLabel}
                   {duration > 0 ? ` · ${formatTime(duration)}` : ""}
                 </span>
               </div>
             ) : (
-              <span className={styles.title}>{displayTitle}</span>
+              <span className={styles.title} data-ap-part="title">
+                {displayTitle}
+              </span>
             )}
             {romantic ? (
               <MusicIcon name="heart" className={styles.trackHeart} />
@@ -895,10 +909,15 @@ export function SecretLetterAudioPlayer({
                 <path d="M-20 150C80 150 100 245 200 245S320 55 420 55 540 245 640 245 740 150 820 150" />
               </svg>
             ) : null}
-            <div ref={discRef} className={styles.disc} aria-hidden="true">
+            <div
+              ref={discRef}
+              className={styles.disc}
+              data-ap-part="disc"
+              aria-hidden="true"
+            >
               <span className={styles.discShine} />
-              <span className={styles.discMarker} />
-              <span className={styles.discLabel}>
+              <span className={styles.discMarker} data-ap-part="disc-marker" />
+              <span className={styles.discLabel} data-ap-part="disc-label">
                 {romantic ? <MusicIcon name="heart" /> : null}
               </span>
             </div>
@@ -925,6 +944,7 @@ export function SecretLetterAudioPlayer({
                 aria-label="Song progress"
                 aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
                 className={`${styles.progress}${romantic ? ` ${styles.progressOverlay}` : ""}`}
+                data-ap-part="progress"
                 style={
                   {
                     "--progress-position": `${progressRatio * 100}%`,
@@ -961,6 +981,7 @@ export function SecretLetterAudioPlayer({
               ) : null}
               <button
                 className={styles.playButton}
+                data-ap-part="play-button"
                 type="button"
                 onClick={() => void togglePlayback()}
                 aria-describedby={
@@ -1008,6 +1029,7 @@ export function SecretLetterAudioPlayer({
 
               <button
                 className={styles.muteButton}
+                data-ap-part="mute-button"
                 type="button"
                 onClick={toggleMute}
                 aria-pressed={muted}
@@ -1015,20 +1037,20 @@ export function SecretLetterAudioPlayer({
                 title={muted ? "Unmute song" : "Mute song"}
                 disabled={!hasTrack}
               >
-                {romantic ? (
-                  <MusicIcon name="volume" />
-                ) : (
-                  <span className={styles.muteIcon} aria-hidden="true" />
-                )}
+                <MusicIcon name={muted ? "volumeMuted" : "volume"} />
               </button>
 
-              <span className={styles.time}>
+              <span className={styles.time} data-ap-part="time">
                 {formatTime(currentTime)} / {formatTime(duration)}
               </span>
             </div>
           </div>
           {noTrackMessage ? (
-            <p className={styles.emptyTrack} role="status">
+            <p
+              className={styles.emptyTrack}
+              data-ap-part="empty-track"
+              role="status"
+            >
               {noTrackMessage}
             </p>
           ) : null}

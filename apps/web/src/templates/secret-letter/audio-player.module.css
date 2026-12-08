@@ -533,10 +533,14 @@
 
 .muteButton {
   display: inline-flex;
-  min-height: 34px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  padding: 7px 10px;
+  padding: 0;
   border: 1px solid rgba(190, 7, 55, 0.2);
   border-radius: 999px;
   color: var(--red-deep, #be0737);
@@ -550,6 +554,17 @@
     background-color 180ms ease,
     border-color 180ms ease,
     transform 140ms ease;
+}
+
+.muteButton svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.muteButton[aria-pressed="true"] {
+  border-color: rgba(190, 7, 55, 0.56);
+  background: rgba(190, 7, 55, 0.12);
 }
 
 .muteButton:hover {
@@ -624,10 +639,6 @@
 
 .muteButton:active {
   transform: translateY(0) scale(0.98);
-}
-
-.muteIcon {
-  display: none;
 }
 
 .error {
@@ -725,10 +736,6 @@
   }
 
   .playButton {
-    padding-inline: 12px;
-  }
-
-  .muteButton {
     padding-inline: 12px;
   }
 

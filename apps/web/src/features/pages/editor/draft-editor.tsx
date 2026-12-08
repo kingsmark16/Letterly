@@ -48,6 +48,42 @@ const editors = {
       ),
     ),
   },
+  "anniversary.anniversary-keepsake": {
+    registryKey: "anniversary.anniversary-keepsake",
+    version: 1,
+    implementation: dynamic(() =>
+      import("./secret-letter-draft-editor").then(
+        (module) => module.SecretLetterDraftEditor,
+      ),
+    ),
+  },
+  "monthsary.month-by-month": {
+    registryKey: "monthsary.month-by-month",
+    version: 1,
+    implementation: dynamic(() =>
+      import("./secret-letter-draft-editor").then(
+        (module) => module.SecretLetterDraftEditor,
+      ),
+    ),
+  },
+  "thank-you.pressed-note": {
+    registryKey: "thank-you.pressed-note",
+    version: 1,
+    implementation: dynamic(() =>
+      import("./secret-letter-draft-editor").then(
+        (module) => module.SecretLetterDraftEditor,
+      ),
+    ),
+  },
+  "appreciation.golden-tribute": {
+    registryKey: "appreciation.golden-tribute",
+    version: 1,
+    implementation: dynamic(() =>
+      import("./secret-letter-draft-editor").then(
+        (module) => module.SecretLetterDraftEditor,
+      ),
+    ),
+  },
 } satisfies Record<
   WebTemplateId,
   WebTemplateImplementation<ComponentType<PageEditorProps>>

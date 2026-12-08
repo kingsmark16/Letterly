@@ -49,7 +49,15 @@ export function TemplatePreviewContent({
               ? styles.journeyPreviewScroll
               : registration?.templateKey === "birthday-wish"
                 ? styles.birthdayPreviewScroll
-                : ""
+                : registration?.templateKey === "anniversary-keepsake"
+                  ? styles.anniversaryPreviewScroll
+                  : registration?.templateKey === "month-by-month"
+                    ? styles.monthsaryPreviewScroll
+                    : registration?.templateKey === "pressed-note"
+                      ? styles.thankYouPreviewScroll
+                      : registration?.templateKey === "golden-tribute"
+                        ? styles.appreciationPreviewScroll
+                        : ""
           }`}
           role="region"
           aria-label={registration?.previewLabel ?? "Template sample preview"}
@@ -62,7 +70,15 @@ export function TemplatePreviewContent({
                   ? styles.journeyPreview
                   : registration.templateKey === "birthday-wish"
                     ? styles.birthdayPreview
-                    : undefined
+                    : registration.templateKey === "anniversary-keepsake"
+                      ? styles.anniversaryPreview
+                      : registration.templateKey === "month-by-month"
+                        ? styles.monthsaryPreview
+                        : registration.templateKey === "pressed-note"
+                          ? styles.thankYouPreview
+                          : registration.templateKey === "golden-tribute"
+                            ? styles.appreciationPreview
+                            : undefined
               }
             >
               <RegisteredTemplatePreview

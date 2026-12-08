@@ -6,6 +6,7 @@ import {
 } from "@/features/catalog/server/catalog";
 import type { TemplateCatalogPage } from "@letterly/contracts/catalog";
 import { CatalogTemplateCard } from "@/features/catalog/components/catalog-template-card";
+import { FavoriteSurfaceErrorProvider } from "@/features/favorites/components/favorite-surface-error-provider";
 import { WorkspaceFrame } from "@/features/pages/dashboard/dashboard-shell";
 import {
   CategoryFilterRail,
@@ -31,8 +32,6 @@ type TemplatesPageProps = {
 };
 
 const plannedCategoryFilters = [
-  { key: "anniversary", name: "Anniversary", icon: "anniversary" },
-  { key: "thank-you", name: "Thank You", icon: "thank-you" },
   { key: "just-because", name: "Just Because", icon: "just-because" },
 ] as const satisfies ReadonlyArray<{
   key: string;
@@ -44,7 +43,9 @@ function categoryIconName(categoryKey: string): CategoryIconName {
   if (categoryKey === "confession") return "confession";
   if (categoryKey === "birthday") return "birthday";
   if (categoryKey === "anniversary") return "anniversary";
+  if (categoryKey === "monthsary") return "monthsary";
   if (categoryKey === "thank-you") return "thank-you";
+  if (categoryKey === "appreciation") return "appreciation";
   if (categoryKey === "just-because") return "just-because";
   return "all";
 }
@@ -206,21 +207,23 @@ export default async function TemplatesPage({
                     </Link>
                   </div>
                 ) : (
-                  <div
-                    className={styles.templateGrid}
-                    data-template-count={visibleTemplates.length}
-                  >
-                    {visibleTemplates.map((template) => (
-                      <CatalogTemplateCard
-                        categoryName={
-                          categoryByKey.get(template.categoryKey)?.name ??
-                          template.categoryKey
-                        }
-                        key={template.id}
-                        template={template}
-                      />
-                    ))}
-                  </div>
+                  <FavoriteSurfaceErrorProvider bannerClassName="mb-4">
+                    <div
+                      className={styles.templateGrid}
+                      data-template-count={visibleTemplates.length}
+                    >
+                      {visibleTemplates.map((template) => (
+                        <CatalogTemplateCard
+                          categoryName={
+                            categoryByKey.get(template.categoryKey)?.name ??
+                            template.categoryKey
+                          }
+                          key={template.id}
+                          template={template}
+                        />
+                      ))}
+                    </div>
+                  </FavoriteSurfaceErrorProvider>
                 )}
                 {visibleTemplates.length > 0 &&
                 (page?.previousCursor || page?.nextCursor) ? (

@@ -408,6 +408,27 @@ jobs:
           exit 1
         shell: bash
 
+      - name: Sync staging template catalog
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$DATABASE_URL_UNPOOLED" ]]; then
+            echo "Set the staging environment's DATABASE_URL_UNPOOLED secret before syncing the catalog." >&2
+            exit 1
+          fi
+          case "$API_BASE_URL" in
+            https://*) ;;
+            *) echo "API_BASE_URL must be an HTTPS origin." >&2; exit 1 ;;
+          esac
+          pnpm --filter @letterly/database generate
+          pnpm --filter @letterly/database seed
+          curl --fail --silent --show-error --retry 3 --retry-connrefused --retry-delay 2 --max-time 15 --output /dev/null "$API_BASE_URL/api/v1/catalog/overview"
+          echo "Staging template catalog is synced."
+        shell: bash
+
       - name: Link the staging Vercel project
         working-directory: apps/web
         env:
@@ -635,6 +656,27 @@ jobs:
           done
           echo "Production API did not become ready within 10 minutes." >&2
           exit 1
+        shell: bash
+
+      - name: Sync production template catalog
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$DATABASE_URL_UNPOOLED" ]]; then
+            echo "Set the production environment's DATABASE_URL_UNPOOLED secret before syncing the catalog." >&2
+            exit 1
+          fi
+          case "$API_BASE_URL" in
+            https://*) ;;
+            *) echo "API_BASE_URL must be an HTTPS origin." >&2; exit 1 ;;
+          esac
+          pnpm --filter @letterly/database generate
+          pnpm --filter @letterly/database seed
+          curl --fail --silent --show-error --retry 3 --retry-connrefused --retry-delay 2 --max-time 15 --output /dev/null "$API_BASE_URL/api/v1/catalog/overview"
+          echo "Production template catalog is synced."
         shell: bash
 
       - name: Link the production Vercel project

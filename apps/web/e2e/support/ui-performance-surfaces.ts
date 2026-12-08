@@ -86,6 +86,9 @@ export const uiPerformanceSurfaces: readonly PerformanceSurface[] = [
       await page.route("**/api/v1/pages?*", (route) =>
         route.fulfill({ json: { items: [], nextCursor: null } }),
       );
+      await page.route("**/api/v1/favorites/ids", (route) =>
+        route.fulfill({ json: { pageIds: [], templateIds: [] } }),
+      );
     },
     exercise: async (page) => {
       await expect(

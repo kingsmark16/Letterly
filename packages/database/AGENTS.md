@@ -43,5 +43,6 @@ pnpm --filter @letterly/database test
 - `Page.currentAudioId` is the single attached ready track; the schema and repository transactions must preserve page ownership and cleanup eligibility during audio replacement and removal.
 - Permanent deletion adds nullable `deletionRequestedAt` barriers on `User` and `Page`, `DeletionJob` and retained receipt/proof tables, media processing attempt metadata, and `PageUploadGrant` with additive nullable `creatorId`. Enforce `PageUploadGrant.creatorId NOT NULL` only through the separate SQL scripts in `packages/database/prisma/operations/` after release reconciliation.
 - `DailyAdminMetrics` and `AnalyticsCoverage` capture events via `VOLATILE` database triggers using `clock_timestamp()`. All `User`, `Page`, and `PageVisit` write transactions must run under PostgreSQL `READ COMMITTED`, and auth deletion barrier triggers reject writes against users under a creator deletion barrier.
+- `CreatorFavoritePage` and `CreatorFavoriteTemplate` store per creator bookmarks with `@db.Uuid` primary and target keys, `TIMESTAMP(3)` `createdAt`, unique `(creatorId, targetId)` constraints, descending `(creatorId, createdAt DESC, id DESC)` keyset indexes, and `ON DELETE CASCADE` on `User`, `Page`, and `Template` (verified by `src/favorites-schema.test.ts`).
 
 _Drafted by /sync from the introducing change, worth a quick human pass._

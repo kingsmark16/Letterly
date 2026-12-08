@@ -18,6 +18,30 @@ const BirthdayWishRenderer = dynamic(() =>
   ),
 );
 
+const AnniversaryKeepsakeRenderer = dynamic(() =>
+  import("../../../templates/anniversary-keepsake/renderer").then(
+    (module) => module.AnniversaryKeepsakeRenderer,
+  ),
+);
+
+const MonthByMonthRenderer = dynamic(() =>
+  import("../../../templates/month-by-month/renderer").then(
+    (module) => module.MonthByMonthRenderer,
+  ),
+);
+
+const GoldenTributeRenderer = dynamic(() =>
+  import("../../../templates/golden-tribute/renderer").then(
+    (module) => module.GoldenTributeRenderer,
+  ),
+);
+
+const PressedNoteRenderer = dynamic(() =>
+  import("../../../templates/pressed-note/renderer").then(
+    (module) => module.PressedNoteRenderer,
+  ),
+);
+
 type LockedLetterProps = {
   slug: string;
   recipientName?: string;
@@ -32,7 +56,15 @@ export function LockedLetter({
   const LockedRenderer =
     templateKey === "birthday-wish"
       ? BirthdayWishRenderer
-      : SecretLetterRenderer;
+      : templateKey === "anniversary-keepsake"
+        ? AnniversaryKeepsakeRenderer
+        : templateKey === "month-by-month"
+          ? MonthByMonthRenderer
+          : templateKey === "pressed-note"
+            ? PressedNoteRenderer
+            : templateKey === "golden-tribute"
+              ? GoldenTributeRenderer
+              : SecretLetterRenderer;
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -49,7 +81,11 @@ export function LockedLetter({
       setPassword("");
       setPending(false);
       router.replace(
-        templateKey === "birthday-wish"
+        templateKey === "birthday-wish" ||
+          templateKey === "anniversary-keepsake" ||
+          templateKey === "month-by-month" ||
+          templateKey === "pressed-note" ||
+          templateKey === "golden-tribute"
           ? `/p/${encodeURIComponent(slug)}`
           : `/p/${encodeURIComponent(slug)}?opening=1#letter-content`,
         {

@@ -1,7 +1,11 @@
 import {
+  anniversaryKeepsakeTemplate,
   birthdayWishTemplate,
   chooseYourHeartTemplate,
   chooseYourHeartDefaultGraph,
+  goldenTributeTemplate,
+  monthByMonthTemplate,
+  pressedNoteTemplate,
   secretLetterTemplate,
   templateRegistry,
 } from '@letterly/templates';
@@ -72,10 +76,78 @@ const birthdayWish = {
   },
 } satisfies PublicProjectionContext;
 
+const anniversaryKeepsake = {
+  canonicalUrl: 'https://letterly.example/p/anniversary-keepsake',
+  template: {
+    registryKey: 'anniversary.anniversary-keepsake',
+    key: 'anniversary-keepsake',
+    version: 1,
+  },
+  page: {
+    displaySlug: 'anniversary-keepsake',
+    canonicalSlug: 'anniversary-keepsake',
+    template: { key: 'anniversary-keepsake' as const, version: 1 },
+    recipientName: 'Juliet',
+    mainMessage: 'Happy anniversary keepsake.',
+  },
+} satisfies PublicProjectionContext;
+
+const monthByMonth = {
+  canonicalUrl: 'https://letterly.example/p/month-by-month',
+  template: {
+    registryKey: 'monthsary.month-by-month',
+    key: 'month-by-month',
+    version: 1,
+  },
+  page: {
+    displaySlug: 'month-by-month',
+    canonicalSlug: 'month-by-month',
+    template: { key: 'month-by-month' as const, version: 1 },
+    recipientName: 'Juliet',
+    mainMessage: 'Happy monthsary keepsake.',
+  },
+} satisfies PublicProjectionContext;
+
+const pressedNote = {
+  canonicalUrl: 'https://letterly.example/p/pressed-note',
+  template: {
+    registryKey: 'thank-you.pressed-note',
+    key: 'pressed-note',
+    version: 1,
+  },
+  page: {
+    displaySlug: 'pressed-note',
+    canonicalSlug: 'pressed-note',
+    template: { key: 'pressed-note' as const, version: 1 },
+    recipientName: 'Juliet',
+    mainMessage: 'Thank you for everything you do.',
+  },
+} satisfies PublicProjectionContext;
+
+const goldenTribute = {
+  canonicalUrl: 'https://letterly.example/p/golden-tribute',
+  template: {
+    registryKey: 'appreciation.golden-tribute',
+    key: 'golden-tribute',
+    version: 1,
+  },
+  page: {
+    displaySlug: 'golden-tribute',
+    canonicalSlug: 'golden-tribute',
+    template: { key: 'golden-tribute' as const, version: 1 },
+    recipientName: 'Juliet',
+    mainMessage: 'You mean more to everyone here than you realize.',
+  },
+} satisfies PublicProjectionContext;
+
 const publicTransportContexts = {
   [secretLetterTemplate.registryKey]: letter,
   [chooseYourHeartTemplate.registryKey]: journey,
   [birthdayWishTemplate.registryKey]: birthdayWish,
+  [anniversaryKeepsakeTemplate.registryKey]: anniversaryKeepsake,
+  [monthByMonthTemplate.registryKey]: monthByMonth,
+  [pressedNoteTemplate.registryKey]: pressedNote,
+  [goldenTributeTemplate.registryKey]: goldenTribute,
 } satisfies Record<RegisteredTemplateKey, PublicProjectionContext>;
 
 type PublicProjectionResult = ReturnType<PublicProjectionAdapter['project']>;
@@ -209,6 +281,86 @@ describe('public transport projection adapters', () => {
   it.each([letter, journey])('rejects the other template body', (context) => {
     const other = context === letter ? journey : letter;
     expect(() => project({ ...context, page: other.page })).toThrow();
+  });
+
+  it('forces response disabled for Anniversary Keepsake even if input carries enabled response', () => {
+    expect(
+      project({
+        ...anniversaryKeepsake,
+        page: {
+          ...anniversaryKeepsake.page,
+          response: {
+            enabled: true,
+            requiredAnswers: false,
+            visitorMessageEnabled: true,
+            visitorMessagePrompt: 'Private message',
+            visitorMessagePrivacyText: 'Only the page creator can read this',
+            visitorMessageMaxLength: 2000,
+            textAnswerMaxLength: 2000,
+          },
+        },
+      }),
+    ).toHaveProperty('response', { enabled: false });
+  });
+
+  it('forces response disabled for Month by Month even if input carries enabled response', () => {
+    expect(
+      project({
+        ...monthByMonth,
+        page: {
+          ...monthByMonth.page,
+          response: {
+            enabled: true,
+            requiredAnswers: false,
+            visitorMessageEnabled: true,
+            visitorMessagePrompt: 'Private message',
+            visitorMessagePrivacyText: 'Only the page creator can read this',
+            visitorMessageMaxLength: 2000,
+            textAnswerMaxLength: 2000,
+          },
+        },
+      }),
+    ).toHaveProperty('response', { enabled: false });
+  });
+
+  it('forces response disabled for Pressed Note even if input carries enabled response', () => {
+    expect(
+      project({
+        ...pressedNote,
+        page: {
+          ...pressedNote.page,
+          response: {
+            enabled: true,
+            requiredAnswers: false,
+            visitorMessageEnabled: true,
+            visitorMessagePrompt: 'Private message',
+            visitorMessagePrivacyText: 'Only the page creator can read this',
+            visitorMessageMaxLength: 2000,
+            textAnswerMaxLength: 2000,
+          },
+        },
+      }),
+    ).toHaveProperty('response', { enabled: false });
+  });
+
+  it('forces response disabled for Golden Tribute even if input carries enabled response', () => {
+    expect(
+      project({
+        ...goldenTribute,
+        page: {
+          ...goldenTribute.page,
+          response: {
+            enabled: true,
+            requiredAnswers: false,
+            visitorMessageEnabled: true,
+            visitorMessagePrompt: 'Private message',
+            visitorMessagePrivacyText: 'Only the page creator can read this',
+            visitorMessageMaxLength: 2000,
+            textAnswerMaxLength: 2000,
+          },
+        },
+      }),
+    ).toHaveProperty('response', { enabled: false });
   });
 
   it('rejects malformed legacy content instead of bypassing validation', () => {

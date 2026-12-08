@@ -16,12 +16,17 @@ param webOrigin string
 @description('Public Linux/amd64 GHCR API image pinned by digest.')
 param image string
 
-@description('Non-secret API settings, such as R2 endpoint, bucket, sender, and support URL.')
+@description('Optional Express managed environment name. Defaults to cae-letterly-staging-<suffix>.')
+param managedEnvironmentName string = ''
+
+@description('Non-secret API settings, such as R2 endpoint, bucket, and support URL.')
 param runtimeEnvironment object = {}
 
 var resourceSuffix = uniqueString(subscription().id, resourceGroup().id)
 var workspaceName = 'law-letterly-staging-${resourceSuffix}'
-var managedEnvironmentName = 'cae-letterly-staging-${resourceSuffix}'
+var resolvedManagedEnvironmentName = empty(managedEnvironmentName)
+  ? 'cae-letterly-staging-${resourceSuffix}'
+  : managedEnvironmentName
 var apiName = 'letterly-api-staging'
 var githubIdentityName = 'uai-letterly-staging-github'
 var runtimeEnvironmentEntries = [
@@ -51,7 +56,7 @@ resource logWorkspace 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
 }
 
 resource managedEnvironment 'Microsoft.App/managedEnvironments@2026-07-01' = {
-  name: managedEnvironmentName
+  name: resolvedManagedEnvironmentName
   location: location
   tags: {
     application: 'letterly'

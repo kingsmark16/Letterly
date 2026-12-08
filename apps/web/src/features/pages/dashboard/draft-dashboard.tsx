@@ -12,6 +12,12 @@ import {
   type WebApiError,
 } from "../../../lib/api/errors";
 import { pageKeys } from "../api/query-keys";
+import {
+  FavoriteErrorBanner,
+  type FavoriteSurfaceError,
+} from "../../favorites/components/favorite-error-banner";
+import { FavoriteToggleButton } from "../../favorites/components/favorite-toggle-button";
+import { formatRelativeDate } from "./format-relative-date";
 import { getPageSummaryTitle, PageSummaryCard } from "./page-summary-card";
 import styles from "./page-workspace.module.css";
 
@@ -33,50 +39,6 @@ const pageStatusLabels: Record<PageSummary["status"], string> = {
   ARCHIVED: "Archived",
 };
 
-const relativeTimeFormatter = new Intl.RelativeTimeFormat("en", {
-  numeric: "always",
-});
-
-function formatRelativeDate(value: string, now: number): string {
-  const timestamp = new Date(value).getTime();
-
-  if (!Number.isFinite(timestamp)) {
-    return "Unknown date";
-  }
-
-  const elapsedSeconds = Math.max(0, Math.floor((now - timestamp) / 1_000));
-
-  if (elapsedSeconds < 1) {
-    return "just now";
-  }
-
-  if (elapsedSeconds < 60) {
-    return relativeTimeFormatter.format(-elapsedSeconds, "second");
-  }
-
-  const elapsedMinutes = Math.floor(elapsedSeconds / 60);
-  if (elapsedMinutes < 60) {
-    return relativeTimeFormatter.format(-elapsedMinutes, "minute");
-  }
-
-  const elapsedHours = Math.floor(elapsedMinutes / 60);
-  if (elapsedHours < 24) {
-    return relativeTimeFormatter.format(-elapsedHours, "hour");
-  }
-
-  const elapsedDays = Math.floor(elapsedHours / 24);
-  if (elapsedDays < 30) {
-    return relativeTimeFormatter.format(-elapsedDays, "day");
-  }
-
-  const elapsedMonths = Math.floor(elapsedDays / 30);
-  if (elapsedMonths < 12) {
-    return relativeTimeFormatter.format(-elapsedMonths, "month");
-  }
-
-  return relativeTimeFormatter.format(-Math.floor(elapsedMonths / 12), "year");
-}
-
 export function DraftDashboard({
   initialStatus = "ALL",
 }: { initialStatus?: StatusFilter } = {}): React.JSX.Element {
@@ -86,6 +48,8 @@ export function DraftDashboard({
   const previousCreatorId = useRef<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>(initialStatus);
   const [currentTime, setCurrentTime] = useState(() => Date.now());
+  const [favoriteError, setFavoriteError] =
+    useState<FavoriteSurfaceError | null>(null);
 
   const pagesQuery = useInfiniteQuery({
     queryKey: [...pageKeys.list(creatorId ?? "anonymous"), statusFilter],
@@ -197,6 +161,12 @@ export function DraftDashboard({
             </Link>
           </div>
 
+          <FavoriteErrorBanner
+            className="mx-[var(--spacing-5)] mb-4"
+            surfaceError={favoriteError}
+            onDismiss={() => setFavoriteError(null)}
+          />
+
           {pagesQuery.isPending ? (
             <LoadingState
               variant="section"
@@ -257,6 +227,18 @@ export function DraftDashboard({
                         <time dateTime={item.updatedAt}>
                           {formatRelativeDate(item.updatedAt, currentTime)}
                         </time>
+                      }
+                      favoriteControl={
+                        <FavoriteToggleButton
+                          targetType="page"
+                          targetId={item.id}
+                          itemLabel={pageTitle}
+                          variant="overlay"
+                          onBeforeMutate={() => setFavoriteError(null)}
+                          onError={(error, _variables, retry) =>
+                            setFavoriteError({ error, retry })
+                          }
+                        />
                       }
                     />
                   );

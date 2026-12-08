@@ -33,10 +33,10 @@ test("canonical launch identities remain unchanged and resolve only pinned versi
     [
       ["confession", "ACTIVE"],
       ["birthday", "ACTIVE"],
-      ["anniversary", "INACTIVE"],
-      ["monthsary", "INACTIVE"],
-      ["thank-you", "INACTIVE"],
-      ["appreciation", "INACTIVE"],
+      ["anniversary", "ACTIVE"],
+      ["monthsary", "ACTIVE"],
+      ["thank-you", "ACTIVE"],
+      ["appreciation", "ACTIVE"],
     ],
   );
   assert.deepEqual(
@@ -45,6 +45,10 @@ test("canonical launch identities remain unchanged and resolve only pinned versi
       "confession.secret-letter",
       "confession.choose-your-heart",
       "birthday.birthday-wish",
+      "anniversary.anniversary-keepsake",
+      "monthsary.month-by-month",
+      "thank-you.pressed-note",
+      "appreciation.golden-tribute",
     ],
   );
   for (const { definition } of templateDefinitions) {

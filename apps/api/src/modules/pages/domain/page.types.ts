@@ -150,7 +150,13 @@ export interface PublicPageBase {
 export interface PublicSecretLetterPage extends PublicPageBase {
   template: {
     registryKey?: string;
-    key: 'secret-letter' | 'birthday-wish';
+    key:
+      | 'secret-letter'
+      | 'birthday-wish'
+      | 'anniversary-keepsake'
+      | 'month-by-month'
+      | 'pressed-note'
+      | 'golden-tribute';
     version: number;
   };
   title?: string;

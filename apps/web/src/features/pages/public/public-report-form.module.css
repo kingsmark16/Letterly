@@ -1,0 +1,291 @@
+.footer {
+  --prf-footer-border: color-mix(
+    in oklab,
+    var(--letterly-color-border) 70%,
+    transparent
+  );
+  --prf-brand-ink: var(--letterly-color-ink);
+  --prf-brand-hover: var(--letterly-color-wine);
+  --prf-slash: var(--letterly-color-border);
+  --prf-create-ink: var(--letterly-color-wine);
+  --prf-create-dec: var(--letterly-color-rose);
+  --prf-create-hover: var(--letterly-color-wine-hover);
+  --prf-create-hover-dec: var(--letterly-color-wine);
+  --prf-report-ink: var(--letterly-color-ink-muted);
+  --prf-report-dec: var(--letterly-color-border);
+  --prf-report-hover: var(--letterly-color-wine);
+  --prf-report-hover-dec: var(--letterly-color-wine);
+  --prf-footer-focus: var(--letterly-color-wine);
+
+  --prf-dialog-border: var(--letterly-color-border);
+  --prf-dialog-bg: var(--letterly-color-surface);
+  --prf-dialog-ink: var(--letterly-color-ink);
+  --prf-dialog-muted: var(--letterly-color-ink-muted);
+  --prf-dialog-accent: var(--letterly-color-wine);
+  --prf-dialog-focus: var(--letterly-color-wine);
+  --prf-close-border: var(--letterly-color-border);
+  --prf-close-bg: var(--letterly-color-surface-muted);
+  --prf-close-ink: var(--letterly-color-ink);
+  --prf-close-hover-border: var(--letterly-color-wine);
+  --prf-close-hover-ink: var(--letterly-color-wine);
+  --prf-option-border: var(--letterly-color-border);
+  --prf-option-bg: var(--letterly-color-surface-muted);
+  --prf-option-hover-border: var(--letterly-color-wine);
+  --prf-textarea-bg: var(--letterly-color-surface-muted);
+  --prf-textarea-focus-border: var(--letterly-color-wine);
+  --prf-textarea-ring: var(--letterly-color-rose);
+  --prf-error-ink: var(--letterly-color-wine);
+  --prf-error-weight: 400;
+  --prf-submit-bg: var(--letterly-color-wine);
+  --prf-submit-ink: var(--letterly-color-surface);
+  --prf-submit-hover-bg: var(--letterly-color-wine-hover);
+
+  border-color: var(--prf-footer-border);
+}
+
+.footer[data-tone="moonlit"] {
+  --prf-footer-border: rgba(203, 213, 225, 0.25);
+  --prf-brand-ink: #f8fafc;
+  --prf-brand-hover: #bae6fd;
+  --prf-slash: rgba(148, 163, 184, 0.7);
+  --prf-create-ink: #bae6fd;
+  --prf-create-dec: rgba(125, 211, 252, 0.8);
+  --prf-create-hover: #ffffff;
+  --prf-create-hover-dec: #ffffff;
+  --prf-report-ink: #cbd5e1;
+  --prf-report-dec: rgba(148, 163, 184, 0.7);
+  --prf-report-hover: #bae6fd;
+  --prf-report-hover-dec: #bae6fd;
+  --prf-footer-focus: #7dd3fc;
+}
+
+.footer[data-tone="eucalyptus"] {
+  --prf-footer-border: rgba(153, 246, 228, 0.25);
+  --prf-brand-ink: #f0fdfa;
+  --prf-brand-hover: #99f6e4;
+  --prf-slash: rgba(153, 246, 228, 0.6);
+  --prf-create-ink: #99f6e4;
+  --prf-create-dec: rgba(94, 234, 212, 0.8);
+  --prf-create-hover: #ffffff;
+  --prf-create-hover-dec: #ffffff;
+  --prf-report-ink: #cbd5e1;
+  --prf-report-dec: rgba(153, 246, 228, 0.6);
+  --prf-report-hover: #99f6e4;
+  --prf-report-hover-dec: #99f6e4;
+  --prf-footer-focus: #5eead4;
+
+  --prf-dialog-border: #a7d1ca;
+  --prf-dialog-bg: #f7fbfa;
+  --prf-dialog-ink: #0b2220;
+  --prf-dialog-muted: #284b47;
+  --prf-dialog-accent: #115e59;
+  --prf-dialog-focus: #0f766e;
+  --prf-close-border: #a7d1ca;
+  --prf-close-bg: #ecf6f4;
+  --prf-close-ink: #0b2220;
+  --prf-close-hover-border: #0f766e;
+  --prf-close-hover-ink: #115e59;
+  --prf-option-border: #a7d1ca;
+  --prf-option-bg: #ecf6f4;
+  --prf-option-hover-border: #0f766e;
+  --prf-textarea-bg: #ecf6f4;
+  --prf-textarea-focus-border: #0f766e;
+  --prf-textarea-ring: #99f6e4;
+  --prf-error-ink: #0f4f4a;
+  --prf-error-weight: 600;
+  --prf-submit-bg: #0f4f4a;
+  --prf-submit-ink: #f0fdfa;
+  --prf-submit-hover-bg: #115e59;
+}
+
+.footer[data-tone="sage"] {
+  --prf-footer-border: #9bb3a4;
+  --prf-brand-ink: #192e25;
+  --prf-brand-hover: #2b5342;
+  --prf-slash: #6e8a7b;
+  --prf-create-ink: #2b5342;
+  --prf-create-dec: #58816c;
+  --prf-create-hover: #192e25;
+  --prf-create-hover-dec: #192e25;
+  --prf-report-ink: #3a5247;
+  --prf-report-dec: #9bb3a4;
+  --prf-report-hover: #192e25;
+  --prf-report-hover-dec: #2b5342;
+  --prf-footer-focus: #24503e;
+
+  --prf-dialog-border: #9bb3a4;
+  --prf-dialog-bg: #fdfcfa;
+  --prf-dialog-ink: #192e25;
+  --prf-dialog-muted: #3a5247;
+  --prf-dialog-accent: #2b5342;
+  --prf-dialog-focus: #24503e;
+  --prf-close-border: #9bb3a4;
+  --prf-close-bg: #ebf2ed;
+  --prf-close-ink: #192e25;
+  --prf-close-hover-border: #2b5342;
+  --prf-close-hover-ink: #2b5342;
+  --prf-option-border: #ced9d1;
+  --prf-option-bg: #ebf2ed;
+  --prf-option-hover-border: #2b5342;
+  --prf-textarea-bg: #f4f7f5;
+  --prf-textarea-focus-border: #2b5342;
+  --prf-textarea-ring: #ced9d1;
+  --prf-error-ink: #21392e;
+  --prf-error-weight: 600;
+  --prf-submit-bg: #21392e;
+  --prf-submit-ink: #faf8f4;
+  --prf-submit-hover-bg: #2b5342;
+}
+
+.footer[data-tone="amber"] {
+  --prf-footer-border: #bca06c;
+  --prf-brand-ink: #23170b;
+  --prf-brand-hover: #784b11;
+  --prf-slash: #a38458;
+  --prf-create-ink: #784b11;
+  --prf-create-dec: #b6802e;
+  --prf-create-hover: #23170b;
+  --prf-create-hover-dec: #23170b;
+  --prf-report-ink: #523b24;
+  --prf-report-dec: #bca06c;
+  --prf-report-hover: #23170b;
+  --prf-report-hover-dec: #784b11;
+  --prf-footer-focus: #6b410d;
+
+  --prf-dialog-border: #bca06c;
+  --prf-dialog-bg: #fffdfa;
+  --prf-dialog-ink: #23170b;
+  --prf-dialog-muted: #523b24;
+  --prf-dialog-accent: #784b11;
+  --prf-dialog-focus: #6b410d;
+  --prf-close-border: #bca06c;
+  --prf-close-bg: #f7eedb;
+  --prf-close-ink: #23170b;
+  --prf-close-hover-border: #784b11;
+  --prf-close-hover-ink: #784b11;
+  --prf-option-border: #dccaa8;
+  --prf-option-bg: #f7eedb;
+  --prf-option-hover-border: #784b11;
+  --prf-textarea-bg: #fbf7ef;
+  --prf-textarea-focus-border: #784b11;
+  --prf-textarea-ring: #dccaa8;
+  --prf-error-ink: #24180d;
+  --prf-error-weight: 600;
+  --prf-submit-bg: #24180d;
+  --prf-submit-ink: #fffdfa;
+  --prf-submit-hover-bg: #784b11;
+}
+
+.brandLink {
+  color: var(--prf-brand-ink);
+}
+
+.brandLink:hover {
+  color: var(--prf-brand-hover);
+}
+
+.slash {
+  color: var(--prf-slash);
+}
+
+.createLink {
+  color: var(--prf-create-ink);
+  text-decoration-color: var(--prf-create-dec);
+}
+
+.createLink:hover {
+  color: var(--prf-create-hover);
+  text-decoration-color: var(--prf-create-hover-dec);
+}
+
+.reportLink {
+  color: var(--prf-report-ink);
+  text-decoration-color: var(--prf-report-dec);
+}
+
+.reportLink:hover {
+  color: var(--prf-report-hover);
+  text-decoration-color: var(--prf-report-hover-dec);
+}
+
+.brandLink:focus-visible,
+.createLink:focus-visible,
+.reportLink:focus-visible {
+  outline: 2px solid var(--prf-footer-focus);
+  outline-offset: 2px;
+}
+
+.dialog {
+  border-color: var(--prf-dialog-border);
+  background: var(--prf-dialog-bg);
+  color: var(--prf-dialog-ink);
+}
+
+.kicker {
+  color: var(--prf-dialog-accent);
+}
+
+.mutedText {
+  color: var(--prf-dialog-muted);
+}
+
+.inkText {
+  color: var(--prf-dialog-ink);
+}
+
+.closeButton {
+  border-color: var(--prf-close-border);
+  background: var(--prf-close-bg);
+  color: var(--prf-close-ink);
+}
+
+.closeButton:hover {
+  border-color: var(--prf-close-hover-border);
+  color: var(--prf-close-hover-ink);
+}
+
+.option {
+  border-color: var(--prf-option-border);
+  background: var(--prf-option-bg);
+  color: var(--prf-dialog-ink);
+}
+
+.option:hover {
+  border-color: var(--prf-option-hover-border);
+}
+
+.radio {
+  accent-color: var(--prf-dialog-accent);
+}
+
+.textarea {
+  border-color: var(--prf-option-border);
+  background: var(--prf-textarea-bg);
+  color: var(--prf-dialog-ink);
+}
+
+.textarea:focus {
+  border-color: var(--prf-textarea-focus-border);
+  box-shadow: 0 0 0 2px var(--prf-textarea-ring);
+}
+
+.errorText {
+  color: var(--prf-error-ink);
+  font-weight: var(--prf-error-weight);
+}
+
+.submitButton {
+  background: var(--prf-submit-bg);
+  color: var(--prf-submit-ink);
+}
+
+.submitButton:hover {
+  background: var(--prf-submit-hover-bg);
+}
+
+.closeButton:focus-visible,
+.radio:focus-visible,
+.submitButton:focus-visible {
+  outline: 2px solid var(--prf-dialog-focus);
+  outline-offset: 2px;
+}

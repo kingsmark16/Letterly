@@ -241,6 +241,21 @@
   color: #881337;
   border: 1px solid rgba(244, 63, 94, 0.35);
 }
+.badgeMonthsary {
+  background: rgba(204, 251, 241, 0.95);
+  color: #115e59;
+  border: 1px solid rgba(45, 212, 191, 0.45);
+}
+.badgeThankYou {
+  background: rgba(235, 242, 237, 0.96);
+  color: #192e25;
+  border: 1px solid rgba(74, 107, 92, 0.38);
+}
+.badgeAppreciation {
+  background: rgba(247, 238, 219, 0.96);
+  color: #23170b;
+  border: 1px solid rgba(120, 75, 17, 0.4);
+}
 .badgeCelebration {
   background: rgba(220, 252, 231, 0.95);
   color: #14532d;

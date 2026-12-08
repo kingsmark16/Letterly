@@ -66,18 +66,45 @@ test("launch provisioning retains one active category and planned inactive categ
     })),
     [{ key: "birthday-wish", status: "ACTIVE", versions: [1] }],
   );
+  assert.equal(plan[2]?.category.key, "anniversary");
+  assert.equal(plan[2]?.category.status, "ACTIVE");
   assert.deepEqual(
-    plan.slice(2).map(({ category, templates }) => ({
-      key: category.key,
-      status: category.status,
-      templates,
+    plan[2]?.templates.map(({ key, status, versions }) => ({
+      key,
+      status,
+      versions: versions.map((entry) => entry.definition.version),
     })),
-    [
-      { key: "anniversary", status: "INACTIVE", templates: [] },
-      { key: "monthsary", status: "INACTIVE", templates: [] },
-      { key: "thank-you", status: "INACTIVE", templates: [] },
-      { key: "appreciation", status: "INACTIVE", templates: [] },
-    ],
+    [{ key: "anniversary-keepsake", status: "ACTIVE", versions: [1] }],
+  );
+  assert.equal(plan[3]?.category.key, "monthsary");
+  assert.equal(plan[3]?.category.status, "ACTIVE");
+  assert.deepEqual(
+    plan[3]?.templates.map(({ key, status, versions }) => ({
+      key,
+      status,
+      versions: versions.map((entry) => entry.definition.version),
+    })),
+    [{ key: "month-by-month", status: "ACTIVE", versions: [1] }],
+  );
+  assert.equal(plan[4]?.category.key, "thank-you");
+  assert.equal(plan[4]?.category.status, "ACTIVE");
+  assert.deepEqual(
+    plan[4]?.templates.map(({ key, status, versions }) => ({
+      key,
+      status,
+      versions: versions.map((entry) => entry.definition.version),
+    })),
+    [{ key: "pressed-note", status: "ACTIVE", versions: [1] }],
+  );
+  assert.equal(plan[5]?.category.key, "appreciation");
+  assert.equal(plan[5]?.category.status, "ACTIVE");
+  assert.deepEqual(
+    plan[5]?.templates.map(({ key, status, versions }) => ({
+      key,
+      status,
+      versions: versions.map((entry) => entry.definition.version),
+    })),
+    [{ key: "golden-tribute", status: "ACTIVE", versions: [1] }],
   );
 });
 

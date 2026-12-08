@@ -114,10 +114,12 @@ MCP servers: neon (connected), Better Auth (connected), GitHub (connected throug
 - [apps/api/src/modules/auth/AGENTS.md](apps/api/src/modules/auth/AGENTS.md): Better Auth provider and route context
 - [apps/api/src/modules/admin/AGENTS.md](apps/api/src/modules/admin/AGENTS.md): administrator bootstrap, moderation, appeals, and audit API context
 - [apps/api/src/modules/catalog/AGENTS.md](apps/api/src/modules/catalog/AGENTS.md): public category and trusted template registry catalog context
+- [apps/api/src/modules/favorites/AGENTS.md](apps/api/src/modules/favorites/AGENTS.md): authenticated per creator favorites module, cap serialization, and active template predicates
 - [apps/api/src/modules/pages/AGENTS.md](apps/api/src/modules/pages/AGENTS.md): Page lifecycle, owner operations, and public projection context
 - [apps/web/AGENTS.md](apps/web/AGENTS.md): Next.js web application context
 - [apps/web/src/features/landing/AGENTS.md](apps/web/src/features/landing/AGENTS.md): server landing composition, section ownership, and preserved feature cascade
 - [apps/web/src/features/catalog/AGENTS.md](apps/web/src/features/catalog/AGENTS.md): catalog browsing, template card presentation, preview dialogs, and draft creation
+- [apps/web/src/features/favorites/AGENTS.md](apps/web/src/features/favorites/AGENTS.md): creator favorites transport, optimistic caches, star toggles, and `/dashboard/favorites` workspace
 - [apps/web/src/lib/api/AGENTS.md](apps/web/src/lib/api/AGENTS.md): browser transport, safe errors, response parsing, and cancellation
 - [apps/web/src/features/legal/AGENTS.md](apps/web/src/features/legal/AGENTS.md): reusable privacy and terms documents, server composition, and shared policy styles
 - [apps/web/src/features/auth/AGENTS.md](apps/web/src/features/auth/AGENTS.md): Google and Facebook sign in UI context

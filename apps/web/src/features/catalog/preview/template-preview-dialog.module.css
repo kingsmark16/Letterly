@@ -96,6 +96,58 @@
   min-height: 100%;
 }
 
+.anniversaryPreviewScroll {
+  overflow: auto;
+  background: #070b1a;
+  border-color: rgba(186, 230, 253, 0.35);
+}
+
+.anniversaryPreview {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 100%;
+}
+
+.monthsaryPreviewScroll {
+  overflow: auto;
+  background: #051312;
+  border-color: rgba(153, 246, 228, 0.35);
+}
+
+.monthsaryPreview {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 100%;
+}
+
+.thankYouPreviewScroll {
+  overflow: auto;
+  background: #f7f4ee;
+  border-color: #9bb3a4;
+}
+
+.thankYouPreview {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 100%;
+}
+
+.appreciationPreviewScroll {
+  overflow: auto;
+  background: #faf6ee;
+  border-color: #bca06c;
+}
+
+.appreciationPreview {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 100%;
+}
+
 .previewPaper {
   display: grid;
   place-items: center;

@@ -1,9 +1,25 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  anniversaryKeepsakeContentSchema,
+  anniversaryKeepsakeTemplate,
+} from "@letterly/templates/anniversary-keepsake";
+import {
   birthdayWishContentSchema,
   birthdayWishTemplate,
 } from "@letterly/templates/birthday-wish";
+import {
+  monthByMonthContentSchema,
+  monthByMonthTemplate,
+} from "@letterly/templates/month-by-month";
+import {
+  pressedNoteContentSchema,
+  pressedNoteTemplate,
+} from "@letterly/templates/pressed-note";
+import {
+  goldenTributeContentSchema,
+  goldenTributeTemplate,
+} from "@letterly/templates/golden-tribute";
 import {
   chooseYourHeartDefaultGraph,
   chooseYourHeartTemplate,
@@ -117,6 +133,80 @@ const templateContractFixtures = {
     },
     longPayload: {
       schema: birthdayWishContentSchema,
+      valid: maximumLetterContent,
+      invalid: overLimitLetterContent,
+    },
+  },
+  [anniversaryKeepsakeTemplate.registryKey]: {
+    definition: anniversaryKeepsakeTemplate,
+    optionalContent: {
+      recipientName: "Ari",
+      mainMessage:
+        "Happy anniversary keepsake with no optional title or sign off.",
+      sections: [],
+    },
+    unsupportedContent: null,
+    unsupportedSettings: {
+      ...anniversaryKeepsakeTemplate.defaultSettings,
+      autoPlayMusic: "sometimes",
+    },
+    longPayload: {
+      schema: anniversaryKeepsakeContentSchema,
+      valid: maximumLetterContent,
+      invalid: overLimitLetterContent,
+    },
+  },
+  [monthByMonthTemplate.registryKey]: {
+    definition: monthByMonthTemplate,
+    optionalContent: {
+      recipientName: "Ari",
+      mainMessage: "Happy monthsary note with no optional title or sign off.",
+      sections: [],
+    },
+    unsupportedContent: null,
+    unsupportedSettings: {
+      ...monthByMonthTemplate.defaultSettings,
+      autoPlayMusic: "sometimes",
+    },
+    longPayload: {
+      schema: monthByMonthContentSchema,
+      valid: maximumLetterContent,
+      invalid: overLimitLetterContent,
+    },
+  },
+  [pressedNoteTemplate.registryKey]: {
+    definition: pressedNoteTemplate,
+    optionalContent: {
+      recipientName: "Ari",
+      mainMessage: "A thank you note with no optional title or sign off.",
+      sections: [],
+    },
+    unsupportedContent: null,
+    unsupportedSettings: {
+      ...pressedNoteTemplate.defaultSettings,
+      autoPlayMusic: "sometimes",
+    },
+    longPayload: {
+      schema: pressedNoteContentSchema,
+      valid: maximumLetterContent,
+      invalid: overLimitLetterContent,
+    },
+  },
+  [goldenTributeTemplate.registryKey]: {
+    definition: goldenTributeTemplate,
+    optionalContent: {
+      recipientName: "Ari",
+      mainMessage:
+        "An appreciation tribute with no optional title or sign off.",
+      sections: [],
+    },
+    unsupportedContent: null,
+    unsupportedSettings: {
+      ...goldenTributeTemplate.defaultSettings,
+      autoPlayMusic: "sometimes",
+    },
+    longPayload: {
+      schema: goldenTributeContentSchema,
       valid: maximumLetterContent,
       invalid: overLimitLetterContent,
     },

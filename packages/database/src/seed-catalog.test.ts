@@ -109,10 +109,10 @@ test("catalog seed preserves launch templates and planned category statuses", as
     })),
     [
       { key: "birthday", name: "Birthday", status: "ACTIVE" },
-      { key: "anniversary", name: "Anniversary", status: "INACTIVE" },
-      { key: "monthsary", name: "Monthsary", status: "INACTIVE" },
-      { key: "thank-you", name: "Thank You", status: "INACTIVE" },
-      { key: "appreciation", name: "Appreciation", status: "INACTIVE" },
+      { key: "anniversary", name: "Anniversary", status: "ACTIVE" },
+      { key: "monthsary", name: "Monthsary", status: "ACTIVE" },
+      { key: "thank-you", name: "Thank You", status: "ACTIVE" },
+      { key: "appreciation", name: "Appreciation", status: "ACTIVE" },
     ],
   );
   assert.deepEqual(
@@ -123,6 +123,30 @@ test("catalog seed preserves launch templates and planned category statuses", as
         categoryId_key: { categoryId: "category-id", key: "choose-your-heart" },
       },
       { categoryId_key: { categoryId: "category-id", key: "birthday-wish" } },
+      {
+        categoryId_key: {
+          categoryId: "category-id",
+          key: "anniversary-keepsake",
+        },
+      },
+      {
+        categoryId_key: {
+          categoryId: "category-id",
+          key: "month-by-month",
+        },
+      },
+      {
+        categoryId_key: {
+          categoryId: "category-id",
+          key: "pressed-note",
+        },
+      },
+      {
+        categoryId_key: {
+          categoryId: "category-id",
+          key: "golden-tribute",
+        },
+      },
     ],
   );
   assert.deepEqual(
@@ -144,6 +168,34 @@ test("catalog seed preserves launch templates and planned category statuses", as
         name: "Birthday Wish",
         description:
           "A warm birthday keepsake card with a candle wish ritual, photo memories, and music.",
+        displayOrder: 1,
+        status: "ACTIVE",
+      },
+      {
+        name: "Anniversary Keepsake",
+        description:
+          "A moonlit indigo keepsake card with a silk ribbon untie ritual, photo memories, and music.",
+        displayOrder: 1,
+        status: "ACTIVE",
+      },
+      {
+        name: "Month by Month",
+        description:
+          "A frosted eucalyptus keepsake card with a calendar page turn ritual, photo memories, and music.",
+        displayOrder: 1,
+        status: "ACTIVE",
+      },
+      {
+        name: "Pressed Note",
+        description:
+          "A sunlit sage stationery keepsake with a botanical wax seal opening ritual, photo memories, and music.",
+        displayOrder: 1,
+        status: "ACTIVE",
+      },
+      {
+        name: "Golden Tribute",
+        description:
+          "A gilded amber dedication folio with a brass bookmark clasp ritual, photo memories, and music.",
         displayOrder: 1,
         status: "ACTIVE",
       },
@@ -186,6 +238,50 @@ test("catalog seed preserves launch templates and planned category statuses", as
         templateId: "template-3",
         version: 1,
         registryKey: "birthday.birthday-wish",
+        status: "ACTIVE",
+      },
+      select: { id: true, registryKey: true, version: true, templateId: true },
+    },
+    {
+      where: { templateId_version: { templateId: "template-4", version: 1 } },
+      update: {},
+      create: {
+        templateId: "template-4",
+        version: 1,
+        registryKey: "anniversary.anniversary-keepsake",
+        status: "ACTIVE",
+      },
+      select: { id: true, registryKey: true, version: true, templateId: true },
+    },
+    {
+      where: { templateId_version: { templateId: "template-5", version: 1 } },
+      update: {},
+      create: {
+        templateId: "template-5",
+        version: 1,
+        registryKey: "monthsary.month-by-month",
+        status: "ACTIVE",
+      },
+      select: { id: true, registryKey: true, version: true, templateId: true },
+    },
+    {
+      where: { templateId_version: { templateId: "template-6", version: 1 } },
+      update: {},
+      create: {
+        templateId: "template-6",
+        version: 1,
+        registryKey: "thank-you.pressed-note",
+        status: "ACTIVE",
+      },
+      select: { id: true, registryKey: true, version: true, templateId: true },
+    },
+    {
+      where: { templateId_version: { templateId: "template-7", version: 1 } },
+      update: {},
+      create: {
+        templateId: "template-7",
+        version: 1,
+        registryKey: "appreciation.golden-tribute",
         status: "ACTIVE",
       },
       select: { id: true, registryKey: true, version: true, templateId: true },

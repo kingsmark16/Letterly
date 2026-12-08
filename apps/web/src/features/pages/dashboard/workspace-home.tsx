@@ -36,14 +36,28 @@ const homeCategories: HomeCategory[] = [
     thumbnail: categoryThumbnails.anniversary,
     title: "Anniversary",
     description: "Celebrate love and milestones.",
-    isAvailable: false,
+    isAvailable: true,
+  },
+  {
+    key: "monthsary",
+    thumbnail: categoryThumbnails.monthsary,
+    title: "Monthsary",
+    description: "Mark every month side by side.",
+    isAvailable: true,
   },
   {
     key: "thank-you",
     thumbnail: categoryThumbnails["thank-you"],
     title: "Thank You",
-    description: "Put your gratitude into words.",
-    isAvailable: false,
+    description: "Send gratitude that stays.",
+    isAvailable: true,
+  },
+  {
+    key: "appreciation",
+    thumbnail: categoryThumbnails.appreciation,
+    title: "Appreciation",
+    description: "Honor who they are to you.",
+    isAvailable: true,
   },
 ];
 

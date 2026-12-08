@@ -122,4 +122,49 @@ describe('requestContextMiddleware', () => {
       expect(next).toHaveBeenCalledWith();
     },
   );
+
+  it.each([
+    '/api/v1/favorites',
+    '/api/v1/favorites/ids',
+    '/API/v1/favorites/ids',
+    '/api/v1/favorites/pages',
+    '/Api/V1/Favorites/Pages/11111111-1111-4111-8111-111111111111',
+    '/api/v1/favorites/templates',
+    '/api/v1/favorites/pages/11111111-1111-4111-8111-111111111111',
+  ])(
+    'AC-2 keeps favorites route %s uncacheable before auth guards run',
+    (path) => {
+      const request = { path } as RequestWithContext;
+      const response = createResponse();
+      const next = jest.fn();
+
+      requestContextMiddleware(request, response as unknown as Response, next);
+
+      expect(response.setHeader).toHaveBeenCalledWith(
+        'Cache-Control',
+        'no-store',
+      );
+      expect(response.setHeader).toHaveBeenCalledWith(
+        'X-Request-ID',
+        request.requestId,
+      );
+      expect(next).toHaveBeenCalledWith();
+    },
+  );
+
+  it('AC-6 leaves public catalog routes free of forced no-store headers', () => {
+    const request = {
+      path: '/api/v1/catalog/templates',
+    } as RequestWithContext;
+    const response = createResponse();
+    const next = jest.fn();
+
+    requestContextMiddleware(request, response as unknown as Response, next);
+
+    expect(response.setHeader).not.toHaveBeenCalledWith(
+      'Cache-Control',
+      'no-store',
+    );
+    expect(next).toHaveBeenCalledWith();
+  });
 });

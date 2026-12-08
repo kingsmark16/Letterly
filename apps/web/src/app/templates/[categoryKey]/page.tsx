@@ -7,6 +7,7 @@ import {
   getTemplateCatalogPage,
 } from "@/features/catalog/server/catalog";
 import { CatalogTemplateCard } from "@/features/catalog/components/catalog-template-card";
+import { FavoriteSurfaceErrorProvider } from "@/features/favorites/components/favorite-surface-error-provider";
 import { WorkspaceFrame } from "@/features/pages/dashboard/dashboard-shell";
 import type { TemplateCatalogPage } from "@letterly/contracts/catalog";
 import styles from "../page.module.css";
@@ -174,18 +175,20 @@ export default async function TemplateCategoryPage({
               <h2 className="sr-only" id="template-list-title">
                 {categoryName} designs
               </h2>
-              <div
-                className={styles.templateGrid}
-                data-template-count={visibleTemplates.length}
-              >
-                {visibleTemplates.map((template) => (
-                  <CatalogTemplateCard
-                    categoryName={category?.name ?? categoryName}
-                    key={template.id}
-                    template={template}
-                  />
-                ))}
-              </div>
+              <FavoriteSurfaceErrorProvider bannerClassName="mb-4">
+                <div
+                  className={styles.templateGrid}
+                  data-template-count={visibleTemplates.length}
+                >
+                  {visibleTemplates.map((template) => (
+                    <CatalogTemplateCard
+                      categoryName={category?.name ?? categoryName}
+                      key={template.id}
+                      template={template}
+                    />
+                  ))}
+                </div>
+              </FavoriteSurfaceErrorProvider>
               {page?.previousCursor || page?.nextCursor ? (
                 <nav
                   aria-label="Template page navigation"

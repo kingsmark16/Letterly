@@ -1,5 +1,31 @@
-import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
 import { templateCatalogPageResponseSchema } from "@letterly/contracts/catalog";
+
+async function waitForSettledPreviewReveal(
+  page: Page,
+  sheetSelector: string,
+): Promise<void> {
+  await expect(
+    page.locator('[data-opened="true"][data-revealed="true"]'),
+  ).toHaveCount(1);
+  const sheet = page.locator(sheetSelector);
+  await sheet.scrollIntoViewIfNeeded();
+  await expect
+    .poll(async () =>
+      sheet.evaluate((element) => {
+        let current: HTMLElement | null = element as HTMLElement;
+        while (current) {
+          if (Number.parseFloat(getComputedStyle(current).opacity) < 0.99) {
+            return false;
+          }
+          current = current.parentElement;
+        }
+        return true;
+      }),
+    )
+    .toBe(true);
+}
 
 const templates = [
   {
@@ -22,6 +48,34 @@ const templates = [
     name: "Birthday Wish",
     id: "66666666-6666-4666-8666-666666666666",
     sample: "Blow out the candle",
+  },
+  {
+    category: "anniversary",
+    key: "anniversary-keepsake",
+    name: "Anniversary Keepsake",
+    id: "88888888-8888-4888-8888-888888888888",
+    sample: "Untie the ribbon",
+  },
+  {
+    category: "monthsary",
+    key: "month-by-month",
+    name: "Month by Month",
+    id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    sample: "Turn the calendar page",
+  },
+  {
+    category: "thank-you",
+    key: "pressed-note",
+    name: "Pressed Note",
+    id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+    sample: "Thank you for being here",
+  },
+  {
+    category: "appreciation",
+    key: "golden-tribute",
+    name: "Golden Tribute",
+    id: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+    sample: "How much you truly mean to us",
   },
 ];
 
@@ -479,4 +533,772 @@ test("public Birthday Wish candle ritual unfolds keepsake card and preserves loc
   expect(lockedHtml).not.toContain(
     "Wishing you the brightest birthday and a year full of joy.",
   );
+});
+
+test("public Anniversary Keepsake ribbon ritual unfolds keepsake card and preserves locked boundary", async ({
+  page,
+  request,
+}) => {
+  await page.route("**/p/*/visit**", (route) =>
+    route.fulfill({ json: { viewId: null } }),
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/p/fixture-anniversary");
+  await expect(page).toHaveTitle(/An Anniversary Keepsake on Letterly/);
+  await expect(page.locator('meta[name="letterly-template"]')).toHaveAttribute(
+    "content",
+    "anniversary-keepsake",
+  );
+  const ribbonButton = page.getByRole("button", {
+    name: "Untie the ribbon and open your anniversary keepsake",
+    exact: true,
+  });
+  await expect(ribbonButton).toBeVisible();
+  const ribbonBox = await ribbonButton.boundingBox();
+  expect(ribbonBox).not.toBeNull();
+  expect(ribbonBox!.width).toBeGreaterThanOrEqual(44);
+  expect(ribbonBox!.height).toBeGreaterThanOrEqual(44);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await ribbonButton.focus();
+  await page.keyboard.press("Enter");
+
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Happy Anniversary, Anniversary Reader",
+      exact: true,
+    }),
+  ).toBeFocused();
+  await expect(
+    page.getByText("Dear Anniversary Reader,", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByText(
+        "Thank you for every quiet evening and shared milestone together.",
+        { exact: false },
+      )
+      .first(),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  const retieButton = page.getByRole("button", {
+    name: "Re-tie ribbon",
+    exact: true,
+  });
+  await retieButton.click();
+  await expect(ribbonButton).toBeVisible();
+  await expect(ribbonButton).toBeFocused();
+
+  await page.goto("/p/fixture-anniversary-locked");
+  await expect(
+    page.getByText("This letter is protected.", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("[data-password-input]")).toBeFocused();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  const lockedHtml = await (
+    await request.get("/p/fixture-anniversary-locked")
+  ).text();
+  expect(lockedHtml).not.toContain(
+    "Thank you for every quiet evening and shared milestone together.",
+  );
+});
+
+test("public Month by Month calendar ritual unfolds keepsake card and preserves locked boundary", async ({
+  page,
+  request,
+}) => {
+  await page.route("**/p/*/visit**", (route) =>
+    route.fulfill({ json: { viewId: null } }),
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/p/fixture-monthsary");
+  await expect(page).toHaveTitle(/A Month by Month Keepsake on Letterly/);
+  await expect(page.locator('meta[name="letterly-template"]')).toHaveAttribute(
+    "content",
+    "month-by-month",
+  );
+  const calendarButton = page.getByRole("button", {
+    name: "Turn the calendar page and open your monthsary letter",
+    exact: true,
+  });
+  await expect(calendarButton).toBeVisible();
+  const calendarBox = await calendarButton.boundingBox();
+  expect(calendarBox).not.toBeNull();
+  expect(calendarBox!.width).toBeGreaterThanOrEqual(44);
+  expect(calendarBox!.height).toBeGreaterThanOrEqual(44);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await calendarButton.focus();
+  await page.keyboard.press("Enter");
+
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Happy Monthsary, Monthsary Reader",
+      exact: true,
+    }),
+  ).toBeFocused();
+  await expect(
+    page.getByText("Dear Monthsary Reader,", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByText(
+        "Thank you for turning every ordinary week into my favorite page.",
+        { exact: false },
+      )
+      .first(),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  const turnBackButton = page.getByRole("button", {
+    name: "Turn back calendar",
+    exact: true,
+  });
+  await turnBackButton.click();
+  await expect(calendarButton).toBeVisible();
+  await expect(calendarButton).toBeFocused();
+
+  await page.goto("/p/fixture-monthsary-locked");
+  await expect(
+    page.getByText("This letter is protected.", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("[data-password-input]")).toBeFocused();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  const lockedHtml = await (
+    await request.get("/p/fixture-monthsary-locked")
+  ).text();
+  expect(lockedHtml).not.toContain(
+    "Thank you for turning every ordinary week into my favorite page.",
+  );
+});
+
+test("Month by Month preview and rich public page cover motion, gallery, pagination, and eucalyptus audio", async ({
+  page,
+}) => {
+  await page.route("**/p/*/visit**", (route) =>
+    route.fulfill({ json: { viewId: null } }),
+  );
+  await page.route("https://www.youtube.com/iframe_api", (route) =>
+    route.abort(),
+  );
+  await page.route(
+    "**/p/fixture-monthsary-rich/media/40000000-0000-4000-8000-000000000301",
+    (route) => route.fulfill({ status: 503, body: "unavailable" }),
+  );
+  await page.route(
+    "**/p/fixture-monthsary-rich/media/40000000-0000-4000-8000-000000000302",
+    (route) =>
+      route.fulfill({
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480"><rect width="720" height="480" fill="#0f322e"/></svg>',
+      }),
+  );
+
+  // 1. Opened /preview/month-by-month must avoid nested <main> or duplicate <h1>
+  await page.goto("/preview/month-by-month");
+  const previewTurnButton = page.getByRole("button", {
+    name: "Turn the calendar page and open your monthsary letter",
+    exact: true,
+  });
+  await expect(previewTurnButton).toBeVisible();
+  await previewTurnButton.click();
+  await expect(page.getByText("Dear Nadia,", { exact: true })).toBeVisible();
+  await expect(page.locator("main")).toHaveCount(1);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await waitForSettledPreviewReveal(page, "[data-mbm-letter-sheet]");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  // 2. Default-motion rich public page: corner peel, gallery, pagination, cool eucalyptus audio
+  await page.goto("/p/fixture-monthsary-rich");
+  const cornerButton = page.getByRole("button", {
+    name: "Peel the curled calendar corner to open your monthsary letter",
+    exact: true,
+  });
+  await expect(cornerButton).toBeVisible();
+  await cornerButton.click();
+
+  await expect(
+    page.locator('[data-opened="true"][data-revealed="true"]'),
+  ).toHaveCount(1);
+
+  const memoryList = page.getByRole("list", { name: "Monthsary memories" });
+  await expect(memoryList).toBeVisible();
+  await expect(memoryList.getByText("FRAME 1", { exact: true })).toBeVisible();
+  await expect(memoryList.getByText("FRAME 2", { exact: true })).toBeVisible();
+  const availablePhoto = memoryList.getByRole("img", {
+    name: "Saved eucalyptus walk frame",
+  });
+  await availablePhoto.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      availablePhoto.evaluate((image: HTMLImageElement) => image.naturalWidth),
+    )
+    .toBeGreaterThan(0);
+  await expect(memoryList.getByRole("status")).toContainText(
+    "This image is unavailable right now.",
+  );
+
+  const pagination = page.getByRole("navigation", {
+    name: "Monthsary letter pages",
+  });
+  await pagination.scrollIntoViewIfNeeded();
+  await expect(pagination).toBeVisible();
+  await expect(pagination).toContainText(/Page 1 of/u);
+  await pagination
+    .getByRole("button", { name: "Go to next letter page" })
+    .click();
+  await expect(pagination).toContainText(/Page 2 of/u);
+
+  const audioPlayer = page.getByRole("region", {
+    name: "Audio player: Fixture Monthsary song",
+  });
+  await audioPlayer.scrollIntoViewIfNeeded();
+  await audioPlayer
+    .getByRole("button", { name: "Play Fixture Monthsary song on YouTube" })
+    .click();
+  await expect(audioPlayer).toHaveAttribute("data-tone", "eucalyptus");
+  const noteBadgeColors = await audioPlayer
+    .locator("[data-audio-note]")
+    .evaluate((el) => {
+      const style = window.getComputedStyle(el);
+      return {
+        color: style.color,
+        backgroundColor: style.backgroundColor,
+      };
+    });
+  expect(noteBadgeColors.backgroundColor).toBe("rgb(15, 118, 110)");
+  expect(noteBadgeColors.color).toBe("rgb(240, 253, 250)");
+  const progressBg = await audioPlayer
+    .getByRole("slider", { name: "Song progress" })
+    .evaluate((el) => window.getComputedStyle(el).backgroundImage);
+  expect(progressBg).not.toContain("229, 0, 61");
+
+  const muteButton = audioPlayer.getByRole("button", {
+    name: "Mute song",
+    exact: true,
+  });
+  await expect(muteButton).toBeVisible();
+  await expect(muteButton).toHaveAttribute("aria-pressed", "false");
+  await expect
+    .poll(async () => (await muteButton.boundingBox())?.width ?? 0)
+    .toBeGreaterThanOrEqual(44);
+  await expect
+    .poll(async () => (await muteButton.boundingBox())?.height ?? 0)
+    .toBeGreaterThanOrEqual(44);
+  const muteIconBox = await muteButton.locator("svg").boundingBox();
+  expect(muteIconBox).not.toBeNull();
+  expect(muteIconBox!.width).toBeGreaterThan(0);
+  expect(muteIconBox!.height).toBeGreaterThan(0);
+  await muteButton.click();
+  const unmuteButton = audioPlayer.getByRole("button", {
+    name: "Unmute song",
+    exact: true,
+  });
+  await expect(unmuteButton).toHaveAttribute("aria-pressed", "true");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test("public Pressed Note seal ritual unfolds keepsake card and preserves locked boundary", async ({
+  page,
+  request,
+}) => {
+  await page.route("**/p/*/visit**", (route) =>
+    route.fulfill({ json: { viewId: null } }),
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/p/fixture-thank-you");
+  await expect(page).toHaveTitle(/A Pressed Note on Letterly/);
+  await expect(page.locator('meta[name="letterly-template"]')).toHaveAttribute(
+    "content",
+    "pressed-note",
+  );
+  const openNoteButton = page.getByRole("button", {
+    name: "Break the seal and open your thank you note",
+    exact: true,
+  });
+  await expect(openNoteButton).toBeVisible();
+  const buttonBox = await openNoteButton.boundingBox();
+  expect(buttonBox).not.toBeNull();
+  expect(buttonBox!.width).toBeGreaterThanOrEqual(44);
+  expect(buttonBox!.height).toBeGreaterThanOrEqual(44);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await openNoteButton.focus();
+  await page.keyboard.press("Enter");
+
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Thank You, Grateful Reader",
+      exact: true,
+    }),
+  ).toBeFocused();
+  await expect(
+    page.getByText("Dear Grateful Reader,", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByText(
+        "Thank you for showing up with such steady kindness whenever it mattered most.",
+        { exact: false },
+      )
+      .first(),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  const noteCardTwo = page.getByRole("button", { name: /NOTE 2/u });
+  await expect(noteCardTwo).toHaveAttribute("aria-pressed", "false");
+  await noteCardTwo.click();
+  await expect(noteCardTwo).toHaveAttribute("aria-pressed", "true");
+
+  const pressLeafButton = page.getByRole("button", {
+    name: "Press a leaf on this note",
+    exact: true,
+  });
+  await expect(pressLeafButton).toHaveAttribute("aria-pressed", "false");
+  await pressLeafButton.click();
+  await expect(
+    page.getByRole("button", {
+      name: "Leaf pressed in thanks",
+      exact: true,
+    }),
+  ).toHaveAttribute("aria-pressed", "true");
+
+  const reportTrigger = page.getByRole("link", {
+    name: "Report this letter",
+    exact: true,
+  });
+  await reportTrigger.scrollIntoViewIfNeeded();
+  await reportTrigger.click();
+  const reportDialog = page.getByRole("dialog", { name: "Report this page" });
+  await expect(reportDialog).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await reportDialog
+    .getByRole("button", { name: "Close report dialog", exact: true })
+    .click();
+  await expect(reportDialog).toBeHidden();
+
+  const tuckBackButton = page.getByRole("button", {
+    name: "Tuck note back in",
+    exact: true,
+  });
+  await tuckBackButton.click();
+  await expect(openNoteButton).toBeVisible();
+  await expect(openNoteButton).toBeFocused();
+  await openNoteButton.click();
+  await expect(
+    page.getByText("Dear Grateful Reader,", { exact: true }),
+  ).toBeVisible();
+
+  await page.goto("/p/fixture-thank-you-locked");
+  await expect(
+    page.getByText("This letter is protected.", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("[data-password-input]")).toBeFocused();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  const lockedHtml = await (
+    await request.get("/p/fixture-thank-you-locked")
+  ).text();
+  expect(lockedHtml).not.toContain(
+    "Thank you for showing up with such steady kindness whenever it mattered most.",
+  );
+});
+
+test("Pressed Note preview and rich public page cover motion, gallery, pagination, and sage audio", async ({
+  page,
+}) => {
+  await page.route("**/p/*/visit**", (route) =>
+    route.fulfill({ json: { viewId: null } }),
+  );
+  await page.route("https://www.youtube.com/iframe_api", (route) =>
+    route.abort(),
+  );
+  await page.route(
+    "**/p/fixture-thank-you-rich/media/40000000-0000-4000-8000-000000000401",
+    (route) => route.fulfill({ status: 503, body: "unavailable" }),
+  );
+  await page.route(
+    "**/p/fixture-thank-you-rich/media/40000000-0000-4000-8000-000000000402",
+    (route) =>
+      route.fulfill({
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480"><rect width="720" height="480" fill="#ebf2ed"/></svg>',
+      }),
+  );
+
+  // 1. Opened /preview/pressed-note must avoid nested <main> or duplicate <h1>
+  await page.goto("/preview/pressed-note");
+  const previewOpenButton = page.getByRole("button", {
+    name: "Break the seal and open your thank you note",
+    exact: true,
+  });
+  await expect(previewOpenButton).toBeVisible();
+  await previewOpenButton.click();
+  await expect(page.getByText("Dear Hannah,", { exact: true })).toBeVisible();
+  await expect(page.locator("main")).toHaveCount(1);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await waitForSettledPreviewReveal(page, "[data-pn-letter-sheet]");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  // 2. Default-motion rich public page: embossed seal click, gallery, pagination, sage audio
+  await page.goto("/p/fixture-thank-you-rich");
+  const sealButton = page.getByRole("button", {
+    name: "Break the embossed botanical seal to open your thank you note",
+    exact: true,
+  });
+  await expect(sealButton).toBeVisible();
+  await sealButton.click();
+
+  await expect(
+    page.locator('[data-opened="true"][data-revealed="true"]'),
+  ).toHaveCount(1);
+
+  const memoryList = page.getByRole("list", { name: "Thank you memories" });
+  await expect(memoryList).toBeVisible();
+  await expect(memoryList.getByText("FRAME 1", { exact: true })).toBeVisible();
+  await expect(memoryList.getByText("FRAME 2", { exact: true })).toBeVisible();
+  const availablePhoto = memoryList.getByRole("img", {
+    name: "Saved sunlit sage walk frame",
+  });
+  await availablePhoto.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      availablePhoto.evaluate((image: HTMLImageElement) => image.naturalWidth),
+    )
+    .toBeGreaterThan(0);
+  await expect(memoryList.getByRole("status")).toContainText(
+    "This image is unavailable right now.",
+  );
+
+  const pagination = page.getByRole("navigation", {
+    name: "Thank you letter pages",
+  });
+  await pagination.scrollIntoViewIfNeeded();
+  await expect(pagination).toBeVisible();
+  await expect(pagination).toContainText(/Page 1 of/u);
+  await pagination
+    .getByRole("button", { name: "Go to next letter page" })
+    .click();
+  await expect(pagination).toContainText(/Page 2 of/u);
+
+  const audioPlayer = page.getByRole("region", {
+    name: "Audio player: Fixture Gratitude song",
+  });
+  await audioPlayer.scrollIntoViewIfNeeded();
+  await audioPlayer
+    .getByRole("button", { name: "Play Fixture Gratitude song on YouTube" })
+    .click();
+  await expect(audioPlayer).toHaveAttribute("data-tone", "sage");
+  const noteBadgeColors = await audioPlayer
+    .locator("[data-audio-note]")
+    .evaluate((el) => {
+      const style = window.getComputedStyle(el);
+      return {
+        color: style.color,
+        backgroundColor: style.backgroundColor,
+      };
+    });
+  expect(noteBadgeColors.backgroundColor).toBe("rgb(43, 83, 66)");
+  expect(noteBadgeColors.color).toBe("rgb(250, 248, 244)");
+  const progressBg = await audioPlayer
+    .getByRole("slider", { name: "Song progress" })
+    .evaluate((el) => window.getComputedStyle(el).backgroundImage);
+  expect(progressBg).not.toContain("229, 0, 61");
+
+  const muteButton = audioPlayer.getByRole("button", {
+    name: "Mute song",
+    exact: true,
+  });
+  await expect(muteButton).toBeVisible();
+  await expect(muteButton).toHaveAttribute("aria-pressed", "false");
+  await expect
+    .poll(async () => (await muteButton.boundingBox())?.width ?? 0)
+    .toBeGreaterThanOrEqual(44);
+  await expect
+    .poll(async () => (await muteButton.boundingBox())?.height ?? 0)
+    .toBeGreaterThanOrEqual(44);
+  const muteIconBox = await muteButton.locator("svg").boundingBox();
+  expect(muteIconBox).not.toBeNull();
+  expect(muteIconBox!.width).toBeGreaterThan(0);
+  expect(muteIconBox!.height).toBeGreaterThan(0);
+  await muteButton.click();
+  const unmuteButton = audioPlayer.getByRole("button", {
+    name: "Unmute song",
+    exact: true,
+  });
+  await expect(unmuteButton).toHaveAttribute("aria-pressed", "true");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test("public Golden Tribute clasp ritual unfolds keepsake card and preserves locked boundary", async ({
+  page,
+  request,
+}) => {
+  await page.route("**/p/*/visit**", (route) =>
+    route.fulfill({ json: { viewId: null } }),
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/p/fixture-appreciation");
+  await expect(page).toHaveTitle(/A Golden Tribute on Letterly/);
+  await expect(page.locator('meta[name="letterly-template"]')).toHaveAttribute(
+    "content",
+    "golden-tribute",
+  );
+  const openFolioButton = page.getByRole("button", {
+    name: "Unclasp the brass bookmark and open your appreciation folio",
+    exact: true,
+  });
+  await expect(openFolioButton).toBeVisible();
+  const buttonBox = await openFolioButton.boundingBox();
+  expect(buttonBox).not.toBeNull();
+  expect(buttonBox!.width).toBeGreaterThanOrEqual(44);
+  expect(buttonBox!.height).toBeGreaterThanOrEqual(44);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await openFolioButton.focus();
+  await page.keyboard.press("Enter");
+
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Appreciation for Valued Reader",
+      exact: true,
+    }),
+  ).toBeFocused();
+  await expect(
+    page.getByText("Dear Valued Reader,", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByText(
+        "You bring rare steadiness and warmth to everything you touch, and we are grateful for you.",
+        { exact: false },
+      )
+      .first(),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  const pillarTwo = page.getByRole("button", { name: /PILLAR 2/u });
+  await expect(pillarTwo).toHaveAttribute("aria-pressed", "false");
+  await pillarTwo.click();
+  await expect(pillarTwo).toHaveAttribute("aria-pressed", "true");
+
+  const bookmarkButton = page.getByRole("button", {
+    name: "Place a golden bookmark",
+    exact: true,
+  });
+  await expect(bookmarkButton).toHaveAttribute("aria-pressed", "false");
+  await bookmarkButton.click();
+  await expect(
+    page.getByRole("button", {
+      name: "Bookmarked in gold",
+      exact: true,
+    }),
+  ).toHaveAttribute("aria-pressed", "true");
+
+  const reportTrigger = page.getByRole("link", {
+    name: "Report this letter",
+    exact: true,
+  });
+  await reportTrigger.scrollIntoViewIfNeeded();
+  await reportTrigger.click();
+  const reportDialog = page.getByRole("dialog", { name: "Report this page" });
+  await expect(reportDialog).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await reportDialog
+    .getByRole("button", { name: "Close report dialog", exact: true })
+    .click();
+  await expect(reportDialog).toBeHidden();
+
+  const closeFolioButton = page.getByRole("button", {
+    name: "Close folio cover",
+    exact: true,
+  });
+  await closeFolioButton.click();
+  await expect(openFolioButton).toBeVisible();
+  await expect(openFolioButton).toBeFocused();
+  await openFolioButton.click();
+  await expect(
+    page.getByText("Dear Valued Reader,", { exact: true }),
+  ).toBeVisible();
+
+  await page.goto("/p/fixture-appreciation-locked");
+  await expect(
+    page.getByText("This letter is protected.", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("[data-password-input]")).toBeFocused();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  const lockedHtml = await (
+    await request.get("/p/fixture-appreciation-locked")
+  ).text();
+  expect(lockedHtml).not.toContain(
+    "You bring rare steadiness and warmth to everything you touch, and we are grateful for you.",
+  );
+});
+
+test("Golden Tribute preview and rich public page cover motion, gallery, pagination, and amber audio", async ({
+  page,
+}) => {
+  await page.route("**/p/*/visit**", (route) =>
+    route.fulfill({ json: { viewId: null } }),
+  );
+  await page.route("https://www.youtube.com/iframe_api", (route) =>
+    route.abort(),
+  );
+  await page.route(
+    "**/p/fixture-appreciation-rich/media/40000000-0000-4000-8000-000000000501",
+    (route) => route.fulfill({ status: 503, body: "unavailable" }),
+  );
+  await page.route(
+    "**/p/fixture-appreciation-rich/media/40000000-0000-4000-8000-000000000502",
+    (route) =>
+      route.fulfill({
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480"><rect width="720" height="480" fill="#f7eedb"/></svg>',
+      }),
+  );
+
+  // 1. Opened /preview/golden-tribute must avoid nested <main> or duplicate <h1>
+  await page.goto("/preview/golden-tribute");
+  const previewOpenButton = page.getByRole("button", {
+    name: "Unclasp the brass bookmark and open your appreciation folio",
+    exact: true,
+  });
+  await expect(previewOpenButton).toBeVisible();
+  await previewOpenButton.click();
+  await expect(page.getByText("Dear Marcus,", { exact: true })).toBeVisible();
+  await expect(page.locator("main")).toHaveCount(1);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await waitForSettledPreviewReveal(page, "[data-gt-letter-sheet]");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  // 2. Default-motion rich public page: brass bookmark clasp click, gallery, pagination, amber audio
+  await page.goto("/p/fixture-appreciation-rich");
+  const claspButton = page.getByRole("button", {
+    name: "Unclasp the engraved brass bookmark to open your appreciation folio",
+    exact: true,
+  });
+  await expect(claspButton).toBeVisible();
+  await claspButton.click();
+
+  await expect(
+    page.locator('[data-opened="true"][data-revealed="true"]'),
+  ).toHaveCount(1);
+
+  const memoryList = page.getByRole("list", { name: "Appreciation memories" });
+  await expect(memoryList).toBeVisible();
+  await expect(memoryList.getByText("FRAME 1", { exact: true })).toBeVisible();
+  await expect(memoryList.getByText("FRAME 2", { exact: true })).toBeVisible();
+  const availablePhoto = memoryList.getByRole("img", {
+    name: "Saved gilded amber walk frame",
+  });
+  await availablePhoto.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      availablePhoto.evaluate((image: HTMLImageElement) => image.naturalWidth),
+    )
+    .toBeGreaterThan(0);
+  await expect(memoryList.getByRole("status")).toContainText(
+    "This image is unavailable right now.",
+  );
+
+  const pagination = page.getByRole("navigation", {
+    name: "Appreciation letter pages",
+  });
+  await pagination.scrollIntoViewIfNeeded();
+  await expect(pagination).toBeVisible();
+  await expect(pagination).toContainText(/Page 1 of/u);
+  await pagination
+    .getByRole("button", { name: "Go to next letter page" })
+    .click();
+  await expect(pagination).toContainText(/Page 2 of/u);
+
+  const audioPlayer = page.getByRole("region", {
+    name: "Audio player: Fixture Appreciation song",
+  });
+  await audioPlayer.scrollIntoViewIfNeeded();
+  await audioPlayer
+    .getByRole("button", {
+      name: "Play Fixture Appreciation song on YouTube",
+    })
+    .click();
+  await expect(audioPlayer).toHaveAttribute("data-tone", "amber");
+  const noteBadgeColors = await audioPlayer
+    .locator("[data-audio-note]")
+    .evaluate((el) => {
+      const style = window.getComputedStyle(el);
+      return {
+        color: style.color,
+        backgroundColor: style.backgroundColor,
+      };
+    });
+  expect(noteBadgeColors.backgroundColor).toBe("rgb(120, 75, 17)");
+  expect(noteBadgeColors.color).toBe("rgb(255, 253, 250)");
+  const progressBg = await audioPlayer
+    .getByRole("slider", { name: "Song progress" })
+    .evaluate((el) => window.getComputedStyle(el).backgroundImage);
+  expect(progressBg).not.toContain("229, 0, 61");
+
+  const muteButton = audioPlayer.getByRole("button", {
+    name: "Mute song",
+    exact: true,
+  });
+  await expect(muteButton).toBeVisible();
+  await expect(muteButton).toHaveAttribute("aria-pressed", "false");
+  await expect
+    .poll(async () => (await muteButton.boundingBox())?.width ?? 0)
+    .toBeGreaterThanOrEqual(44);
+  await expect
+    .poll(async () => (await muteButton.boundingBox())?.height ?? 0)
+    .toBeGreaterThanOrEqual(44);
+  const muteIconBox = await muteButton.locator("svg").boundingBox();
+  expect(muteIconBox).not.toBeNull();
+  expect(muteIconBox!.width).toBeGreaterThan(0);
+  expect(muteIconBox!.height).toBeGreaterThan(0);
+  await muteButton.click();
+  const unmuteButton = audioPlayer.getByRole("button", {
+    name: "Unmute song",
+    exact: true,
+  });
+  await expect(unmuteButton).toHaveAttribute("aria-pressed", "true");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });

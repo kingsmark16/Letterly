@@ -58,24 +58,18 @@ test("reference navigation reflows and the mobile menu restores focus", async ({
     await expect(
       navigation.getByRole("link", { name: "Birthday", exact: true }),
     ).toHaveAttribute("href", "/templates/birthday");
-    for (const category of [
-      "Anniversary",
-      "Monthsary",
-      "Thank You",
-      "Appreciation",
-    ]) {
-      await expect(
-        navigation.getByText(category, { exact: true }),
-      ).toBeVisible();
-      await expect(
-        navigation
-          .locator('[aria-disabled="true"]')
-          .filter({ hasText: category }),
-      ).toBeVisible();
-      await expect(
-        navigation.getByRole("link", { name: category, exact: true }),
-      ).toHaveCount(0);
-    }
+    await expect(
+      navigation.getByRole("link", { name: "Anniversary", exact: true }),
+    ).toHaveAttribute("href", "/templates/anniversary");
+    await expect(
+      navigation.getByRole("link", { name: "Monthsary", exact: true }),
+    ).toHaveAttribute("href", "/templates/monthsary");
+    await expect(
+      navigation.getByRole("link", { name: "Thank You", exact: true }),
+    ).toHaveAttribute("href", "/templates/thank-you");
+    await expect(
+      navigation.getByRole("link", { name: "Appreciation", exact: true }),
+    ).toHaveAttribute("href", "/templates/appreciation");
     await expect(
       navigation.getByRole("link", { name: "Responses", exact: true }),
     ).toHaveAttribute("href", "/dashboard/responses");
@@ -89,9 +83,9 @@ test("reference navigation reflows and the mobile menu restores focus", async ({
       navigation.getByRole("link", { name: "Create Page", exact: true }),
     ).toHaveCount(0);
     await expect(
-      navigation.getByText("Favorites", { exact: true }),
-    ).toBeAttached();
-    await expect(navigation.getByText("Coming soon")).toHaveCount(5);
+      navigation.getByRole("link", { name: "Favorites", exact: true }),
+    ).toHaveAttribute("href", "/dashboard/favorites");
+    await expect(navigation.getByText("Coming soon")).toHaveCount(0);
     await expect(navigation.getByText("Sharing", { exact: true })).toHaveCount(
       0,
     );
@@ -292,6 +286,18 @@ test("workspace Home opens the reference based creation page", async ({
   await expect(
     page.getByRole("link", { name: "Browse Birthday category" }),
   ).toHaveAttribute("href", "/templates/birthday");
+  await expect(
+    page.getByRole("link", { name: "Browse Anniversary category" }),
+  ).toHaveAttribute("href", "/templates/anniversary");
+  await expect(
+    page.getByRole("link", { name: "Browse Monthsary category" }),
+  ).toHaveAttribute("href", "/templates/monthsary");
+  await expect(
+    page.getByRole("link", { name: "Browse Thank You category" }),
+  ).toHaveAttribute("href", "/templates/thank-you");
+  await expect(
+    page.getByRole("link", { name: "Browse Appreciation category" }),
+  ).toHaveAttribute("href", "/templates/appreciation");
 
   const heroFigure = page.locator('figure[aria-label^="A pink envelope"]');
   const heroIllustration = heroFigure.locator("img");
@@ -344,7 +350,7 @@ test("workspace Home opens the reference based creation page", async ({
   ).toBeVisible();
 
   const categoryImages = page.locator("[data-category-thumbnail]");
-  await expect(categoryImages).toHaveCount(4);
+  await expect(categoryImages).toHaveCount(6);
 
   for (const width of [320, 390, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -390,7 +396,7 @@ test("workspace Home opens the reference based creation page", async ({
       width <= 672
         ? 2
         : Math.min(
-            4,
+            6,
             Math.max(1, Math.floor((grid.width + grid.gap) / (352 + grid.gap))),
           );
     expect(new Set(imageBoxes.map((box) => box.left)).size).toBe(
