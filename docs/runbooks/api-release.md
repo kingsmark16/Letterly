@@ -55,9 +55,21 @@ does not report migration status; that remains the pre-deployment release
 gate. Startup configuration validation remains a separate gate before the API
 listens.
 
-Wait for all new API instances to pass readiness before deploying the web
-application. Keep the previous API and web versions available until smoke
-checks pass and the rollback window closes.
+Wait for all new API instances to pass readiness, then synchronize the canonical
+template catalog before deploying the web application:
+
+```bash
+pnpm --filter @letterly/database generate
+pnpm --filter @letterly/database seed
+```
+
+Catalog synchronization uses idempotent upserts on `Category`, `Template`, and
+`TemplateVersion` without modifying user or page rows, and runs only after the
+new API passes `GET /ready` so older API instances never see unrecognized
+template registry keys during a failed API rollout. Confirm
+`GET /api/v1/catalog/overview` returns HTTP 200 before promoting the web build.
+Keep the previous API and web versions available until smoke checks pass and the
+rollback window closes.
 
 ## Backfill submission journey summaries
 
@@ -108,7 +120,10 @@ path after Redis ACL changes to verify the deployed command permissions.
 If the new version fails smoke checks, stop promotion and roll application code
 back to the recorded compatible version. Keep the successful additive
 migration in place; use a forward repair migration for database changes instead
-of an ad hoc destructive rollback. If a destructive contraction has already
+of an ad hoc destructive rollback. If the release also activated new catalog
+categories or templates that the previous API revision does not register,
+deactivate those newly added catalog rows (or ship a forward fix) before routing
+traffic back to the older API revision. If a destructive contraction has already
 run, stop and assess schema compatibility before rolling application code
 back.
 
