@@ -126,7 +126,9 @@ describe('requestContextMiddleware', () => {
   it.each([
     '/api/v1/favorites',
     '/api/v1/favorites/ids',
+    '/API/v1/favorites/ids',
     '/api/v1/favorites/pages',
+    '/Api/V1/Favorites/Pages/11111111-1111-4111-8111-111111111111',
     '/api/v1/favorites/templates',
     '/api/v1/favorites/pages/11111111-1111-4111-8111-111111111111',
   ])(

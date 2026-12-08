@@ -282,9 +282,11 @@ export function useToggleFavorite(options?: {
       const previousIndex = idArray.indexOf(variables.targetId);
       const wasFavorited = previousIndex !== -1;
 
-      queryClient.setQueryData<FavoriteIdsResponse>(idsKey, (existing) =>
-        applyOptimisticIdsUpdate(existing, variables),
-      );
+      if (currentIds !== undefined) {
+        queryClient.setQueryData<FavoriteIdsResponse>(idsKey, (existing) =>
+          existing ? applyOptimisticIdsUpdate(existing, variables) : existing,
+        );
+      }
 
       let removedPageEntry: RemovedListEntry<FavoritePageItem> | undefined;
       let removedTemplateEntry:

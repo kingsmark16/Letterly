@@ -65,11 +65,21 @@ export function FavoritesWorkspace({
   const activeTab =
     urlTab !== null ? normalizeFavoritesTab(urlTab) : initialTab;
 
-  const { creatorId, session, pageIds, templateIds } = useFavoriteIds();
+  const {
+    creatorId,
+    session,
+    query: idsQuery,
+    pageIds,
+    templateIds,
+  } = useFavoriteIds();
+  const hasHydratedIds = Boolean(idsQuery.data);
   const [currentTime, setCurrentTime] = useState(() => Date.now());
   const [announcement, setAnnouncement] = useState("");
   const [favoriteError, setFavoriteError] =
     useState<FavoriteSurfaceError | null>(null);
+  const [dismissedIdsErrorAt, setDismissedIdsErrorAt] = useState<number | null>(
+    null,
+  );
 
   const pagesTabRef = useRef<HTMLButtonElement | null>(null);
   const templatesTabRef = useRef<HTMLButtonElement | null>(null);
@@ -111,47 +121,75 @@ export function FavoritesWorkspace({
   const templateItems =
     templatesQuery.data?.pages.flatMap((page) => page.items) ?? [];
 
+  const {
+    data: pagesData,
+    hasNextPage: hasMorePages,
+    isFetchingNextPage: isFetchingMorePages,
+    isError: isPagesError,
+    fetchNextPage: fetchNextPagesPage,
+  } = pagesQuery;
+
+  const {
+    data: templatesData,
+    hasNextPage: hasMoreTemplates,
+    isFetchingNextPage: isFetchingMoreTemplates,
+    isError: isTemplatesError,
+    fetchNextPage: fetchNextTemplatesPage,
+  } = templatesQuery;
+
   useEffect(() => {
     if (
       activeTab === "pages" &&
-      pagesQuery.data &&
+      pagesData &&
       pageItems.length === 0 &&
-      pagesQuery.hasNextPage &&
-      !pagesQuery.isFetchingNextPage &&
-      !pagesQuery.isError
+      hasMorePages &&
+      !isFetchingMorePages &&
+      !isPagesError
     ) {
-      void pagesQuery.fetchNextPage();
+      void fetchNextPagesPage();
     }
   }, [
     activeTab,
+    fetchNextPagesPage,
+    hasMorePages,
+    isFetchingMorePages,
+    isPagesError,
     pageItems.length,
-    pagesQuery,
-    pagesQuery.data,
-    pagesQuery.hasNextPage,
-    pagesQuery.isError,
-    pagesQuery.isFetchingNextPage,
+    pagesData,
   ]);
 
   useEffect(() => {
     if (
       activeTab === "templates" &&
-      templatesQuery.data &&
+      templatesData &&
       templateItems.length === 0 &&
-      templatesQuery.hasNextPage &&
-      !templatesQuery.isFetchingNextPage &&
-      !templatesQuery.isError
+      hasMoreTemplates &&
+      !isFetchingMoreTemplates &&
+      !isTemplatesError
     ) {
-      void templatesQuery.fetchNextPage();
+      void fetchNextTemplatesPage();
     }
   }, [
     activeTab,
+    fetchNextTemplatesPage,
+    hasMoreTemplates,
+    isFetchingMoreTemplates,
+    isTemplatesError,
     templateItems.length,
-    templatesQuery,
-    templatesQuery.data,
-    templatesQuery.hasNextPage,
-    templatesQuery.isError,
-    templatesQuery.isFetchingNextPage,
+    templatesData,
   ]);
+
+  const activeBannerError: FavoriteSurfaceError | null =
+    favoriteError ??
+    (idsQuery.isError && dismissedIdsErrorAt !== idsQuery.errorUpdatedAt
+      ? {
+          error: idsQuery.error,
+          retry: () => {
+            setDismissedIdsErrorAt(null);
+            void idsQuery.refetch();
+          },
+        }
+      : null);
 
   function selectTab(nextTab: FavoritesTab): void {
     setFavoriteError(null);
@@ -261,7 +299,12 @@ export function FavoritesWorkspace({
           </p>
         </section>
 
-        <p className="sr-only" role="status" aria-live="polite">
+        <p
+          className="sr-only"
+          role="status"
+          aria-live="polite"
+          data-favorite-live-region="true"
+        >
           {announcement}
         </p>
 
@@ -285,9 +328,11 @@ export function FavoritesWorkspace({
                 onClick={() => selectTab("pages")}
               >
                 <span>Pages</span>
-                <span className={styles.tabCount} data-favorite-count="pages">
-                  {String(pageIds.length)}
-                </span>
+                {hasHydratedIds ? (
+                  <span className={styles.tabCount} data-favorite-count="pages">
+                    {String(pageIds.length)}
+                  </span>
+                ) : null}
               </button>
               <button
                 ref={templatesTabRef}
@@ -301,21 +346,31 @@ export function FavoritesWorkspace({
                 onClick={() => selectTab("templates")}
               >
                 <span>Templates</span>
-                <span
-                  className={styles.tabCount}
-                  data-favorite-count="templates"
-                >
-                  {String(templateIds.length)}
-                </span>
+                {hasHydratedIds ? (
+                  <span
+                    className={styles.tabCount}
+                    data-favorite-count="templates"
+                  >
+                    {String(templateIds.length)}
+                  </span>
+                ) : null}
               </button>
             </div>
           </div>
 
           <FavoriteErrorBanner
             className={styles.bannerSpacing}
-            surfaceError={favoriteError}
+            surfaceError={activeBannerError}
             hideFavoritesLink
-            onDismiss={() => setFavoriteError(null)}
+            onDismiss={() => {
+              if (favoriteError) {
+                setFavoriteError(null);
+                return;
+              }
+              if (idsQuery.isError) {
+                setDismissedIdsErrorAt(idsQuery.errorUpdatedAt);
+              }
+            }}
           />
 
           <div
@@ -327,13 +382,15 @@ export function FavoritesWorkspace({
             <h2
               ref={pagesPanelHeadingRef}
               tabIndex={-1}
-              className={`sr-only ${styles.panelHeading}`}
+              className={`sr-only focus:not-sr-only focus:inline-block focus:mb-2 focus:rounded-small focus:px-2 focus:py-1 focus:text-ink focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-wine ${styles.panelHeading}`}
             >
               Favorite pages
             </h2>
 
             {activeTab === "pages" ? (
-              pagesQuery.isPending ? (
+              pagesQuery.isPending ||
+              (pageItems.length === 0 &&
+                (pagesQuery.hasNextPage || pagesQuery.isFetchingNextPage)) ? (
                 <LoadingState
                   variant="section"
                   hideFooter
@@ -405,13 +462,16 @@ export function FavoritesWorkspace({
             <h2
               ref={templatesPanelHeadingRef}
               tabIndex={-1}
-              className={`sr-only ${styles.panelHeading}`}
+              className={`sr-only focus:not-sr-only focus:inline-block focus:mb-2 focus:rounded-small focus:px-2 focus:py-1 focus:text-ink focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-wine ${styles.panelHeading}`}
             >
               Favorite templates
             </h2>
 
             {activeTab === "templates" ? (
-              templatesQuery.isPending ? (
+              templatesQuery.isPending ||
+              (templateItems.length === 0 &&
+                (templatesQuery.hasNextPage ||
+                  templatesQuery.isFetchingNextPage)) ? (
                 <LoadingState
                   variant="section"
                   hideFooter

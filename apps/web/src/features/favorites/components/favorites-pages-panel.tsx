@@ -74,6 +74,7 @@ export function FavoritesPagesPanel({
                   targetId={item.id}
                   itemLabel={pageTitle}
                   variant="overlay"
+                  fallbackFavorited
                   onBeforeMutate={(variables) => {
                     if (!variables.nextFavorited) {
                       onUnstarStart(item, pageTitle);

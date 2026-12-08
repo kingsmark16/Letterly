@@ -57,6 +57,7 @@ export function FavoritesTemplatesPanel({
                     targetId={item.id}
                     itemLabel={item.name}
                     variant="inline"
+                    fallbackFavorited
                     onBeforeMutate={(variables) => {
                       if (!variables.nextFavorited) {
                         onUnstarStart(item);

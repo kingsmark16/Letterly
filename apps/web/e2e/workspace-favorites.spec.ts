@@ -785,9 +785,9 @@ test.describe("Workspace Favorites", () => {
     });
     await miaStar.focus();
     await page.keyboard.press("Enter");
-    await expect(page.locator('[role="status"]').last()).toContainText(
-      /removed/i,
-    );
+    await expect(
+      page.locator('[data-favorite-live-region="true"]'),
+    ).toContainText(/removed/i);
 
     // 4. CreateDraftButton in Templates tab submits currentVersion.id
     await templatesTab.click();
@@ -930,5 +930,378 @@ test.describe("Workspace Favorites", () => {
       .click();
     await expect(page).toHaveURL(/\/dashboard\/pages$/);
     await expect.poll(() => idsFetches).toBeGreaterThan(fetchesBeforeDelete);
+  });
+
+  test("AC-4 AC-9 surfaces unclipped FavoriteErrorBanner on /templates and /templates/[categoryKey] for 409 and 500 with Try again", async ({
+    page,
+  }) => {
+    const favoriteTemplateIds = new Set<string>();
+    let failMode: "409" | "500" | "ok" = "409";
+
+    await page.route("**/api/auth/get-session**", (route) =>
+      route.fulfill({ status: 200, json: session }),
+    );
+    await page.route("**/api/v1/favorites/ids", (route) =>
+      route.fulfill({
+        status: 200,
+        json: { pageIds: [], templateIds: [...favoriteTemplateIds] },
+      }),
+    );
+    await page.route("**/api/v1/favorites/templates/*", (route) => {
+      const targetId = new URL(route.request().url()).pathname
+        .split("/")
+        .at(-1)!;
+      if (failMode === "409") {
+        return route.fulfill({
+          status: 409,
+          json: {
+            statusCode: 409,
+            code: "FAVORITES_LIMIT_REACHED",
+            message: "You can favorite at most 100 templates",
+            requestId: "12121212-1212-4121-8121-121212121212",
+          },
+        });
+      }
+      if (failMode === "500") {
+        return route.fulfill({
+          status: 500,
+          json: {
+            statusCode: 500,
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Could not save favorite template.",
+            requestId: "13131313-1313-4131-8131-131313131313",
+          },
+        });
+      }
+      favoriteTemplateIds.add(targetId);
+      return route.fulfill({
+        status: 200,
+        json: {
+          favorited: true,
+          templateId: targetId,
+          favoritedAt: "2026-12-08T07:00:00.000Z",
+        },
+      });
+    });
+
+    // 1. /templates 409 renders unclipped surface banner above grid with Manage favorites link
+    await page.goto("/templates");
+    const catalogStar = page
+      .getByRole("button", { name: "Favorite Secret Letter" })
+      .first();
+    await expect(catalogStar).toBeVisible();
+    await catalogStar.click();
+
+    const banner = page.locator('[data-favorite-error-banner="true"]');
+    await expect(banner).toBeVisible();
+    await expect(banner).toContainText(
+      "You can favorite at most 100 templates",
+    );
+    const manageLink = banner.getByRole("link", { name: "Manage favorites" });
+    await expect(manageLink).toHaveAttribute("href", "/dashboard/favorites");
+    await expect(catalogStar).toHaveAttribute("aria-pressed", "false");
+
+    // Verify banner sits outside any article card (never clipped by card overflow)
+    expect(
+      await banner.evaluate((element) => element.closest("article") === null),
+    ).toBe(true);
+    const bannerBox = await banner.boundingBox();
+    const linkBox = await manageLink.boundingBox();
+    expect(bannerBox).not.toBeNull();
+    expect(linkBox).not.toBeNull();
+    expect(linkBox!.y + linkBox!.height).toBeLessThanOrEqual(
+      bannerBox!.y + bannerBox!.height + 1,
+    );
+
+    // 2. /templates/confession 500 surfaces Try again and recovers cleanly
+    failMode = "500";
+    await page.goto("/templates/confession");
+    const categoryStar = page
+      .getByRole("button", { name: "Favorite Secret Letter" })
+      .first();
+    await categoryStar.click();
+
+    const categoryBanner = page.locator('[data-favorite-error-banner="true"]');
+    await expect(categoryBanner).toContainText(
+      "Could not save favorite template.",
+    );
+    await expect(categoryStar).toHaveAttribute("aria-pressed", "false");
+
+    failMode = "ok";
+    await categoryBanner.getByRole("button", { name: "Try again" }).click();
+    await expect(categoryBanner).toHaveCount(0);
+    await expect(
+      page
+        .getByRole("button", { name: "Remove Secret Letter from favorites" })
+        .first(),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("AC-5 AC-7 AC-9 covers Templates tab unstar, focus transfer, Load more pagination, list error retry, and /ids failure recovery", async ({
+    page,
+  }) => {
+    const secondTemplateId = "99999999-9999-4999-8999-999999999999";
+    const secondTemplateSummary = {
+      ...favoriteTemplateSummary,
+      id: secondTemplateId,
+      key: "choose-your-heart",
+      name: "Choose Your Heart",
+      favoritedAt: "2026-12-08T06:00:00.000Z",
+    };
+
+    let failIds = true;
+    let idsAttempts = 0;
+    let failPagesList = true;
+    let failTemplatesList = true;
+    let failTemplateUnstar = false;
+    const favoritePageIds = new Set<string>([pageId, secondPageId]);
+    const favoriteTemplateIds = new Set<string>([
+      secretLetterTemplateId,
+      secondTemplateId,
+    ]);
+    const pageMutationMethods: string[] = [];
+
+    await page.route("**/api/auth/get-session**", (route) =>
+      route.fulfill({ status: 200, json: session }),
+    );
+    await page.route("**/api/v1/favorites/ids", (route) => {
+      idsAttempts += 1;
+      if (failIds) {
+        return route.fulfill({
+          status: 500,
+          json: {
+            statusCode: 500,
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Favorite counts temporarily unavailable.",
+            requestId: "14141414-1414-4141-8141-141414141414",
+          },
+        });
+      }
+      return route.fulfill({
+        status: 200,
+        json: {
+          pageIds: [...favoritePageIds],
+          templateIds: [...favoriteTemplateIds],
+        },
+      });
+    });
+    await page.route("**/api/v1/favorites/pages*", (route) => {
+      if (failPagesList) {
+        return route.fulfill({
+          status: 500,
+          json: {
+            statusCode: 500,
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Could not load favorite pages right now.",
+            requestId: "15151515-1515-4151-8151-151515151515",
+          },
+        });
+      }
+      const cursor = new URL(route.request().url()).searchParams.get("cursor");
+      if (!cursor) {
+        return route.fulfill({
+          status: 200,
+          json: {
+            items: favoritePageIds.has(pageId)
+              ? [
+                  {
+                    ...publishedSummary,
+                    favoritedAt: "2026-12-08T07:05:00.000Z",
+                  },
+                ]
+              : [],
+            nextCursor: favoritePageIds.has(secondPageId) ? "pages-2" : null,
+          },
+        });
+      }
+      return route.fulfill({
+        status: 200,
+        json: {
+          items: favoritePageIds.has(secondPageId)
+            ? [{ ...archivedSummary, favoritedAt: "2026-12-08T06:00:00.000Z" }]
+            : [],
+          nextCursor: null,
+        },
+      });
+    });
+    await page.route("**/api/v1/favorites/templates*", (route) => {
+      if (failTemplatesList) {
+        return route.fulfill({
+          status: 500,
+          json: {
+            statusCode: 500,
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Could not load favorite templates right now.",
+            requestId: "16161616-1616-4161-8161-161616161616",
+          },
+        });
+      }
+      const cursor = new URL(route.request().url()).searchParams.get("cursor");
+      if (!cursor) {
+        return route.fulfill({
+          status: 200,
+          json: {
+            items: favoriteTemplateIds.has(secretLetterTemplateId)
+              ? [favoriteTemplateSummary]
+              : [],
+            nextCursor: favoriteTemplateIds.has(secondTemplateId)
+              ? "tpl-2"
+              : null,
+          },
+        });
+      }
+      return route.fulfill({
+        status: 200,
+        json: {
+          items: favoriteTemplateIds.has(secondTemplateId)
+            ? [secondTemplateSummary]
+            : [],
+          nextCursor: null,
+        },
+      });
+    });
+    await page.route("**/api/v1/favorites/pages/*", (route) => {
+      const targetId = new URL(route.request().url()).pathname
+        .split("/")
+        .at(-1)!;
+      pageMutationMethods.push(route.request().method());
+      if (route.request().method() === "DELETE") {
+        favoritePageIds.delete(targetId);
+        return route.fulfill({ status: 204 });
+      }
+      return route.fulfill({
+        status: 200,
+        json: {
+          favorited: true,
+          pageId: targetId,
+          favoritedAt: "2026-12-08T07:05:00.000Z",
+        },
+      });
+    });
+    await page.route("**/api/v1/favorites/templates/*", (route) => {
+      const targetId = new URL(route.request().url()).pathname
+        .split("/")
+        .at(-1)!;
+      if (failTemplateUnstar) {
+        return route.fulfill({
+          status: 500,
+          json: {
+            statusCode: 500,
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Template unstar failed.",
+            requestId: "17171717-1717-4171-8171-171717171717",
+          },
+        });
+      }
+      favoriteTemplateIds.delete(targetId);
+      return route.fulfill({ status: 204 });
+    });
+
+    // 1. /ids fails while /pages fails: surface alert appears, no fake "0" count shown, pages error panel recovers on Try again
+    await page.goto("/dashboard/favorites");
+    const idsBanner = page.locator('[data-favorite-error-banner="true"]');
+    await expect(idsBanner).toContainText(
+      "Favorite counts temporarily unavailable.",
+    );
+    await expect(page.locator('[data-favorite-count="pages"]')).toHaveCount(0);
+
+    await expect(
+      page.getByRole("heading", {
+        name: "We could not load your favorite pages.",
+      }),
+    ).toBeVisible();
+    failPagesList = false;
+    await page
+      .locator("#favorites-panel-pages")
+      .getByRole("button", { name: "Try again" })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "For Mia", exact: true }),
+    ).toBeVisible();
+
+    // Even while /ids is still failed, rendered favorite page star stays aria-pressed="true" and Load more pages works
+    const miaStar = page.getByRole("button", {
+      name: "Remove For Mia from favorites",
+    });
+    await expect(miaStar).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Load more pages" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Archived keepsake", exact: true }),
+    ).toBeVisible();
+
+    // Clicking unstar while /ids is failed sends DELETE (never PUT) without wiping out the /ids error banner
+    const idsAttemptsBeforeUnstar = idsAttempts;
+    await miaStar.click();
+    await expect.poll(() => pageMutationMethods).toEqual(["DELETE"]);
+    await expect(
+      page.getByRole("heading", { name: "For Mia", exact: true }),
+    ).toHaveCount(0);
+    await expect
+      .poll(() => idsAttempts)
+      .toBeGreaterThan(idsAttemptsBeforeUnstar);
+    await expect(idsBanner).toBeVisible();
+    await expect(page.locator('[data-favorite-count="pages"]')).toHaveCount(0);
+
+    // Retrying /ids restores live tab count badges
+    failIds = false;
+    await idsBanner.getByRole("button", { name: "Try again" }).click();
+    await expect(page.locator('[data-favorite-count="pages"]')).toHaveText("1");
+    await expect(page.locator('[data-favorite-count="templates"]')).toHaveText(
+      "2",
+    );
+
+    // 2. Switch to Templates tab: list error recovers on Try again, Load more templates works, unstar/focus/500 rollback work
+    await page.getByRole("tab", { name: /Templates/ }).click();
+    await expect(
+      page.getByRole("heading", {
+        name: "We could not load your favorite templates.",
+      }),
+    ).toBeVisible();
+    failTemplatesList = false;
+    await page
+      .locator("#favorites-panel-templates")
+      .getByRole("button", { name: "Try again" })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Secret Letter", exact: true }),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Load more templates" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Choose Your Heart", exact: true }),
+    ).toBeVisible();
+
+    // Keyboard unstar first template transfers focus to second template star and announces removal
+    const firstTemplateStar = page.getByRole("button", {
+      name: "Remove Secret Letter from favorites",
+    });
+    await firstTemplateStar.focus();
+    await page.keyboard.press("Enter");
+    await expect(
+      page.locator('[data-favorite-live-region="true"]'),
+    ).toContainText(/Secret Letter/);
+    const secondTemplateStar = page.getByRole("button", {
+      name: "Remove Choose Your Heart from favorites",
+    });
+    await expect(secondTemplateStar).toBeFocused();
+
+    // Simulated 500 unstar rolls back template card and recovers via Try again, moving focus to heading
+    failTemplateUnstar = true;
+    await page.keyboard.press("Enter");
+    const templateErrorBanner = page.locator(
+      '[data-favorite-error-banner="true"]',
+    );
+    await expect(templateErrorBanner).toContainText("Template unstar failed.");
+    await expect(
+      page.getByRole("heading", { name: "Choose Your Heart", exact: true }),
+    ).toBeVisible();
+
+    failTemplateUnstar = false;
+    await templateErrorBanner
+      .getByRole("button", { name: "Try again" })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "No favorite templates yet." }),
+    ).toBeVisible();
   });
 });

@@ -12,15 +12,16 @@ import {
   type FavoriteTargetType,
   type ToggleFavoriteVariables,
 } from "../hooks/use-favorites";
+import { useFavoriteSurfaceError } from "./favorite-surface-error-provider";
 
 const toggleBaseClasses =
   "inline-flex items-center justify-center min-w-[var(--letterly-target-min)] min-h-target p-0 rounded-full border cursor-pointer transition-colors duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine disabled:opacity-65 disabled:cursor-wait motion-reduce:transition-none";
 
 const toggleActiveClasses =
-  "border-wine bg-surface-muted text-wine hover:border-wine-hover hover:text-wine-hover";
+  "border-wine bg-surface-muted text-wine enabled:hover:border-wine-hover enabled:hover:text-wine-hover";
 
 const toggleInactiveClasses =
-  "border-border bg-surface text-ink-muted hover:border-wine hover:bg-surface-muted hover:text-wine";
+  "border-border bg-surface text-ink-muted enabled:hover:border-wine enabled:hover:bg-surface-muted enabled:hover:text-wine";
 
 const toggleOverlayClasses = "shadow-low";
 
@@ -34,6 +35,7 @@ export interface FavoriteToggleButtonProps {
   addLabel?: string;
   removeLabel?: string;
   variant?: "inline" | "overlay";
+  fallbackFavorited?: boolean;
   className?: string;
   onBeforeMutate?: (variables: ToggleFavoriteVariables) => void;
   onMutated?: (variables: ToggleFavoriteVariables) => void;
@@ -51,34 +53,49 @@ export function FavoriteToggleButton({
   addLabel,
   removeLabel,
   variant = "inline",
+  fallbackFavorited = false,
   className,
   onBeforeMutate,
   onMutated,
   onError,
 }: FavoriteToggleButtonProps): React.JSX.Element {
   const router = useRouter();
-  const { session, pageIdSet, templateIdSet } = useFavoriteIds();
+  const surfaceErrorContext = useFavoriteSurfaceError();
+  const {
+    session,
+    query: idsQuery,
+    pageIdSet,
+    templateIdSet,
+  } = useFavoriteIds();
   const [localError, setLocalError] = useState<{
     error: WebApiError;
     variables: ToggleFavoriteVariables;
   } | null>(null);
 
-  const isFavorited =
-    targetType === "page"
+  const isFavorited = idsQuery.data
+    ? targetType === "page"
       ? pageIdSet.has(targetId)
-      : templateIdSet.has(targetId);
+      : templateIdSet.has(targetId)
+    : fallbackFavorited;
 
   const toggleMutation = useToggleFavorite({
     onSuccess: (variables) => {
       setLocalError(null);
+      surfaceErrorContext?.clearError();
       onMutated?.(variables);
     },
     onError: (error, variables) => {
+      const retry = (): void => {
+        surfaceErrorContext?.clearError();
+        onBeforeMutate?.(variables);
+        toggleMutation.mutate(variables);
+      };
       if (onError) {
-        onError(error, variables, () => {
-          onBeforeMutate?.(variables);
-          toggleMutation.mutate(variables);
-        });
+        onError(error, variables, retry);
+        return;
+      }
+      if (surfaceErrorContext) {
+        surfaceErrorContext.reportError(error, retry);
         return;
       }
       setLocalError({ error, variables });
@@ -105,6 +122,7 @@ export function FavoriteToggleButton({
     }
 
     setLocalError(null);
+    surfaceErrorContext?.clearError();
     const variables: ToggleFavoriteVariables = {
       targetType,
       targetId,

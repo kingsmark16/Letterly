@@ -136,7 +136,7 @@ export class FavoritesController {
     200,
     'A page of favorited active catalog templates.',
   )
-  @ApiZodErrorResponses(401, 403, 422, 500)
+  @ApiZodErrorResponses(401, 403, 404, 422, 500)
   async listTemplates(
     @Req() request: AuthenticatedRequest,
     @Query(new ZodValidationPipe(favoriteListQuerySchema))

@@ -21,9 +21,10 @@ export function isBetterAuthRequest(request: Request): boolean {
 }
 
 export function isFavoritesRequest(request: Pick<Request, 'path'>): boolean {
+  const normalizedPath = request.path.toLowerCase();
   return (
-    request.path === '/api/v1/favorites' ||
-    request.path.startsWith('/api/v1/favorites/')
+    normalizedPath === '/api/v1/favorites' ||
+    normalizedPath.startsWith('/api/v1/favorites/')
   );
 }
 

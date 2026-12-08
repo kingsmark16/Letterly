@@ -162,6 +162,7 @@ export function DraftDashboard({
           </div>
 
           <FavoriteErrorBanner
+            className="mx-[var(--spacing-5)] mb-4"
             surfaceError={favoriteError}
             onDismiss={() => setFavoriteError(null)}
           />
