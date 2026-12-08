@@ -28,8 +28,8 @@ import type { OwnerPage, PublicPage } from '../domain/page.types';
 import { publicPageAvailabilityWhere } from './public-availability';
 
 import {
-  ownerProjection,
   mapOwnerPage,
+  mapPageSummaryRow,
   mapPublicPage,
 } from './page-projections';
 import {
@@ -206,30 +206,7 @@ export class PrismaPagesRepository implements PagesRepository {
     const lastItem = items.at(-1);
 
     return {
-      items: items.map((page) => {
-        const { adapter, catalog } = ownerProjection(page.templateVersion);
-        const summary = adapter.summarize({
-          content: page.content,
-          firstQuestion: page.pageJourney?.draftRevision.rootQuestion,
-        });
-
-        return {
-          id: page.id,
-          ...summary,
-          status: page.status,
-          contentVersion: page.contentVersion,
-          template: {
-            id: page.templateVersion.template.id,
-            key: page.templateVersion.template.key,
-            name: catalog.name,
-            templateVersionId: page.templateVersion.id,
-            version: page.templateVersion.version,
-            registryKey: page.templateVersion.registryKey,
-          },
-          createdAt: page.createdAt,
-          updatedAt: page.updatedAt,
-        };
-      }),
+      items: items.map((page) => mapPageSummaryRow(page)),
       nextCursor:
         hasMore && lastItem
           ? { updatedAt: lastItem.updatedAt, id: lastItem.id }

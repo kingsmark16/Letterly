@@ -16,6 +16,7 @@ import {
 import { writeApiError } from './api-error-writer';
 import {
   getRequestId,
+  isFavoritesRequest,
   isHealthRequest,
   isBetterAuthRequest,
   type RequestWithContext,
@@ -72,6 +73,7 @@ export class ApiExceptionFilter implements ExceptionFilter {
 
     if (
       isHealthRequest(request) ||
+      isFavoritesRequest(request) ||
       request.originalUrl?.includes('/submissions')
     ) {
       response.setHeader('Cache-Control', 'no-store');

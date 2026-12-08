@@ -23,6 +23,11 @@ import { listPageQuestions } from "../api/questions";
 import { savePage } from "../api/lifecycle";
 import { type WebApiError } from "../../../lib/api/errors";
 import { pageKeys } from "../api/query-keys";
+import {
+  FavoriteErrorBanner,
+  type FavoriteSurfaceError,
+} from "../../favorites/components/favorite-error-banner";
+import { FavoriteToggleButton } from "../../favorites/components/favorite-toggle-button";
 import { QuestionEditor } from "./question-editor";
 import { DeletePageControl } from "./delete-page-control";
 import type { PageEditorProps } from "./editor-context";
@@ -196,6 +201,8 @@ export function SecretLetterDraftEditor({
     useState<ContentWorkspace>("basics");
   const [mediaDirty, setMediaDirty] = useState(false);
   const [leaveOpen, setLeaveOpen] = useState(false);
+  const [favoriteError, setFavoriteError] =
+    useState<FavoriteSurfaceError | null>(null);
   const imageDraftRef = useRef<EditablePageImage[]>([]);
   const mediaDirtyRef = useRef(false);
   const imageBusyRef = useRef(false);
@@ -671,7 +678,22 @@ export function SecretLetterDraftEditor({
             onChange={changeSection}
             published={isPublished}
           />
+          <FavoriteToggleButton
+            targetType="page"
+            targetId={pageId}
+            itemLabel="this letter"
+            addLabel="Favorite this letter"
+            removeLabel="Remove letter from favorites"
+            onBeforeMutate={() => setFavoriteError(null)}
+            onError={(error, _variables, retry) =>
+              setFavoriteError({ error, retry })
+            }
+          />
         </div>
+        <FavoriteErrorBanner
+          surfaceError={favoriteError}
+          onDismiss={() => setFavoriteError(null)}
+        />
 
         <div
           className={`${styles.editorGrid} ${

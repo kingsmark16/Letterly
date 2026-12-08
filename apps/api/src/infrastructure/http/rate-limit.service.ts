@@ -13,6 +13,7 @@ export const RATE_LIMIT_STORE = Symbol('RATE_LIMIT_STORE');
 
 export const rateLimitPolicies = {
   creatorWrites: { limit: 60, windowSeconds: 60 },
+  favoritesWrites: { limit: 60, windowSeconds: 60 },
   publicPageReads: { limit: 120, windowSeconds: 60 },
   creatorImageUploads: { limit: 30, windowSeconds: 60 },
   creatorAudioUploads: { limit: 10, windowSeconds: 60 },
@@ -289,6 +290,13 @@ export class RateLimitService {
     await this.consume(
       `creatorWrites:${creatorId}`,
       rateLimitPolicies.creatorWrites,
+    );
+  }
+
+  async consumeFavoritesWrite(creatorId: string): Promise<void> {
+    await this.consume(
+      `favorites:write:${creatorId}`,
+      rateLimitPolicies.favoritesWrites,
     );
   }
 

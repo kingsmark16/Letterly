@@ -40,6 +40,9 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/api/auth/get-session**", (route) =>
     route.fulfill({ json: session }),
   );
+  await page.route("**/api/v1/favorites/ids", (route) =>
+    route.fulfill({ json: { pageIds: [], templateIds: [] } }),
+  );
 });
 
 test("loads the next page with the returned cursor and current filter", async ({

@@ -29,6 +29,12 @@ async function selectEditorSection(
 }
 
 test.describe("authenticated Secret Letter draft loop", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route("**/api/v1/favorites/ids", (route) =>
+      route.fulfill({ status: 200, json: { pageIds: [], templateIds: [] } }),
+    );
+  });
+
   test("published owner analytics keeps charts mounted after editor UI ownership moves", async ({
     page,
   }) => {
@@ -223,7 +229,7 @@ test.describe("authenticated Secret Letter draft loop", () => {
       page.getByRole("button", { name: "Delete permanently" }),
     ).toHaveCount(0);
 
-    await page.getByRole("button", { name: "Draft" }).click();
+    await page.getByRole("button", { name: "Draft", exact: true }).click();
     await expect(
       page.getByRole("heading", { name: "For Draft letter" }),
     ).toBeVisible();
@@ -231,7 +237,7 @@ test.describe("authenticated Secret Letter draft loop", () => {
       page.getByRole("heading", { name: "For Published letter" }),
     ).toHaveCount(0);
 
-    await page.getByRole("button", { name: "Archived" }).click();
+    await page.getByRole("button", { name: "Archived", exact: true }).click();
     await expect(
       page.getByRole("heading", { name: "For Archived letter" }),
     ).toBeVisible();

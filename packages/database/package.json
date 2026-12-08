@@ -20,7 +20,7 @@
     "generate": "prisma generate",
     "validate": "prisma validate",
     "seed": "prisma db seed",
-    "test": "node --import tsx --test src/seed-catalog.test.ts",
+    "test": "node --import tsx --test src/seed-catalog.test.ts src/favorites-schema.test.ts",
     "lint": "eslint . --max-warnings 0"
   },
   "devDependencies": {

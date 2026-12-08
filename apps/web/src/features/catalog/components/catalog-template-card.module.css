@@ -3,7 +3,6 @@
   min-width: 0;
   width: 100%;
   max-width: 22rem;
-  overflow: hidden;
   scroll-margin-top: var(--spacing-6);
   background: var(--letterly-surface);
   border: 1px solid var(--letterly-border);
@@ -20,6 +19,8 @@
   min-width: 0;
   max-height: 220px;
   overflow: hidden;
+  border-radius: calc(var(--radius-medium) - 1px)
+    calc(var(--radius-medium) - 1px) 0 0;
 }
 
 .categoryImage {
@@ -61,7 +62,15 @@
   min-width: 0;
 }
 
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
 .copy h3 {
+  min-width: 0;
   margin: 0;
   color: var(--letterly-ink);
   font-family: var(--font-display);
@@ -69,6 +78,13 @@
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: var(--text-heading-3--line-height);
+}
+
+.meta {
+  margin-top: var(--spacing-2);
+  color: var(--letterly-ink-muted);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
 }
 
 .copy > p {

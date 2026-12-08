@@ -83,9 +83,9 @@ test("reference navigation reflows and the mobile menu restores focus", async ({
       navigation.getByRole("link", { name: "Create Page", exact: true }),
     ).toHaveCount(0);
     await expect(
-      navigation.getByText("Favorites", { exact: true }),
-    ).toBeAttached();
-    await expect(navigation.getByText("Coming soon")).toHaveCount(1);
+      navigation.getByRole("link", { name: "Favorites", exact: true }),
+    ).toHaveAttribute("href", "/dashboard/favorites");
+    await expect(navigation.getByText("Coming soon")).toHaveCount(0);
     await expect(navigation.getByText("Sharing", { exact: true })).toHaveCount(
       0,
     );

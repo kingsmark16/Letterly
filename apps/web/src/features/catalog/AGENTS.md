@@ -30,6 +30,7 @@ This area owns template discovery, catalog browsing, card presentation, lazy pre
 - Previews fall back to full page routes when native HTML dialog is unsupported.
 - `CreateDraftButton` redirects unauthenticated visitors to sign in with an encoded return path pointing to the chosen template start route.
 - If draft creation encounters a network failure or 5xx error, prompt the user to inspect existing drafts before retrying to prevent duplicate pages.
+- `CatalogTemplateCard` mounts inline `FavoriteToggleButton` in its title row (confining `overflow: hidden` to `.artwork` rather than `.card`), while `/templates` and `/templates/[categoryKey]` wrap their template grids in `FavoriteSurfaceErrorProvider` so favorite toggle errors surface outside card bounds and `/api/v1/catalog` remains unpersonalized.
 
 ## Gotchas
 

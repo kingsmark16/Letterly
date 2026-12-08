@@ -37,7 +37,7 @@ Page read endpoints accept optional `ApiReadOptions` from the shared browser tra
 ## Conventions
 
 - The workspace Responses route uses `responses/response-page-picker.tsx` to list owner page summaries and link each page to its scoped inbox. It does not request or aggregate reply content until a creator selects a page.
-- `dashboard/page-summary-card.tsx` owns the shared creator page card markup and `dashboard/page-workspace.module.css` owns its canvas, hero, grid, and card styling across the page list and response picker.
+- `dashboard/page-summary-card.tsx` owns the shared creator page card markup and `dashboard/page-workspace.module.css` owns its canvas, hero, grid, and card styling across the page list, favorites workspace, and response picker. `PageSummaryCard` uses a non nested stretched link structure with an optional sibling `favoriteControl` slot (enabled on `My Pages` and `Favorites`, omitted on `ResponsePagePicker`).
 
 - Register creator editor loaders by immutable template registry key, resolve renderer and pinned version before mounting, and pass the existing owner query through `editor/editor-context.ts`. Keep editors mounted behind the shared error state during failed background refreshes so retry preserves unsaved values.
 
@@ -54,6 +54,7 @@ Page read endpoints accept optional `ApiReadOptions` from the shared browser tra
 
 - `dashboard/dashboard-shell.tsx`, `dashboard/dashboard-sidebar.tsx`, `dashboard/dashboard-header.tsx`, and `dashboard/workspace-navigation.module.css` own the shared reference-based workspace chrome. Keep unavailable destinations labeled Coming soon; template search uses `q`, and the page list exposes status filters. Mobile navigation uses an accessible Radix dialog and the account footer uses a dropdown menu.
 - Sidebar categories merge inactive descriptors from `@letterly/templates/category-definitions` with active category API results. Show inactive entries as Coming soon and link only categories returned as active by the API.
+- `dashboard/dashboard-sidebar.tsx` links `Favorites` to `/dashboard/favorites` (no `Coming soon` badge, with compact vertical spacing inside `max-height: 48rem` keeping nav links at least 44px and free of overflow at `1440x768`), editor `.editorTopline` headers (`SecretLetterDraftEditor` and `ChooseYourHeartWorkspace`) mount `FavoriteToggleButton`, and `DeletePageControl` invalidates `favoriteKeys.all` on permanent page deletion.
 
 - Keep initial public data in the server route and fetch it through the API with `cache: no-store`.
 - Keep private and public letter content on the shared renderer model, with public data validated by the shared contracts.

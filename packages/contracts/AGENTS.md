@@ -21,6 +21,7 @@
 | `packages/contracts/src/admin-operations.ts` | Bounded creator, page, and appeal directory and search contracts |
 | `packages/contracts/src/admin-deletions.ts`  | Permanent page and creator deletion preview, acceptance, job, and retry contracts |
 | `packages/contracts/src/admin-overview.ts`   | Administrator overview workload, platform totals, and decimal UTC trend contracts |
+| `packages/contracts/src/favorites.ts`        | Creator favorites IDs, keyset pagination, mutation contracts, and cap constants (`FAVORITES_LIMIT_REACHED`) |
 | `packages/contracts/package.json`         | Package exports and Zod dependency                             |
 
 ## Commands

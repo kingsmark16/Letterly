@@ -107,7 +107,11 @@ function createNavigationGroups(
           icon: "responses",
           href: "/dashboard/responses",
         },
-        { label: "Favorites", icon: "favorites" },
+        {
+          label: "Favorites",
+          icon: "favorites",
+          href: "/dashboard/favorites",
+        },
       ],
     },
   ];
