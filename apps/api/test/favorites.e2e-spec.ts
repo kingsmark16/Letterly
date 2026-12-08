@@ -68,6 +68,12 @@ class TestSessionGuard implements CanActivate {
 
 describe('Favorites API (e2e)', () => {
   let app: INestApplication<App>;
+  let listFavoritePagesMock: jest.MockedFunction<
+    FavoritesRepository['listFavoritePages']
+  >;
+  let listFavoriteTemplatesMock: jest.MockedFunction<
+    FavoritesRepository['listFavoriteTemplates']
+  >;
   let favoritePageMock: jest.MockedFunction<
     FavoritesRepository['favoritePage']
   >;
@@ -78,13 +84,15 @@ describe('Favorites API (e2e)', () => {
   let rateLimitStore: RateLimitStore;
 
   beforeEach(async () => {
+    listFavoritePagesMock = jest.fn<FavoritesRepository['listFavoritePages']>();
+    listFavoriteTemplatesMock =
+      jest.fn<FavoritesRepository['listFavoriteTemplates']>();
     favoritePageMock = jest.fn<FavoritesRepository['favoritePage']>();
     unfavoritePageMock = jest.fn<FavoritesRepository['unfavoritePage']>();
     repository = {
       getFavoriteIds: jest.fn<FavoritesRepository['getFavoriteIds']>(),
-      listFavoritePages: jest.fn<FavoritesRepository['listFavoritePages']>(),
-      listFavoriteTemplates:
-        jest.fn<FavoritesRepository['listFavoriteTemplates']>(),
+      listFavoritePages: listFavoritePagesMock,
+      listFavoriteTemplates: listFavoriteTemplatesMock,
       favoritePage: favoritePageMock,
       unfavoritePage: unfavoritePageMock,
       favoriteTemplate: jest.fn<FavoritesRepository['favoriteTemplate']>(),
@@ -435,5 +443,127 @@ describe('Favorites API (e2e)', () => {
         expect(res.body).toMatchObject({ code: 'RATE_LIMIT_UNAVAILABLE' });
       });
     expect(unfavoritePageMock).not.toHaveBeenCalled();
+  });
+
+  it('AC-2 AC-5 validates remaining UUID params, size bounds, defaults, and cursor forwarding', async () => {
+    const cursorTime = new Date('2026-12-08T07:00:00.123Z');
+    const encodedCursor = encodeFavoriteCursor({
+      createdAt: cursorTime,
+      id: favoriteRowId,
+    });
+    repository.listFavoritePages.mockResolvedValue({
+      items: [],
+      nextCursor: null,
+    });
+    repository.listFavoriteTemplates.mockResolvedValue({
+      items: [],
+      nextCursor: null,
+    });
+
+    await request(app.getHttpServer())
+      .delete('/api/v1/favorites/pages/not-a-uuid')
+      .set('x-test-user', creatorA)
+      .expect(422)
+      .expect('Cache-Control', 'no-store')
+      .expect((res) => {
+        expect(res.body).toMatchObject({ code: 'VALIDATION_FAILED' });
+      });
+
+    await request(app.getHttpServer())
+      .put('/api/v1/favorites/templates/not-a-uuid')
+      .set('x-test-user', creatorA)
+      .expect(422)
+      .expect('Cache-Control', 'no-store')
+      .expect((res) => {
+        expect(res.body).toMatchObject({ code: 'VALIDATION_FAILED' });
+      });
+
+    await request(app.getHttpServer())
+      .delete('/api/v1/favorites/templates/not-a-uuid')
+      .set('x-test-user', creatorA)
+      .expect(422)
+      .expect('Cache-Control', 'no-store')
+      .expect((res) => {
+        expect(res.body).toMatchObject({ code: 'VALIDATION_FAILED' });
+      });
+
+    await request(app.getHttpServer())
+      .get('/api/v1/favorites/pages?size=0')
+      .set('x-test-user', creatorA)
+      .expect(422)
+      .expect('Cache-Control', 'no-store')
+      .expect((res) => {
+        expect(res.body).toMatchObject({ code: 'VALIDATION_FAILED' });
+      });
+
+    await request(app.getHttpServer())
+      .get(`/api/v1/favorites/pages?cursor=${encodedCursor}`)
+      .set('x-test-user', creatorA)
+      .expect(200)
+      .expect('Cache-Control', 'no-store');
+
+    expect(listFavoritePagesMock).toHaveBeenCalledWith({
+      creatorId: creatorA,
+      size: 20,
+      cursor: { createdAt: cursorTime, id: favoriteRowId },
+    });
+
+    await request(app.getHttpServer())
+      .get(`/api/v1/favorites/templates?cursor=${encodedCursor}&size=15`)
+      .set('x-test-user', creatorA)
+      .expect(200)
+      .expect('Cache-Control', 'no-store');
+
+    expect(listFavoriteTemplatesMock).toHaveBeenCalledWith({
+      creatorId: creatorA,
+      size: 15,
+      cursor: { createdAt: cursorTime, id: favoriteRowId },
+    });
+  });
+
+  it('AC-2 keeps Cache-Control: no-store on unexpected 500 errors without leaking internal details', async () => {
+    repository.getFavoriteIds.mockRejectedValueOnce(
+      new Error('sensitive database connection string'),
+    );
+
+    await request(app.getHttpServer())
+      .get('/api/v1/favorites/ids')
+      .set('x-test-user', creatorA)
+      .expect(500)
+      .expect('Cache-Control', 'no-store')
+      .expect((res) => {
+        expect(res.body).toMatchObject({ code: 'INTERNAL_SERVER_ERROR' });
+        expect(JSON.stringify(res.body)).not.toContain(
+          'sensitive database connection string',
+        );
+      });
+  });
+
+  it('AC-4 isolates favoritesWrites rate limits per creator across page and template mutations', async () => {
+    repository.unfavoriteTemplate.mockResolvedValue(undefined);
+    repository.favoriteTemplate.mockResolvedValue({
+      favorited: true,
+      templateId,
+      favoritedAt: new Date('2026-12-08T07:10:00.000Z'),
+    });
+
+    for (let i = 0; i < rateLimitPolicies.favoritesWrites.limit; i++) {
+      await request(app.getHttpServer())
+        .delete(`/api/v1/favorites/templates/${templateId}`)
+        .set('x-test-user', creatorA)
+        .expect(204);
+    }
+
+    await request(app.getHttpServer())
+      .put(`/api/v1/favorites/templates/${templateId}`)
+      .set('x-test-user', creatorA)
+      .expect(429)
+      .expect('Cache-Control', 'no-store');
+
+    await request(app.getHttpServer())
+      .put(`/api/v1/favorites/templates/${templateId}`)
+      .set('x-test-user', creatorB)
+      .expect(200)
+      .expect('Cache-Control', 'no-store');
   });
 });

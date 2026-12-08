@@ -6,8 +6,16 @@ import axios, {
   CanceledError,
   type InternalAxiosRequestConfig,
 } from "axios";
+import {
+  FAVORITE_PAGE_LIMIT,
+  FAVORITE_TEMPLATE_LIMIT,
+  favoriteCursorPayloadSchema,
+  favoriteIdsResponseSchema,
+  favoriteListQuerySchema,
+} from "@letterly/contracts/favorites";
 import { apiClient } from "../../lib/api/transport";
 import { createSignInPath, parseSafeReturnPath } from "../../lib/return-path";
+import { formatRelativeDate } from "../pages/dashboard/format-relative-date";
 import {
   favoritePage,
   favoriteTemplate,
@@ -18,6 +26,7 @@ import {
   unfavoriteTemplate,
 } from "./api/favorites-api";
 import { favoriteKeys } from "./api/query-keys";
+import { normalizeFavoritesTab } from "./favorites-tab";
 import {
   applyOptimisticIdsUpdate,
   removeItemFromInfiniteList,
@@ -238,4 +247,194 @@ test("optimistic ID and infinite list helpers roll back one failed item without 
     restored?.pages[0]?.items.map((item) => item.id),
     [pageIdA, pageIdB],
   );
+});
+
+test("AC-7 normalizeFavoritesTab defaults omitted, null, and unknown tabs to pages", () => {
+  assert.equal(normalizeFavoritesTab(undefined), "pages");
+  assert.equal(normalizeFavoritesTab(null), "pages");
+  assert.equal(normalizeFavoritesTab(""), "pages");
+  assert.equal(normalizeFavoritesTab("unknown"), "pages");
+  assert.equal(normalizeFavoritesTab("TEMPLATES"), "pages");
+  assert.equal(normalizeFavoritesTab("templates"), "templates");
+});
+
+test("AC-7 formatRelativeDate handles invalid dates, future clocks, and every relative unit", () => {
+  const now = Date.parse("2026-12-08T12:00:00.000Z");
+  assert.equal(formatRelativeDate("not-a-date", now), "Unknown date");
+  assert.equal(formatRelativeDate("2026-12-08T12:05:00.000Z", now), "just now");
+  assert.equal(formatRelativeDate("2026-12-08T12:00:00.000Z", now), "just now");
+  assert.equal(
+    formatRelativeDate("2026-12-08T11:59:30.000Z", now),
+    "30 seconds ago",
+  );
+  assert.equal(
+    formatRelativeDate("2026-12-08T11:55:00.000Z", now),
+    "5 minutes ago",
+  );
+  assert.equal(
+    formatRelativeDate("2026-12-08T09:00:00.000Z", now),
+    "3 hours ago",
+  );
+  assert.equal(
+    formatRelativeDate("2026-12-06T12:00:00.000Z", now),
+    "2 days ago",
+  );
+  assert.equal(
+    formatRelativeDate("2026-10-08T12:00:00.000Z", now),
+    "2 months ago",
+  );
+  assert.equal(
+    formatRelativeDate("2025-12-08T12:00:00.000Z", now),
+    "1 year ago",
+  );
+});
+
+test("AC-2 AC-4 favorites contracts enforce list bounds, strict cursors, and ID caps", () => {
+  assert.deepEqual(favoriteListQuerySchema.parse({}), { size: 20 });
+  assert.throws(() => favoriteListQuerySchema.parse({ size: 0 }));
+  assert.throws(() => favoriteListQuerySchema.parse({ size: 51 }));
+
+  assert.throws(() =>
+    favoriteCursorPayloadSchema.parse({
+      version: 1,
+      createdAt: "2026-12-08T07:00:00.000Z",
+      id: pageIdA,
+      unexpected: true,
+    }),
+  );
+
+  const overPageCap = Array.from(
+    { length: FAVORITE_PAGE_LIMIT + 1 },
+    () => pageIdA,
+  );
+  const overTemplateCap = Array.from(
+    { length: FAVORITE_TEMPLATE_LIMIT + 1 },
+    () => templateIdA,
+  );
+  assert.throws(() =>
+    favoriteIdsResponseSchema.parse({ pageIds: overPageCap, templateIds: [] }),
+  );
+  assert.throws(() =>
+    favoriteIdsResponseSchema.parse({
+      pageIds: [],
+      templateIds: overTemplateCap,
+    }),
+  );
+});
+
+test("AC-4 AC-9 favorites API maps 429 and 503 errors on DELETE and rejects invalid list sizes client side", async () => {
+  let calls = 0;
+  apiClient.defaults.adapter = async () => {
+    calls++;
+    throw new Error("should not execute");
+  };
+  await assert.rejects(listFavoritePages({ size: 51 }));
+  await assert.rejects(listFavoriteTemplates({ size: 0 }));
+  assert.equal(calls, 0);
+
+  apiClient.defaults.adapter = async (config) => {
+    if (config.url?.includes("/pages/")) {
+      throw new AxiosError(
+        "Too Many Requests",
+        "ERR_BAD_REQUEST",
+        config,
+        undefined,
+        {
+          config,
+          headers: new AxiosHeaders({ "retry-after": "30" }),
+          status: 429,
+          statusText: "Too Many Requests",
+          data: {
+            statusCode: 429,
+            code: "RATE_LIMITED",
+            message: "Too many favorite updates.",
+            details: { retryAfterSeconds: 30 },
+            requestId,
+          },
+        },
+      );
+    }
+    throw new AxiosError(
+      "Service Unavailable",
+      "ERR_BAD_RESPONSE",
+      config,
+      undefined,
+      {
+        config,
+        headers: new AxiosHeaders(),
+        status: 503,
+        statusText: "Service Unavailable",
+        data: {
+          statusCode: 503,
+          code: "RATE_LIMIT_UNAVAILABLE",
+          message: "Rate limiting is temporarily unavailable.",
+          requestId,
+        },
+      },
+    );
+  };
+
+  await assert.rejects(unfavoritePage(pageIdA), {
+    name: "WebApiError",
+    statusCode: 429,
+    code: "RATE_LIMITED",
+  });
+  await assert.rejects(unfavoriteTemplate(templateIdA), {
+    name: "WebApiError",
+    statusCode: 503,
+    code: "RATE_LIMIT_UNAVAILABLE",
+  });
+});
+
+test("AC-9 optimistic ID and infinite list helpers handle undefined caches, deduplication, and idempotent restore", () => {
+  const fromEmpty = applyOptimisticIdsUpdate(undefined, {
+    targetType: "template",
+    targetId: templateIdA,
+    nextFavorited: true,
+  });
+  assert.deepEqual(fromEmpty, { pageIds: [], templateIds: [templateIdA] });
+
+  const deduped = applyOptimisticIdsUpdate(fromEmpty, {
+    targetType: "template",
+    targetId: templateIdA,
+    nextFavorited: true,
+  });
+  assert.deepEqual(deduped.templateIds, [templateIdA]);
+
+  assert.equal(
+    rollbackIdsUpdate(
+      undefined,
+      { targetType: "template", targetId: templateIdA, nextFavorited: true },
+      false,
+      -1,
+    ),
+    undefined,
+  );
+  const rolledBackNewStar = rollbackIdsUpdate(
+    deduped,
+    { targetType: "template", targetId: templateIdA, nextFavorited: true },
+    false,
+    -1,
+  );
+  assert.deepEqual(rolledBackNewStar?.templateIds, []);
+
+  const infiniteList = {
+    pageParams: [undefined],
+    pages: [{ items: [{ id: pageIdA }], nextCursor: null }],
+  };
+  assert.equal(
+    removeItemFromInfiniteList(undefined, pageIdA).nextData,
+    undefined,
+  );
+  assert.equal(
+    removeItemFromInfiniteList(infiniteList, pageIdB).removed,
+    undefined,
+  );
+  // Restoring an already present item does not duplicate it
+  const alreadyThere = restoreItemInInfiniteList(infiniteList, {
+    pageIndex: 0,
+    itemIndex: 0,
+    item: { id: pageIdA },
+  });
+  assert.equal(alreadyThere, infiniteList);
 });

@@ -639,8 +639,8 @@ Replace the final `Coming soon` placeholder in the creator sidebar with per crea
   - [x] Slice 2: Build NestJS `FavoritesModule` (`/api/v1/favorites/*`), `favoritesWrites` rate limit policy, `no-store` middleware coverage, OpenAPI registration, and API unit and e2e tests. Covers AC-1 through AC-6.
   - [x] Slice 3: Add web favorites transport, `creatorId` scoped TanStack Query hooks, `parseSafeReturnPath` allowlist, sidebar link activation, `/dashboard/favorites` tabbed screen, and `FavoriteToggleButton` across `PageSummaryCard`, `CatalogTemplateCard`, and editor headers. Covers AC-6 through AC-9.
   - [x] Slice 4: Wire Playwright favorites fixtures and authenticated helper mocks, update `workspace-navigation.spec.ts`, add dedicated Favorites browser and accessibility tests, and verify full unit, API, OpenAPI, and `ui-performance.spec.ts` suites. Covers AC-10.
-- [ ] Verify it: `/check verify Workspace Favorites`
-- [ ] Test it: `/test Workspace Favorites`
+- [x] Verify it: `/check verify Workspace Favorites` (live Neon PostgreSQL schema verified, live NestJS API and OpenAPI verified, `pnpm check:commit` and `pnpm test` pass across 5 workspaces, live Chromium UI flows pass with 0 Axe WCAG AA violations across desktop and mobile, and `pnpm --filter web test:e2e:fixtures` passes 407/407 with 3 intentional skips and 0 failures including `ui-performance.spec.ts` CSS budgets)
+- [x] Test it: `/test Workspace Favorites`
 - [ ] Review it (fresh model): `/check review Workspace Favorites`
 - [ ] Document it: `/document Workspace Favorites`
 - [ ] Sync it: `/sync`
