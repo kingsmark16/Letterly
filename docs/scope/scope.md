@@ -41,7 +41,7 @@ _Every box is a suggested next action. You can skip a check when you understand 
 | 26  | Month by Month template                            | Slice 15      | done        |
 | 27  | Pressed Note template                              | Slice 16      | done        |
 | 28  | Golden Tribute template                            | Slice 17      | done        |
-| 29  | Workspace Favorites                                | Slice 18      | in-progress |
+| 29  | Workspace Favorites                                | Slice 18      | done        |
 
 ## Foundations
 
@@ -627,7 +627,7 @@ Spec [0029](../specs/0029-golden-tribute-template.md)
 
 ## Slice 18: Workspace Favorites
 
-### 29. Workspace Favorites, in-progress
+### 29. Workspace Favorites, done
 
 Replace the final `Coming soon` placeholder in the creator sidebar with per creator favorites covering both owned pages and active catalog templates, backed by two relational PostgreSQL tables, an isolated NestJS `FavoritesModule`, a shared `creatorId` scoped IDs cache, accessible star toggles across workspace cards and editor headers, and a two tab `/dashboard/favorites` workspace route.
 
@@ -642,8 +642,8 @@ Replace the final `Coming soon` placeholder in the creator sidebar with per crea
 - [x] Verify it: `/check verify Workspace Favorites` (live Neon PostgreSQL schema verified, live NestJS API and OpenAPI verified, `pnpm check:commit` and `pnpm test` pass across 5 workspaces, live Chromium UI flows pass with 0 Axe WCAG AA violations across desktop and mobile, and `pnpm --filter web test:e2e:fixtures` passes 407/407 with 3 intentional skips and 0 failures including `ui-performance.spec.ts` CSS budgets)
 - [x] Test it: `/test Workspace Favorites`
 - [x] Review it (fresh model): `/check review Workspace Favorites` (independent read only review recorded at [the 2026-12-08 findings report](../reviews/2026-12-08-feat-workspace-favorites.md); majors, minors, and nits resolved and re-verified)
-- [ ] Document it: `/document Workspace Favorites`
-- [ ] Sync it: `/sync`
+- [x] Document it: `/document Workspace Favorites` (recorded in `CHANGELOG.md`)
+- [x] Sync it: `/sync` (created API and web favorites `AGENTS.md` context files and updated root, HTTP, catalog, pages, contracts, and database `AGENTS.md` files)
 
 Spec [0030](../specs/0030-workspace-favorites/index.md) · code in `packages/database/prisma/schema.prisma`, `packages/contracts/src/favorites.ts`, `apps/api/src/modules/favorites/`, `apps/web/src/features/favorites/`, `apps/web/src/app/dashboard/favorites/`
 

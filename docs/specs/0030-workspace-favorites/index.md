@@ -1,7 +1,7 @@
 # 0030. Workspace Favorites for Pages and Templates
 
 **Date**: 2026-12-08
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 
