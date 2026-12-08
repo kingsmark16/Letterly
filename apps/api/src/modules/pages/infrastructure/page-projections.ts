@@ -6,6 +6,7 @@ import {
 import type {
   OwnerPage,
   PageImageState,
+  PageSummary,
   PublicPage,
 } from '../domain/page.types';
 import { TemplateDefinitionUnavailableError } from '../application/template-definition-unavailable.error';
@@ -28,6 +29,55 @@ export function ownerProjection(templateVersion: {
   if (!catalog || !template || !adapter)
     throw new TemplateDefinitionUnavailableError();
   return { template, adapter, catalog };
+}
+
+export function mapPageSummaryRow(page: {
+  id: string;
+  content: unknown;
+  status: PageSummary['status'];
+  contentVersion: number;
+  createdAt: Date;
+  updatedAt: Date;
+  pageJourney: {
+    draftRevision: {
+      rootQuestion: {
+        prompt: string;
+        choices: Array<{ key: string; label: string }>;
+      };
+    };
+  } | null;
+  templateVersion: {
+    id: string;
+    version: number;
+    registryKey: string;
+    template: {
+      id: string;
+      key: string;
+    };
+  };
+}): PageSummary {
+  const { adapter, catalog } = ownerProjection(page.templateVersion);
+  const summary = adapter.summarize({
+    content: page.content,
+    firstQuestion: page.pageJourney?.draftRevision.rootQuestion,
+  });
+
+  return {
+    id: page.id,
+    ...summary,
+    status: page.status,
+    contentVersion: page.contentVersion,
+    template: {
+      id: page.templateVersion.template.id,
+      key: page.templateVersion.template.key,
+      name: catalog.name,
+      templateVersionId: page.templateVersion.id,
+      version: page.templateVersion.version,
+      registryKey: page.templateVersion.registryKey,
+    },
+    createdAt: page.createdAt,
+    updatedAt: page.updatedAt,
+  };
 }
 
 export function mapOwnerPage(page: {

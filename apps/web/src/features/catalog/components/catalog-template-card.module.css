@@ -61,7 +61,15 @@
   min-width: 0;
 }
 
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
 .copy h3 {
+  min-width: 0;
   margin: 0;
   color: var(--letterly-ink);
   font-family: var(--font-display);
@@ -69,6 +77,13 @@
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: var(--text-heading-3--line-height);
+}
+
+.meta {
+  margin-top: var(--spacing-2);
+  color: var(--letterly-ink-muted);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
 }
 
 .copy > p {

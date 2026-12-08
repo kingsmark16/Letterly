@@ -19,7 +19,8 @@
     "./moderation": "./src/moderation.ts",
     "./admin-operations": "./src/admin-operations.ts",
     "./admin-deletions": "./src/admin-deletions.ts",
-    "./admin-overview": "./src/admin-overview.ts"
+    "./admin-overview": "./src/admin-overview.ts",
+    "./favorites": "./src/favorites.ts"
   },
   "scripts": {
     "check-types": "tsc --noEmit",

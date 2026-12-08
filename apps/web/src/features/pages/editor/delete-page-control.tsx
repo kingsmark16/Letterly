@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { deletePage } from "../api/lifecycle";
 import { type WebApiError } from "../../../lib/api/errors";
 import { pageKeys } from "../api/query-keys";
+import { favoriteKeys } from "../../favorites/api/query-keys";
 import { ConfirmationDialog } from "../../../components/confirmation-dialog";
 import styles from "./draft-editor.module.css";
 
@@ -28,6 +29,7 @@ export function DeletePageControl({
       setDeleteOpen(false);
       queryClient.removeQueries({ queryKey: pageKeys.detail(pageId) });
       void queryClient.invalidateQueries({ queryKey: pageKeys.all });
+      void queryClient.invalidateQueries({ queryKey: favoriteKeys.all });
       router.push("/dashboard/pages");
     },
     onError: (error) => setErrorMessage(error.message),

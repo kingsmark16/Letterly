@@ -41,6 +41,7 @@ _Every box is a suggested next action. You can skip a check when you understand 
 | 26  | Month by Month template                            | Slice 15      | done        |
 | 27  | Pressed Note template                              | Slice 16      | done        |
 | 28  | Golden Tribute template                            | Slice 17      | done        |
+| 29  | Workspace Favorites                                | Slice 18      | in-progress |
 
 ## Foundations
 
@@ -623,6 +624,28 @@ Activate the Appreciation category and build the Golden Tribute template (`appre
 - [x] Sync it: `/sync` (updated template, pages API, and web template `AGENTS.md` context files)
 
 Spec [0029](../specs/0029-golden-tribute-template.md)
+
+## Slice 18: Workspace Favorites
+
+### 29. Workspace Favorites, in-progress
+
+Replace the final `Coming soon` placeholder in the creator sidebar with per creator favorites covering both owned pages and active catalog templates, backed by two relational PostgreSQL tables, an isolated NestJS `FavoritesModule`, a shared `creatorId` scoped IDs cache, accessible star toggles across workspace cards and editor headers, and a two tab `/dashboard/favorites` workspace route.
+
+**Done when:** signed in creators can star and unstar their own pages and active catalog templates idempotently within bounded limits, `/dashboard/favorites` lists both in URL synced `Pages` and `Templates` tabs with live count badges and keyboard focus management, public `/api/v1/catalog` remains unpersonalized, and contract, API, OpenAPI, unit, and Playwright browser checks (including `ui-performance.spec.ts` budgets and 0 Axe WCAG AA violations) pass.
+
+- [x] Design Workspace Favorites (spec): `/architect Workspace Favorites` · [0030](../specs/0030-workspace-favorites/index.md)
+- [x] Build it: `/develop Workspace Favorites`
+  - [x] Slice 1: Add `CreatorFavoritePage` and `CreatorFavoriteTemplate` Prisma models, migration, cascade tests, and shared Zod contracts (`packages/contracts/src/favorites.ts` and `FAVORITES_LIMIT_REACHED`). Covers AC-1, AC-2, AC-4, and AC-5.
+  - [x] Slice 2: Build NestJS `FavoritesModule` (`/api/v1/favorites/*`), `favoritesWrites` rate limit policy, `no-store` middleware coverage, OpenAPI registration, and API unit and e2e tests. Covers AC-1 through AC-6.
+  - [x] Slice 3: Add web favorites transport, `creatorId` scoped TanStack Query hooks, `parseSafeReturnPath` allowlist, sidebar link activation, `/dashboard/favorites` tabbed screen, and `FavoriteToggleButton` across `PageSummaryCard`, `CatalogTemplateCard`, and editor headers. Covers AC-6 through AC-9.
+  - [x] Slice 4: Wire Playwright favorites fixtures and authenticated helper mocks, update `workspace-navigation.spec.ts`, add dedicated Favorites browser and accessibility tests, and verify full unit, API, OpenAPI, and `ui-performance.spec.ts` suites. Covers AC-10.
+- [ ] Verify it: `/check verify Workspace Favorites`
+- [ ] Test it: `/test Workspace Favorites`
+- [ ] Review it (fresh model): `/check review Workspace Favorites`
+- [ ] Document it: `/document Workspace Favorites`
+- [ ] Sync it: `/sync`
+
+Spec [0030](../specs/0030-workspace-favorites/index.md) · code in `packages/database/prisma/schema.prisma`, `packages/contracts/src/favorites.ts`, `apps/api/src/modules/favorites/`, `apps/web/src/features/favorites/`, `apps/web/src/app/dashboard/favorites/`
 
 ## Deferred
 

@@ -68,6 +68,28 @@ export default tseslint.config(
   },
   {
     files: [
+      'src/modules/favorites/application/**/*.ts',
+      'src/modules/favorites/domain/**/*.ts',
+    ],
+    ignores: ['**/*.spec.ts'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex:
+                '^(?!@letterly/(?:contracts|templates)(?:$|/)|\\./[^/]+$|\\.\\./domain/[^/]+$).+',
+              message:
+                'Favorites domain and application code use only plain domain types, ports, contracts, and trusted template definitions.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: [
       'src/modules/pages/application/**/*.ts',
       'src/modules/pages/domain/**/*.ts',
     ],

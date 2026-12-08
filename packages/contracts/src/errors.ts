@@ -65,6 +65,7 @@ export const apiErrorCodeSchema = z.enum([
   "INVALID_DELETION_STATE",
   "INVALID_CONFIRMATION",
   "RATE_LIMIT_STORE_UNAVAILABLE",
+  "FAVORITES_LIMIT_REACHED",
 ]);
 
 export const validationIssueSchema = z.object({

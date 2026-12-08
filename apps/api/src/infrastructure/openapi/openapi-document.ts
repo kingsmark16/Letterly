@@ -7,6 +7,7 @@ import {
 import { AppModule } from '../../app.module';
 import { AdminModule } from '../../modules/admin/admin.module';
 import { CatalogModule } from '../../modules/catalog/catalog.module';
+import { FavoritesModule } from '../../modules/favorites/favorites.module';
 import { PagesModule } from '../../modules/pages/pages.module';
 import { HealthModule } from '../health/health.module';
 import {
@@ -47,7 +48,14 @@ export function createOpenApiDocument(app: INestApplication): OpenAPIObject {
     .build();
 
   const document = SwaggerModule.createDocument(app, config, {
-    include: [AppModule, HealthModule, CatalogModule, PagesModule, AdminModule],
+    include: [
+      AppModule,
+      HealthModule,
+      CatalogModule,
+      PagesModule,
+      FavoritesModule,
+      AdminModule,
+    ],
     deepScanRoutes: false,
     autoTagControllers: false,
     operationIdFactory: (controllerKey, methodKey) =>

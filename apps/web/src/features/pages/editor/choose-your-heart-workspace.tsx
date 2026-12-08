@@ -24,6 +24,11 @@ import { getOwnerPageJourney, saveOwnerPageJourney } from "../api/journeys";
 import { savePage } from "../api/lifecycle";
 import { type WebApiError } from "../../../lib/api/errors";
 import { pageKeys } from "../api/query-keys";
+import {
+  FavoriteErrorBanner,
+  type FavoriteSurfaceError,
+} from "../../favorites/components/favorite-error-banner";
+import { FavoriteToggleButton } from "../../favorites/components/favorite-toggle-button";
 import { DeletePageControl } from "./delete-page-control";
 import styles from "./draft-editor.module.css";
 import { EditorAnalytics } from "./editor-analytics";
@@ -163,6 +168,8 @@ export function ChooseYourHeartWorkspace({
   const [activeContentWorkspace, setActiveContentWorkspace] =
     useState<ContentWorkspace>("basics");
   const [leaveOpen, setLeaveOpen] = useState(false);
+  const [favoriteError, setFavoriteError] =
+    useState<FavoriteSurfaceError | null>(null);
 
   const journeyKey = useMemo(() => ["page-journey", page.id], [page.id]);
   const journeyQuery = useQuery<PageJourneyOwnerResponse, WebApiError>({
@@ -682,7 +689,22 @@ export function ChooseYourHeartWorkspace({
             onChange={changeSection}
             published={isPublished}
           />
+          <FavoriteToggleButton
+            targetType="page"
+            targetId={page.id}
+            itemLabel="this letter"
+            addLabel="Favorite this letter"
+            removeLabel="Remove letter from favorites"
+            onBeforeMutate={() => setFavoriteError(null)}
+            onError={(error, _variables, retry) =>
+              setFavoriteError({ error, retry })
+            }
+          />
         </div>
+        <FavoriteErrorBanner
+          surfaceError={favoriteError}
+          onDismiss={() => setFavoriteError(null)}
+        />
 
         <div
           className={`${styles.editorGrid} ${

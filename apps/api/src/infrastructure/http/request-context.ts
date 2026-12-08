@@ -20,6 +20,13 @@ export function isBetterAuthRequest(request: Request): boolean {
   return request.path === '/api/auth' || request.path.startsWith('/api/auth/');
 }
 
+export function isFavoritesRequest(request: Pick<Request, 'path'>): boolean {
+  return (
+    request.path === '/api/v1/favorites' ||
+    request.path.startsWith('/api/v1/favorites/')
+  );
+}
+
 export function requestContextMiddleware(
   request: RequestWithContext,
   response: Response,
@@ -30,7 +37,7 @@ export function requestContextMiddleware(
     return;
   }
 
-  if (isHealthRequest(request)) {
+  if (isHealthRequest(request) || isFavoritesRequest(request)) {
     response.setHeader('Cache-Control', 'no-store');
   }
 

@@ -1,0 +1,562 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { ownerPage, pageId, session } from "./fixtures/owner-page";
+
+const secondPageId = "44444444-4444-4444-8444-444444444444";
+const secretLetterTemplateId = "33333333-3333-4333-8333-333333333333";
+const secretLetterVersionId = "22222222-2222-4222-8222-222222222222";
+
+const publishedSummary = {
+  id: pageId,
+  recipientLabel: "Mia",
+  status: "PUBLISHED" as const,
+  contentVersion: 3,
+  preview: { title: "For Mia" },
+  template: {
+    id: secretLetterTemplateId,
+    key: "secret-letter",
+    name: "Secret Letter",
+    templateVersionId: secretLetterVersionId,
+    version: 1,
+    registryKey: "confession.secret-letter",
+  },
+  createdAt: "2026-12-01T10:00:00.000Z",
+  updatedAt: "2026-12-05T10:00:00.000Z",
+};
+
+const archivedSummary = {
+  ...publishedSummary,
+  id: secondPageId,
+  recipientLabel: "Noah",
+  status: "ARCHIVED" as const,
+  preview: { title: "Archived keepsake" },
+};
+
+const favoriteTemplateSummary = {
+  id: secretLetterTemplateId,
+  categoryKey: "confession",
+  categoryName: "Confession",
+  key: "secret-letter",
+  name: "Secret Letter",
+  description: "A romantic letter with optional interactive features.",
+  displayOrder: 1,
+  currentVersion: {
+    id: secretLetterVersionId,
+    version: 1,
+    capabilities: [
+      "recipient-name",
+      "main-message",
+      "images",
+      "music",
+      "questions",
+      "password-protection",
+    ],
+    audioCapability: "optional" as const,
+  },
+  favoritedAt: "2026-12-08T07:00:00.000Z",
+};
+
+async function expectNoAxeViolations(page: Page): Promise<void> {
+  const result = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(result.violations).toEqual([]);
+}
+
+test.describe("Workspace Favorites", () => {
+  test("signed out visitors see DashboardShell sign-in prompt and zero /favorites/ids requests on catalog", async ({
+    page,
+  }) => {
+    let favoritesIdsRequests = 0;
+    await page.route("**/api/auth/get-session**", (route) =>
+      route.fulfill({ status: 200, json: null }),
+    );
+    await page.route("**/api/v1/favorites/ids", (route) => {
+      favoritesIdsRequests += 1;
+      return route.fulfill({
+        status: 401,
+        json: {
+          statusCode: 401,
+          code: "UNAUTHENTICATED",
+          message: "Authentication required",
+          requestId: "55555555-5555-4555-8555-555555555555",
+        },
+      });
+    });
+
+    await page.goto("/dashboard/favorites");
+    const signInLink = page.getByRole("link", { name: "Sign in to continue" });
+    await expect(signInLink).toBeVisible();
+    await expect(signInLink).toHaveAttribute(
+      "href",
+      "/sign-in?returnTo=%2Fdashboard%2Ffavorites",
+    );
+
+    await page.goto("/templates?category=confession");
+    const starButton = page
+      .getByRole("button", { name: "Favorite Secret Letter" })
+      .first();
+    await expect(starButton).toBeVisible();
+    await expect(starButton).toBeEnabled();
+    expect(favoritesIdsRequests).toBe(0);
+
+    await starButton.click();
+    await expect(page).toHaveURL(
+      /\/sign-in\?returnTo=%2Ftemplates%3Fcategory%3Dconfession$/,
+    );
+    expect(favoritesIdsRequests).toBe(0);
+  });
+
+  test("stars pages from My Pages and editor, manages Favorites tabs with focus transfer, and passes Axe", async ({
+    page,
+    isMobile,
+  }, testInfo) => {
+    const favoritePageIds = new Set<string>([secondPageId]);
+    const favoriteTemplateIds = new Set<string>();
+    const favoritedAtById = new Map<string, string>([
+      [secondPageId, "2026-12-08T06:00:00.000Z"],
+    ]);
+
+    await page.route("**/api/auth/get-session**", (route) =>
+      route.fulfill({ status: 200, json: session }),
+    );
+    await page.route("**/api/v1/pages?*", (route) =>
+      route.fulfill({
+        status: 200,
+        json: { items: [publishedSummary, archivedSummary], nextCursor: null },
+      }),
+    );
+    await page.route(`**/api/v1/pages/${pageId}`, (route) =>
+      route.fulfill({
+        status: 200,
+        json: ownerPage(
+          3,
+          "Mia",
+          "Dear Mia, thank you.",
+          "2026-12-05T10:00:00.000Z",
+        ),
+      }),
+    );
+    await page.route(`**/api/v1/pages/${pageId}/questions`, (route) =>
+      route.fulfill({ status: 200, json: [] }),
+    );
+    await page.route(`**/api/v1/pages/${pageId}/submissions**`, (route) =>
+      route.fulfill({
+        status: 200,
+        json: { items: [], unreadCount: 0, nextCursor: null },
+      }),
+    );
+    await page.route("**/api/v1/favorites/ids", (route) =>
+      route.fulfill({
+        status: 200,
+        json: {
+          pageIds: [...favoritePageIds],
+          templateIds: [...favoriteTemplateIds],
+        },
+      }),
+    );
+    await page.route("**/api/v1/favorites/pages*", (route) => {
+      const items = [publishedSummary, archivedSummary]
+        .filter((item) => favoritePageIds.has(item.id))
+        .map((item) => ({
+          ...item,
+          favoritedAt:
+            favoritedAtById.get(item.id) ?? "2026-12-08T07:00:00.000Z",
+        }));
+      return route.fulfill({
+        status: 200,
+        json: { items, nextCursor: null },
+      });
+    });
+    await page.route("**/api/v1/favorites/templates*", (route) => {
+      const savedId = [...favoriteTemplateIds][0];
+      return route.fulfill({
+        status: 200,
+        json: {
+          items: savedId ? [{ ...favoriteTemplateSummary, id: savedId }] : [],
+          nextCursor: null,
+        },
+      });
+    });
+    await page.route("**/api/v1/favorites/pages/*", (route) => {
+      const targetId = new URL(route.request().url()).pathname
+        .split("/")
+        .at(-1)!;
+      if (route.request().method() === "PUT") {
+        favoritePageIds.add(targetId);
+        const now = "2026-12-08T07:05:00.000Z";
+        favoritedAtById.set(targetId, now);
+        return route.fulfill({
+          status: 200,
+          json: { favorited: true, pageId: targetId, favoritedAt: now },
+        });
+      }
+      if (route.request().method() === "DELETE") {
+        favoritePageIds.delete(targetId);
+        return route.fulfill({ status: 204 });
+      }
+      return route.continue();
+    });
+
+    await page.goto("/dashboard/pages");
+    const starMia = page.getByRole("button", { name: "Favorite For Mia" });
+    await expect(starMia).toBeVisible();
+    await expect(starMia).toHaveAttribute("aria-pressed", "false");
+
+    const starBox = await starMia.boundingBox();
+    expect(starBox).not.toBeNull();
+    expect(starBox!.width).toBeGreaterThanOrEqual(44);
+    expect(starBox!.height).toBeGreaterThanOrEqual(44);
+
+    // Ensure star button is never nested inside a link
+    expect(
+      await starMia.evaluate((element) => element.closest("a") === null),
+    ).toBe(true);
+
+    await starMia.click();
+    await expect(
+      page.getByRole("button", { name: "Remove For Mia from favorites" }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    // Verify editor header reflects active favorite state
+    await page.goto(`/dashboard/pages/${pageId}/edit?section=content`);
+    const editorStar = page.getByRole("button", {
+      name: "Remove letter from favorites",
+    });
+    await expect(editorStar).toBeVisible();
+    await expect(editorStar).toHaveAttribute("aria-pressed", "true");
+
+    // Check /dashboard/favorites at 1440x768 on desktop for zero sidebar overflow
+    if (!isMobile) {
+      await page.setViewportSize({ width: 1440, height: 768 });
+    }
+    await page.goto("/dashboard/favorites");
+
+    const pagesTab = page.getByRole("tab", { name: /Pages/ });
+    const templatesTab = page.getByRole("tab", { name: /Templates/ });
+    await expect(pagesTab).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator('[data-favorite-count="pages"]')).toHaveText("2");
+    await expect(page.locator('[data-favorite-count="templates"]')).toHaveText(
+      "0",
+    );
+
+    if (!isMobile) {
+      const sidebar = page.locator("aside");
+      const nav = page.getByRole("navigation", {
+        name: "Workspace navigation",
+      });
+      const dims = await sidebar.evaluate((el) => ({
+        scrollHeight: el.scrollHeight,
+        clientHeight: el.clientHeight,
+      }));
+      const navDims = await nav.evaluate((el) => ({
+        scrollHeight: el.scrollHeight,
+        clientHeight: el.clientHeight,
+      }));
+      expect(dims.scrollHeight).toBeLessThanOrEqual(dims.clientHeight);
+      expect(navDims.scrollHeight).toBeLessThanOrEqual(navDims.clientHeight);
+    }
+
+    // Published card routes to ?section=analytics, archived card shows Archived badge and ?section=content
+    await expect(
+      page.getByRole("link", { name: /Open published page "For Mia"/ }),
+    ).toHaveAttribute(
+      "href",
+      `/dashboard/pages/${pageId}/edit?section=analytics`,
+    );
+    await expect(
+      page.getByRole("link", {
+        name: /Open archived page "Archived keepsake"/,
+      }),
+    ).toHaveAttribute(
+      "href",
+      `/dashboard/pages/${secondPageId}/edit?section=content`,
+    );
+    await expect(page.getByText("Favorited").first()).toBeVisible();
+    await page.screenshot({
+      path: testInfo.outputPath("favorites-pages.png"),
+      fullPage: true,
+    });
+
+    await expectNoAxeViolations(page);
+
+    // Keyboard unstar from first card transfers focus to next card's star button, then heading on empty
+    const firstStar = page.getByRole("button", {
+      name: "Remove For Mia from favorites",
+    });
+    await firstStar.focus();
+    await page.keyboard.press("Enter");
+
+    await expect(page.locator('[data-favorite-count="pages"]')).toHaveText("1");
+    const secondStar = page.getByRole("button", {
+      name: "Remove Archived keepsake from favorites",
+    });
+    await expect(secondStar).toBeFocused();
+
+    await page.keyboard.press("Space");
+    await expect(page.locator('[data-favorite-count="pages"]')).toHaveText("0");
+    await expect(
+      page.getByRole("heading", { name: "No favorite pages yet." }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Favorite pages", exact: true }),
+    ).toBeFocused();
+    await expect(
+      page.getByRole("link", { name: "Browse My Pages" }),
+    ).toHaveAttribute("href", "/dashboard/pages");
+
+    await expectNoAxeViolations(page);
+
+    // Keyboard tab switch to Templates tab updates URL and shows empty state
+    await pagesTab.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page).toHaveURL(/\/dashboard\/favorites\?tab=templates$/);
+    await expect(templatesTab).toHaveAttribute("aria-selected", "true");
+    await expect(
+      page.getByRole("heading", { name: "No favorite templates yet." }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Explore templates" }),
+    ).toHaveAttribute("href", "/templates");
+    await expectNoAxeViolations(page);
+  });
+
+  test("bookmarks templates inline without colliding with category badge and supports Preview and Create draft in Favorites", async ({
+    page,
+  }, testInfo) => {
+    const favoriteTemplateIds = new Set<string>();
+
+    await page.route("**/api/auth/get-session**", (route) =>
+      route.fulfill({ status: 200, json: session }),
+    );
+    await page.route("**/api/v1/favorites/ids", (route) =>
+      route.fulfill({
+        status: 200,
+        json: { pageIds: [], templateIds: [...favoriteTemplateIds] },
+      }),
+    );
+    await page.route("**/api/v1/favorites/templates*", (route) => {
+      const savedId = [...favoriteTemplateIds][0];
+      return route.fulfill({
+        status: 200,
+        json: {
+          items: savedId ? [{ ...favoriteTemplateSummary, id: savedId }] : [],
+          nextCursor: null,
+        },
+      });
+    });
+    await page.route("**/api/v1/favorites/templates/*", (route) => {
+      const targetId = new URL(route.request().url()).pathname
+        .split("/")
+        .at(-1)!;
+      if (route.request().method() === "PUT") {
+        favoriteTemplateIds.add(targetId);
+        return route.fulfill({
+          status: 200,
+          json: {
+            favorited: true,
+            templateId: targetId,
+            favoritedAt: "2026-12-08T07:00:00.000Z",
+          },
+        });
+      }
+      if (route.request().method() === "DELETE") {
+        favoriteTemplateIds.delete(targetId);
+        return route.fulfill({ status: 204 });
+      }
+      return route.continue();
+    });
+
+    await page.goto("/templates/confession");
+    const card = page
+      .locator("article")
+      .filter({ has: page.getByRole("heading", { name: "Secret Letter" }) })
+      .first();
+    const starButton = card.getByRole("button", {
+      name: "Favorite Secret Letter",
+    });
+    const categoryBadge = card.getByText("Confession", { exact: true }).first();
+    await expect(starButton).toBeVisible();
+    await expect(categoryBadge).toBeVisible();
+
+    const starBox = await starButton.boundingBox();
+    const badgeBox = await categoryBadge.boundingBox();
+    expect(starBox).not.toBeNull();
+    expect(badgeBox).not.toBeNull();
+    expect(starBox!.width).toBeGreaterThanOrEqual(44);
+    expect(starBox!.height).toBeGreaterThanOrEqual(44);
+    const overlaps =
+      starBox!.x < badgeBox!.x + badgeBox!.width &&
+      starBox!.x + starBox!.width > badgeBox!.x &&
+      starBox!.y < badgeBox!.y + badgeBox!.height &&
+      starBox!.y + starBox!.height > badgeBox!.y;
+    expect(overlaps).toBe(false);
+
+    await starButton.click();
+    await expect(
+      card.getByRole("button", { name: "Remove Secret Letter from favorites" }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    await page.goto("/dashboard/favorites?tab=templates");
+    await expect(page.locator('[data-favorite-count="templates"]')).toHaveText(
+      "1",
+    );
+    const main = page.getByRole("main");
+    await expect(
+      main.getByRole("heading", { name: "Secret Letter", exact: true }),
+    ).toBeVisible();
+    await expect(
+      main.getByText("Confession", { exact: true }).first(),
+    ).toBeVisible();
+    await expect(main.getByText(/Favorited/)).toBeVisible();
+    await expect(
+      main.getByRole("button", { name: "Create draft with Secret Letter" }),
+    ).toBeVisible();
+    await page.screenshot({
+      path: testInfo.outputPath("favorites-templates.png"),
+      fullPage: true,
+    });
+
+    await main.getByRole("link", { name: /Preview/ }).click();
+    const previewDialog = page.getByRole("dialog", { name: /Secret Letter/ });
+    await expect(previewDialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(previewDialog).toBeHidden();
+
+    await expectNoAxeViolations(page);
+  });
+
+  test("handles 409 limit rollback, 500 rollback with retry, emptied-page auto fetch, and omits star on ResponsePagePicker", async ({
+    page,
+  }) => {
+    await page.route("**/api/auth/get-session**", (route) =>
+      route.fulfill({ status: 200, json: session }),
+    );
+    await page.route("**/api/v1/pages?*", (route) =>
+      route.fulfill({
+        status: 200,
+        json: { items: [publishedSummary], nextCursor: null },
+      }),
+    );
+
+    // 1. ResponsePagePicker omits star toggle controls
+    await page.route("**/api/v1/favorites/ids", (route) =>
+      route.fulfill({ status: 200, json: { pageIds: [], templateIds: [] } }),
+    );
+    await page.goto("/dashboard/responses");
+    await expect(
+      page.getByRole("heading", { name: "For Mia", exact: true }),
+    ).toBeVisible();
+    await expect(page.locator("[data-favorite-toggle-id]")).toHaveCount(0);
+
+    // 2. 409 FAVORITES_LIMIT_REACHED on My Pages rolls back and shows link to /dashboard/favorites
+    await page.route(`**/api/v1/favorites/pages/${pageId}`, (route) =>
+      route.fulfill({
+        status: 409,
+        json: {
+          statusCode: 409,
+          code: "FAVORITES_LIMIT_REACHED",
+          message: "You can favorite at most 200 pages",
+          requestId: "66666666-6666-4666-8666-666666666666",
+        },
+      }),
+    );
+    await page.goto("/dashboard/pages");
+    const starMia = page.getByRole("button", { name: "Favorite For Mia" });
+    await starMia.click();
+    const alert = page.locator('[data-favorite-error-banner="true"]');
+    await expect(alert).toContainText("You can favorite at most 200 pages");
+    await expect(
+      alert.getByRole("link", { name: "Manage favorites" }),
+    ).toHaveAttribute("href", "/dashboard/favorites");
+    await expect(starMia).toHaveAttribute("aria-pressed", "false");
+
+    // 3. Emptied page auto-calls fetchNextPage(), and 500 unstar rolls back with Try again
+    let failSecondUnstar = true;
+    let currentIds = [pageId, secondPageId];
+    await page.unroute("**/api/v1/favorites/ids");
+    await page.unroute(`**/api/v1/favorites/pages/${pageId}`);
+    await page.route("**/api/v1/favorites/ids", (route) =>
+      route.fulfill({
+        status: 200,
+        json: { pageIds: currentIds, templateIds: [] },
+      }),
+    );
+    await page.route("**/api/v1/favorites/pages*", (route) => {
+      const cursor = new URL(route.request().url()).searchParams.get("cursor");
+      if (!cursor) {
+        return route.fulfill({
+          status: 200,
+          json: {
+            items: currentIds.includes(pageId)
+              ? [
+                  {
+                    ...publishedSummary,
+                    favoritedAt: "2026-12-08T07:05:00.000Z",
+                  },
+                ]
+              : [],
+            nextCursor: currentIds.includes(secondPageId) ? "page-2" : null,
+          },
+        });
+      }
+      return route.fulfill({
+        status: 200,
+        json: {
+          items: currentIds.includes(secondPageId)
+            ? [{ ...archivedSummary, favoritedAt: "2026-12-08T06:00:00.000Z" }]
+            : [],
+          nextCursor: null,
+        },
+      });
+    });
+    await page.route("**/api/v1/favorites/pages/*", (route) => {
+      const targetId = new URL(route.request().url()).pathname
+        .split("/")
+        .at(-1)!;
+      if (targetId === secondPageId && failSecondUnstar) {
+        return route.fulfill({
+          status: 500,
+          json: {
+            statusCode: 500,
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Temporary server error",
+            requestId: "77777777-7777-4777-8777-777777777777",
+          },
+        });
+      }
+      currentIds = currentIds.filter((id) => id !== targetId);
+      return route.fulfill({ status: 204 });
+    });
+
+    await page.goto("/dashboard/favorites");
+    await expect(
+      page.getByRole("heading", { name: "For Mia", exact: true }),
+    ).toBeVisible();
+    await page
+      .getByRole("button", { name: "Remove For Mia from favorites" })
+      .click();
+
+    // Auto-fetched page 2 card appears!
+    await expect(
+      page.getByRole("heading", { name: "Archived keepsake", exact: true }),
+    ).toBeVisible();
+
+    // Simulated 500 rolls back removed card and offers Try again
+    await page
+      .getByRole("button", { name: "Remove Archived keepsake from favorites" })
+      .click();
+    const retryAlert = page.locator('[data-favorite-error-banner="true"]');
+    await expect(retryAlert).toContainText("Temporary server error");
+    await expect(
+      page.getByRole("heading", { name: "Archived keepsake", exact: true }),
+    ).toBeVisible();
+    await expect(page.locator('[data-favorite-count="pages"]')).toHaveText("1");
+
+    failSecondUnstar = false;
+    await retryAlert.getByRole("button", { name: "Try again" }).click();
+    await expect(
+      page.getByRole("heading", { name: "No favorite pages yet." }),
+    ).toBeVisible();
+  });
+});
